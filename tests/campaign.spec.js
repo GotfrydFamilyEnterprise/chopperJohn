@@ -31,3 +31,59 @@ test('CP-01 failed/invalid JSON preserves menu and retries successfully; no part
 test('CP-04 blocked persistent storage retains session unlock and honestly reports that it was not saved',async({page})=>{
  await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked');}}));await ready(page);await start(page);await setupCapture(page);await page.evaluate(()=>campaignTest.step(600));await expect(page.locator('#resultText')).toContainText('could not be saved');await page.click('#resultMenu');await expect(page.locator('[data-level="ridgeline"]')).toBeEnabled();await expect(page.locator('#campaignProgress')).toContainText('could not be saved');await page.reload();await expect(page.locator('[data-level="ridgeline"]')).toBeDisabled();
 });
+
+test('CAP-01 Campaign rocketeer recovers after passing enemy HQ and launches real rockets',async({page})=>{
+ await page.setViewportSize({width:844,height:390});await ready(page);await start(page);
+ const id=await page.evaluate(()=>{const w=campaignTest.snapshot().world;campaignTest.systems({commanders:false,flight:false,repairs:false});for(const u of w.units)campaignTest.patchUnit(u.id,{hp:0});return campaignTest.spawn(0,'rocket',2760);});
+ await page.evaluate(()=>campaignTest.step(120*14));const w=(await snap(page)).world,u=w.units.find(u=>u.id===id),hq=w.bases.find(b=>b.id==='red-hq');expect(u.x).toBeLessThan(2600);expect(u.shotsFired).toBeGreaterThan(0);expect(hq.defensePoints).toBeLessThan(6);expect(hq.team).toBe(1);expect(hq.captureProgress).toBe(0);
+ await page.click('#menuToggle');await page.click('#jumpRed');await page.mouse.move(500,180);await page.mouse.down();await page.mouse.move(200,180);await page.mouse.up();await page.screenshot({path:'docs/quality/evidence/campaign-rocket-recovery.png'});
+});
+test('CP-02/PL-02 a capped capture rifle walks past guards and an assembling platoon',async({page})=>{
+ await page.setViewportSize({width:844,height:390});await ready(page);await start(page);
+ await page.evaluate(()=>{
+  campaignTest.systems({weapons:false,flight:false,repairs:false});
+  for(const u of campaignTest.snapshot().world.units)campaignTest.patchUnit(u.id,{hp:0});
+ });
+ await page.click('#blueSergeant');
+ const guardId=await page.evaluate(()=>{
+  const w=campaignTest.snapshot().world,base=w.bases.find(b=>b.id==='blue-fob');
+  const guardId=campaignTest.spawn(0,'rocket',base.x);
+  campaignTest.patchUnit(guardId,{guardBase:base.x,guardSlot:0,arrived:true});
+  for(let i=0;i<13;i++)campaignTest.spawn(0,'rocket',2760);
+  campaignTest.step(240);
+  campaignTest.systems({commanders:false});
+  for(const u of campaignTest.snapshot().world.units)if(u.team===1)campaignTest.patchUnit(u.id,{hp:0});
+  return guardId;
+ });
+ const capture=page.locator('#blueCapture');
+ await expect(page.locator('#blueRifle')).toBeDisabled();
+ await page.click('#menuToggle');await page.click('#pause');await page.click('#menuToggle');
+ await capture.scrollIntoViewIfNeeded();await expect(capture).toBeDisabled();
+ const paused=await snap(page);
+ expect((await page.evaluate(()=>campaignTest.interact.click('blueCapture'))).ok).toBe(false);
+ expect(await snap(page)).toEqual(paused);
+ await page.click('#pause');await page.click('#menuToggle');
+ await capture.scrollIntoViewIfNeeded();
+ await expect(capture).toBeInViewport();await expect(capture).toBeEnabled();
+ await expect(capture).toContainText('retire rocket');
+ await page.screenshot({path:'docs/quality/evidence/campaign-capture-recruit-landscape.png'});
+ await capture.click();
+ let w=(await snap(page)).world;
+ const fresh=w.units.find(u=>u.hp>0&&u.team===0&&u.type==='rifle'&&!u.isSergeant);
+ expect(fresh.x).toBe(170);expect(fresh.hp).toBe(3);
+ expect(w.units.filter(u=>u.hp>0&&u.team===0)).toHaveLength(15);
+ expect(w.units.filter(u=>u.retired)).toHaveLength(1);
+ expect(w.units.find(u=>u.id===guardId)).toEqual(paused.world.units.find(u=>u.id===guardId));
+ const beforeSupply=paused.world.commanders[0].supply;
+ expect(w.commanders[0].supply.spent-beforeSupply.spent).toBe(25);
+ expect(w.commanders[0].supply.balance).toBeCloseTo(beforeSupply.balance-25);
+ await expect(capture).toBeDisabled();
+ await page.click('#menuToggle');await page.evaluate(()=>campaignTest.step(120*25));
+ w=(await snap(page)).world;
+ const r=w.units.find(u=>u.id===fresh.id),group=w.platoons.groups.find(g=>g.team===0);
+ expect(group.phase).toBe('rally');
+ expect(group.slots.filter(slot=>slot.type==='rifle').every(slot=>slot.unitId===null)).toBe(true);
+ expect(r.order.captureReinforcement).toBe(true);expect(r.platoonId==null).toBe(true);
+ expect(r.x).toBeGreaterThan(w.bases.find(b=>b.id==='blue-fob').x);expect(r.guardBase).toBeNull();
+ expect(w.commanders[0].supply.spent).toBe(beforeSupply.spent+25);
+});

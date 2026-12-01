@@ -1,4 +1,4 @@
-import {prunePlatoons,createPlatoonState,createSergeant,updatePlatoons,activePlatoons,platoonOrder,groupFor,permitsEngagement,PLATOON_TACTICS} from '../ai/platoons.js?v=2.2.0';
+import {prunePlatoons,createPlatoonState,createSergeant,updatePlatoons,activePlatoons,platoonOrder,groupFor,permitsEngagement,PLATOON_TACTICS} from '../ai/platoons.js?v=2.2.1';
 import {planTerrainRocket} from '../terrain/ballistics.js?v=2.2.0';
 import {planAirShot} from '../combat/airInterception.js?v=2.2.0';
 // CP-02/03: pure campaign battlefield. UI injects input/orders; no DOM, storage or clock.
@@ -14,6 +14,7 @@ import {rifleAssaultBase,rifleHoldBase} from '../bases/assaultOrders.js?v=2.2.0'
 import {capturePoint,rocketDefenseBlast,updateTakeover,headquartersResult} from '../bases/takeover.js?v=2.2.0';
 import {createCommander,updateCommander,commanderMovementOrder} from '../ai/redCommander.js?v=2.2.0';
 import {purchaseUnit,accrueSupply} from '../economy/supply.js?v=2.2.0';
+import {rocketSupportGoal,recruitCaptureRifle} from '../ai/assaultRecovery.js?v=2.2.1';
 import {createHelicopter,updateHelicopter,repairHelicopter,turnHelicopter,damageHelicopter} from '../aircraft/helicopter.js?v=2.2.0';
 import {updateAircraftSupport} from '../aircraft/aircraftSupport.js?v=2.2.0';
 import {updateHelicopterGun,resolveHelicopterHit} from '../combat/helicopterGun.js?v=2.2.0';
@@ -40,6 +41,7 @@ export function createWorld(input,{seed=input.seed,systems={},platoons=false}={}
 }
 export function buyInfantry(w,type){if(w.paused||w.result)return {unit:null,reason:'paused-or-finished'};const c=w.commanders[0];return purchaseUnit(c.supply,type,w.units.filter(u=>u.hp>0&&u.team===0).length,kind=>{const u=spawn(w,0,kind,c.rules.spawnX);u.order={role:'garrison'};record(w,{type:'purchase',unitId:u.id,kind});return u;});}
 export function buySergeant(w,team=0,strategy='assault'){return createSergeant(w,team,{strategy},(team,type,x)=>spawn(w,team,type,x),e=>record(w,e));}
+export function buyCaptureRifle(w,team=0){return recruitCaptureRifle(w,team,(t,k,x)=>spawn(w,t,k,x),e=>record(w,e));}
 function groundTarget(w,u,includeBases=false){
  const g=groupFor(w,u),policy=g?PLATOON_TACTICS[g.strategy]:null;
  if(includeBases&&g?.strategy==='siege'){
@@ -98,11 +100,25 @@ export function stepWorld(w,input={},count=1){
   const platoonOrders=new Map(w.units.filter(u=>u.hp>0).map(u=>[u.id,platoonOrder(w,u)]));
   const beforeChoices=w.systems.weapons?choices(w):new Map(),targets=new Map(w.units.filter(u=>u.hp>0).map(u=>[u.id,!w.systems.weapons?null:u.type==='rocket'?beforeChoices.get(u.id)?.target:groundTarget(w,u)]));
   for(const u of w.units)if(u.hp>0){u.hitFlash=Math.max(0,u.hitFlash-dt);u.observedVelocity=0;u.y=groundY(w.level,u.x);
-   if(u.guardBase===null&&!u.platoonId)for(const b of w.bases)if(!b.main&&b.team===u.team&&(b.x-u.x)*(u.team===0?1:-1)<=100&&(b.x-u.x)*(u.team===0?1:-1)>=-80&&assignDefender(b,u))break;
+   if(u.guardBase===null&&!u.platoonId&&!u.order?.captureReinforcement)for(const b of w.bases)if(!b.main&&b.team===u.team&&(b.x-u.x)*(u.team===0?1:-1)<=100&&(b.x-u.x)*(u.team===0?1:-1)>=-80&&assignDefender(b,u))break;
    const engaging=!!targets.get(u.id),formation=platoonOrders.get(u.id),order=formation?null:commanderMovementOrder(w.commanders[u.team],u,w.units,dt),speed=Math.min(Math.abs(u.velocity)*(engaging?(u.type==='rifle'?.42:0):formation?.sprint?2:1),formation?.speed??order?.maxSpeed??Infinity);u.sprinting=!!formation?.sprint&&!engaging;u.withdrawing=!!formation?.withdraw;
    if(w.systems.troops){let goal=u.team===0?w.level.world.width-40:40;
     if(u.guardBase!==null){const b=w.bases.find(b=>b.x===u.guardBase);goal=b.x+(u.type==='rocket'?0:u.guardSlot===0?-43:43);move(w,u,goal,Math.abs(u.velocity)*dt*(engaging?(u.type==='rifle'?.42:0):1));if(Math.abs(u.x-goal)<1e-6){u.arrived=true;b.slots[u.type][u.guardSlot]=u.id;}}
-    else{const b=w.systems.takeover&&(!formation||formation.allowCapture)?rifleAssaultBase(u,w.bases):null;if(formation)goal=formation.goalX;const hold=w.systems.takeover&&w.systems.rifleHold&&!formation?.withdraw?rifleHoldBase(u,w.bases):null;if(hold){const dir=u.team===0?1:-1;goal=dir*Math.min(goal*dir,(hold.x-dir*120)*dir);}if(b)goal=formation?Math.max(formation.captureMin,Math.min(formation.captureMax,capturePoint(b,u.team))):capturePoint(b,u.team);move(w,u,goal,(b?Math.abs(u.velocity)*(engaging?.42:formation?.sprint?2:1):speed)*dt);}
+    else{
+     const dir=u.team===0?1:-1;
+     const b=w.systems.takeover&&(!formation||formation.allowCapture)?rifleAssaultBase(u,w.bases):null;
+     let support=w.systems.takeover&&!formation?rocketSupportGoal(u,w.bases):null;
+     // FOB-03: a garrison rocket must be able to walk into reservation range.
+     if(support!==null&&u.order?.role==='garrison'&&w.bases.some(base=>
+      !base.main&&base.team===u.team&&(base.x-u.x)*dir>=0&&
+      base.reservations.rocket[0]===null&&base.slots.rocket[0]===null))support=null;
+     if(formation)goal=formation.goalX;else if(support!==null)goal=support;
+     const hold=w.systems.takeover&&w.systems.rifleHold&&!formation?.withdraw?rifleHoldBase(u,w.bases):null;
+     if(hold)goal=dir*Math.min(goal*dir,(hold.x-dir*120)*dir);
+     if(b)goal=formation?Math.max(formation.captureMin,Math.min(formation.captureMax,capturePoint(b,u.team))):capturePoint(b,u.team);
+     const recovering=support!==null&&(goal-u.x)*dir<0&&!engaging;
+     move(w,u,goal,(b?Math.abs(u.velocity)*(engaging?.42:formation?.sprint?2:1):recovering?Math.abs(u.velocity):speed)*dt);
+    }
    }
    u.mode='walk';u.state=engaging?(u.type==='rifle'?'fireWalk':'fireStop'):u.arrived?'guard':'march';
   }
