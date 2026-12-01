@@ -1,6 +1,7 @@
 import {MANEUVER_RULES,compactOffset,maneuverCenter,updateManeuver} from './platoonManeuvers.js?v=2.2.0';
 // PL-01..08: paid sergeant-led formations; no DOM, wall clock or hidden buffs.
 import {purchaseUnit,SUPPLY_RULES} from '../economy/supply.js?v=2.2.0';
+import {nearestEnemyBase} from './assaultRecovery.js?v=2.2.1';
 export const PLATOON_TACTICS=Object.freeze({
  assault:Object.freeze({name:'Assault',standoff:330,rocketRange:550,rifles:[100,140],rockets:[-110,-160],cohesion:280}),
  siege:Object.freeze({name:'Siege',standoff:420,rocketRange:700,rifles:[180,220],rockets:[-180,-220],cohesion:280,fortification:Object.freeze({standoff:460,rifles:[100,140],rockets:[-100,-150]})}),
@@ -46,9 +47,9 @@ export function updatePlatoons(w,spawn,emit=()=>{}, {purchases=w.systems.command
   const leader=live(w,g.leaderId);
   if(!leader){g.phase='disbanded';g.endedAt=w.time;g.blockReason='leader-lost';w.platoons.stats.disbanded++;for(const u of w.units)if(u.platoonId===g.id){u.platoonId=null;u.platoonSlot=null;u.order={role:'advance'};}emit({type:'platoonDisbanded',groupId:g.id,team:g.team});continue;}
   for(const slot of g.slots){const u=live(w,slot.unitId);if(slot.unitId!==null&&(!u||u.guardBase!==null)){if(u){u.platoonId=null;u.platoonSlot=null;}slot.unitId=null;slot.joined=false;slot.replacement=true;emit({type:'platoonVacancy',groupId:g.id,slot:slot.index});}}
-  // Reuse only unassigned opening/field troops near HQ, never guards or garrison orders.
+  // PL-02: reuse unassigned troops near HQ and preserve explicit capture orders.
   for(const slot of g.slots.filter(s=>s.unitId===null&&!s.replacement)){
-   const candidate=w.units.filter(u=>u.hp>0&&u.team===g.team&&u.type===slot.type&&!u.isSergeant&&!u.platoonId&&u.guardBase===null&&['opening-assault','advance'].includes(u.order?.role)&&Math.abs(u.x-g.rallyX)<=180).sort((a,b)=>a.id-b.id)[0];
+   const candidate=w.units.filter(u=>u.hp>0&&u.team===g.team&&u.type===slot.type&&!u.isSergeant&&!u.platoonId&&u.guardBase===null&&!u.order?.captureReinforcement&&['opening-assault','advance'].includes(u.order?.role)&&Math.abs(u.x-g.rallyX)<=180).sort((a,b)=>a.id-b.id)[0];
    if(candidate){attach(candidate,g,slot);w.platoons.stats.adopted++;}
   }
   const missing=g.slots.find(s=>s.unitId===null);g.blockReason=missing?'awaiting-'+missing.type:g.phase==='rally'?'moving-to-rally':'advancing';
@@ -56,7 +57,7 @@ export function updatePlatoons(w,spawn,emit=()=>{}, {purchases=w.systems.command
   for(const slot of g.slots){const u=live(w,slot.unitId);if(u&&!slot.joined&&Math.abs(u.x-slotGoal(w,g,slot))<=(['rally','retreat','regroup'].includes(g.phase)?8:35)){slot.joined=true;slot.replacement=false;emit({type:'platoonJoined',groupId:g.id,unitId:u.id});}}
   if(g.phase==='rally'&&!g.holdRally&&Math.abs(leader.x-g.rallyX)<=8&&g.slots.every(s=>live(w,s.unitId)&&s.joined&&Math.abs(live(w,s.unitId).x-slotGoal(w,g,s))<=8)){g.phase='advance';g.launchedAt=w.time;g.blockReason='advancing';emit({type:'platoonLaunched',groupId:g.id,team:g.team});}
   updateManeuver(w,g,emit);
-  if(g.launchedAt!==null&&!['retreat','regroup'].includes(g.phase)){const dir=g.team===0?1:-1,base=w.bases.filter(b=>b.team!==g.team&&(b.x-leader.x)*dir>=-80).sort((a,b)=>(a.x-b.x)*dir)[0];g.objectiveId=base?.id??null;g.phase=base?(base.defensePoints>0?'breach':'capture'):'advance';}
+  if(g.launchedAt!==null&&!['retreat','regroup'].includes(g.phase)){const base=nearestEnemyBase(leader,w.bases);g.objectiveId=base?.id??null;g.phase=base?(base.defensePoints>0?'breach':'capture'):'advance';}
  }
 }
 export function prunePlatoons(w){w.platoons.groups=w.platoons.groups.filter(g=>active(g)||w.time-(g.endedAt??w.time)<30);}
@@ -66,7 +67,8 @@ export function platoonOrder(w,u){
  const limits={captureMin:leader.x-radius,captureMax:leader.x+radius,allowCapture:!withdraw&&g.phase!=='rally'&&!policy.holdCapture,withdraw};
  if(u.id!==g.leaderId){
   const slot=g.slots.find(s=>s.unitId===u.id);if(!slot)return null;const desired=slotGoal(w,g,slot),joining=slot.replacement&&!slot.joined;
-  let goal=g.phase==='rally'||withdraw||joining||policy.holdCapture?desired:(dir*Math.max(u.x*dir,desired*dir));
+  const objective=w.bases.find(b=>b.id===g.objectiveId&&b.team!==g.team),recovering=objective&&(objective.x-u.x)*dir<(u.type==='rocket'?225:0);
+  let goal=g.phase==='rally'||withdraw||joining||policy.holdCapture||recovering?desired:(dir*Math.max(u.x*dir,desired*dir));
   if(!joining&&!withdraw&&g.phase!=='rally')goal=Math.max(limits.captureMin,Math.min(limits.captureMax,goal));
   return {goalX:goal,speed:joining?Math.abs(u.velocity)*2:Math.abs(desired-u.x)>8&&slot.type==='rifle'?47:33,sprint:joining,joining:!slot.joined,...limits,allowCapture:limits.allowCapture&&!joining};
  }

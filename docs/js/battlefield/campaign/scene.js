@@ -1,8 +1,8 @@
-import {activePlatoons,platoonSummary} from '../ai/platoons.js?v=2.2.0';
+import {activePlatoons,platoonSummary} from '../ai/platoons.js?v=2.2.1';
 import {installTestInteractions} from '../ui/testInteractions.js?v=2.2.0';
 import {fetchJson,validateCampaign,validateBattlefield} from './definition.js?v=2.2.0';
 import {PROGRESS_KEY,readProgress,unlocked,completeLevel} from './progress.js?v=2.2.0';
-import {createWorld,stepWorld,buySergeant,buyInfantry,turnAircraft,worldSnapshot,CAMPAIGN_STEP,spawn} from './world.js?v=2.2.0';
+import {createWorld,stepWorld,buySergeant,buyInfantry,buyCaptureRifle,turnAircraft,worldSnapshot,CAMPAIGN_STEP,spawn} from './world.js?v=2.2.1';
 import {drawCampaign} from './renderer.js?v=2.2.0';
 import {groundY} from '../terrain/heightfield.js?v=2.2.0';
 import {pilotView,groundOffset} from '../ui/battlefieldCamera.js?v=2.2.0';
@@ -11,6 +11,7 @@ import {installGameMenu} from '../ui/gameMenu.js?v=2.2.0';
 import {installTouchGuards} from '../ui/touchGuards.js?v=2.2.0';
 import {installFullscreen} from '../ui/fullscreen.js?v=2.2.0';
 import {renderRedEconomy} from '../ui/redEconomyPanel.js?v=2.2.0';
+import {captureRecruitmentStatus} from '../ai/assaultRecovery.js?v=2.2.1';
 import {purchaseStatus} from '../economy/supply.js?v=2.2.0';
 import {baseStatus} from '../bases/takeoverRenderer.js?v=2.2.0';
 const $=id=>document.getElementById(id),canvas=$('field'),ctx=canvas.getContext('2d'),testing=new URLSearchParams(location.search).has('test');
@@ -35,11 +36,12 @@ function draw(){
  const home=mode==='menu'||mode==='loading';$('mainMenu').hidden=!home;$('mainMenu').inert=!home;for(const id of['gameMenu','battleHUD','pilotControls']){$(id).hidden=home||mode==='result';$(id).inert=$(id).hidden;}$('matchResult').hidden=mode!=='result';$('matchResult').inert=mode!=='result';
  if(world){const h=world.helicopter;if(follow)view=pilotView(h,width,height,world.level.world.width,groundY(world.level,h.x));$('missionBrief').textContent=world.level.description;$('sessionModeLabel').hidden=false;$('sessionModeLabel').textContent=world.level.name;$('pilotStatus').textContent=h.hp>0?'Hull '+Math.ceil(h.hp)+' · Ammo '+Math.floor(h.ammo)+(h.rearming?' · REARM':''):h.respawnRemaining>0?'Respawn '+Math.ceil(h.respawnRemaining)+'s':'Need90 Supply';
   const reports=world.commanders.map(c=>({...c,observations:{...c.observations,living:world.units.filter(u=>u.hp>0&&u.team===c.rules.team).length}}));renderRedEconomy($('blueEconomy'),reports[0],$('blueStrategy'));renderRedEconomy($('redEconomy'),reports[1],$('redStrategy'));
-  for(const[id,type]of[['blueRifle','rifle'],['blueRocket','rocket']])$(id).disabled=mode!=='play'||world.paused||purchaseStatus(world.commanders[0].supply,type,world.units.filter(u=>u.hp>0&&u.team===0).length)!=='ready';$('blueSergeant').disabled=mode!=='play'||world.paused||activePlatoons(world,0).length>=2||purchaseStatus(world.commanders[0].supply,'rifle',world.units.filter(u=>u.hp>0&&u.team===0).length)!=='ready';$('platoonStatus').textContent='Blue: '+platoonSummary(world,0)+' | Red: '+platoonSummary(world,1);$('pause').textContent=world.paused?'Resume':'Pause';$('baseObjectives').textContent=world.bases.map(baseStatus).join(' · ');$('count').textContent=world.time.toFixed(1)+'s · '+world.stats.rocketShots+' rockets · '+world.stats.helicopterShots+' helicopter rounds';
+  for(const[id,type]of[['blueRifle','rifle'],['blueRocket','rocket']])$(id).disabled=mode!=='play'||world.paused||purchaseStatus(world.commanders[0].supply,type,world.units.filter(u=>u.hp>0&&u.team===0).length)!=='ready';$('blueSergeant').disabled=mode!=='play'||world.paused||activePlatoons(world,0).length>=2||purchaseStatus(world.commanders[0].supply,'rifle',world.units.filter(u=>u.hp>0&&u.team===0).length)!=='ready';$('blueCapture').disabled=mode!=='play'||captureRecruitmentStatus(world)!=='ready';$('blueCapture').textContent=world.units.filter(u=>u.hp>0&&u.team===0).length>=15?'Capture rifle ·25 + retire rocket':'Capture rifle ·25';$('platoonStatus').textContent='Blue: '+platoonSummary(world,0)+' | Red: '+platoonSummary(world,1);$('pause').textContent=world.paused?'Resume':'Pause';$('baseObjectives').textContent=world.bases.map(baseStatus).join(' · ');$('count').textContent=world.time.toFixed(1)+'s · '+world.stats.rocketShots+' rockets · '+world.stats.helicopterShots+' helicopter rounds';
  }
  ctx.setTransform(dpr,0,0,dpr,0,0);drawCampaign(ctx,width,height,world,view);
 }
 controls=installPilotControls({stick:$('pilotStick'),knob:$('pilotKnob'),fire:$('heliFire'),turn:$('heliTurn'),canControl:()=>mode==='play'&&world&&!world.paused&&world.helicopter.hp>0,onTurn:()=>turnAircraft(world),onEngage:()=>{follow=true;}});
+$('blueCapture').onclick=()=>{if(mode==='play')buyCaptureRifle(world);draw();};
 $('blueSergeant').onclick=()=>{if(mode==='play')buySergeant(world,0,$('platoonTactic').value);draw();};
 $('blueRifle').onclick=()=>{if(mode==='play')buyInfantry(world,'rifle');draw();};$('blueRocket').onclick=()=>{if(mode==='play')buyInfantry(world,'rocket');draw();};$('pause').onclick=()=>{if(world&&mode==='play'){world.paused=!world.paused;release();draw();}};
 $('reset').textContent='Retry level';$('reset').onclick=$('resultNewGame').onclick=()=>{if(world)start(world.level.id);};$('endSession').onclick=$('resultMenu').onclick=menu;$('retryLoad').onclick=loadCampaign;$('followHelicopter').onclick=()=>{follow=true;draw();};
