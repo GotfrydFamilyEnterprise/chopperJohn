@@ -1,0 +1,264 @@
+diff --git a/docs/campaign.html b/docs/campaign.html
+index cb7c2e1..a729e25 100644
+--- a/docs/campaign.html
++++ b/docs/campaign.html
+@@ -32,7 +32,7 @@ dialog{max-width:min(90vw,420px);border:1px solid #91aec7;border-radius:14px;bac
+ </style></head><body>
+ <canvas id="field" tabindex="-1" aria-label="ChopperJohn battlefield"></canvas>
+ <div id="battleHUD"><div id="economies"><div id="blueEconomy" role="status" aria-label="Blue supply and troops"></div><div id="redEconomy" role="status" aria-label="Red supply and troops"></div></div><span id="sessionModeLabel">LIVE BATTLE</span><div id="pilotStatus" role="status">Hull 100</div></div>
+-<details id="gameMenu"><summary id="menuToggle" aria-label="Game menu">☰</summary><div id="menuPanel"><header><b>ChopperJohn</b> · Battlefield <span data-game-version></span></header><div id="tools"><button id="pause">Pause</button><button id="fullscreen" aria-pressed="false">Fullscreen</button><button id="followHelicopter">Follow heli</button><button id="followRockets">Follow rockets</button><button id="jumpBlue">West FOB</button><button id="jumpRed">East FOB</button><button id="reset">Reset</button><button id="endSession">End level</button><a href="./index.html">Flight School ↗</a><a href="./platoon-lab.html">Platoon trials ↗</a></div><p id="missionBrief" style="font-size:11px;color:#c9dce4"></p><label class="platoonChoice">Next platoon <select id="platoonTactic" aria-label="Next platoon strategy"><option value="assault">Assault</option><option value="siege" selected>Siege</option><option value="spread">Spread</option></select></label><p id="platoonStatus" role="status"></p><p class="platoonHint">Sergeant costs25 Supply and assembles nearby. Followers and replacements cost25/60; shortages queue. Replacements sprint2× until joining; self-defense uses normal combat speed. Leader loss stops platoon resupply. Retreat at60% ready; regroup6s and resume at80%. Up to2 platoons per faction.</p><div id="strategyDetails"><div id="baseObjectives"></div><div id="blueStrategy"></div><div id="redStrategy"></div><span id="count"></span></div><p id="help">Stick: pitch/lift · FIRE · TURN<br>Keyboard: WASD / arrows · Space / T<br>Blue: manual troops; deployed platoons recruit automatically<br>Gun: 120 rounds · park to rearm +30/s<br>Replacement: 90 supply after 10s<br>Rockets breach defenses (FOB: 20 hits; HQ: 6). Riflemen capture (5s). Capture HQ to win.</p></div></details>
++<details id="gameMenu"><summary id="menuToggle" aria-label="Game menu">☰</summary><div id="menuPanel"><header><b>ChopperJohn</b> · Battlefield <span data-game-version></span></header><div id="tools"><button id="pause">Pause</button><button id="fullscreen" aria-pressed="false">Fullscreen</button><button id="followHelicopter">Follow heli</button><button id="followRockets">Follow rockets</button><button id="jumpBlue">West FOB</button><button id="jumpRed">East FOB</button><button id="reset">Reset</button><button id="endSession">End level</button><a href="./index.html">Flight School ↗</a><a href="./platoon-lab.html">Platoon trials ↗</a></div><p id="missionBrief" style="font-size:11px;color:#c9dce4"></p><label class="platoonChoice">Next platoon <select id="platoonTactic" aria-label="Next platoon strategy"><option value="assault">Assault</option><option value="siege" selected>Siege</option><option value="spread">Spread</option></select></label><button id="blueCapture" disabled>Capture rifle ·25</button><p class="platoonHint">Capture riflemen deploy at HQ and advance past friendly guard vacancies. At the troop limit, this command retires one field rocketeer with no refund. Normal25 Supply and deployment cooldown apply.</p><p id="platoonStatus" role="status"></p><p class="platoonHint">Sergeant costs25 Supply and assembles nearby. Followers and replacements cost25/60; shortages queue. Replacements sprint2× until joining; self-defense uses normal combat speed. Leader loss stops platoon resupply. Retreat at60% ready; regroup6s and resume at80%. Up to2 platoons per faction.</p><div id="strategyDetails"><div id="baseObjectives"></div><div id="blueStrategy"></div><div id="redStrategy"></div><span id="count"></span></div><p id="help">Stick: pitch/lift · FIRE · TURN<br>Keyboard: WASD / arrows · Space / T<br>Blue: manual troops; deployed platoons recruit automatically<br>Gun: 120 rounds · park to rearm +30/s<br>Replacement: 90 supply after 10s<br>Rockets breach defenses (FOB: 20 hits; HQ: 6). Riflemen capture (5s). Capture HQ to win.</p></div></details>
+ <div id="pilotControls"><div id="pilotStick" role="group" aria-label="Flight joystick"><div id="pilotKnob"></div></div><div id="deployControls"><button id="blueSergeant" aria-label="Deploy sergeant · 25 supply" title="Sergeant: 25 Supply. Authorizes normal-price recruitment and replacements for this platoon."><svg viewBox="0 0 28 24" aria-hidden="true"><path d="m3 5 11 6 11-6M3 11l11 6 11-6M3 17l11 6 11-6"/></svg><small>25</small></button><button class="rocket" id="blueRocket" aria-label="Deploy rocket soldier · 60 supply"><svg viewBox="0 0 28 24" aria-hidden="true"><circle cx="10" cy="5" r="3"/><path d="M9 9v7m0-3-5 4m5-1-3 6m3-6 5 6M11 10l7-3M7 11l8-4M12 5l11-3 2 4-11 3z"/></svg><small>60</small></button><button id="blueRifle" aria-label="Deploy rifle soldier · 25 supply"><svg viewBox="0 0 28 24" aria-hidden="true"><circle cx="10" cy="5" r="3"/><path d="M9 9v7m0-3-5 4m5-1-3 6m3-6 5 6M10 11l8 3m-4-3 10 3m-6-1-1 4"/></svg><small>25</small></button></div><button id="heliTurn" aria-label="Turn helicopter">↻ TURN</button><button id="heliFire" aria-label="Fire helicopter machine gun">FIRE</button></div>
+ <section id="mainMenu" aria-label="Main menu">
+  <div class="menuBrand"><svg class="menuHeli" viewBox="0 0 140 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M25 12h100M74 12v13M22 28l30 8M20 20v16M48 37c0-17 45-21 55 1l-5 10H63zM68 49v9m24-9v9M59 58h45M91 27v15h13"/><circle cx="20" cy="27" r="9"/></g></svg><div class="menuKicker">Take flight. Hold the line.</div><h1>ChopperJohn</h1><p>Pilot your helicopter.<br>Two missions. One combined force.<br>Clear the way for your infantry.</p></div>
+@@ -43,4 +43,4 @@ dialog{max-width:min(90vw,420px);border:1px solid #91aec7;border-radius:14px;bac
+ <aside id="tutorialCard" aria-label="Battlefield tutorial" hidden><header><strong><span class="tutorialTag">TUTORIAL · </span><span id="tutorialTitle"></span></strong><span id="tutorialProgress"></span></header><p id="tutorialText" aria-live="polite"></p><div id="tutorialFinish" hidden><button id="tutorialNewGame">New Game</button><button id="tutorialReturn">Main Menu</button></div></aside>
+ <section id="matchResult" aria-label="Game result" hidden><div><p class="menuKicker">Battle complete</p><h1 id="resultTitle"></h1><p id="resultText"></p><button id="resultNext" hidden>Next level</button><button id="resultNewGame">Retry level</button><button id="resultMenu">Main Menu</button></div></section>
+ <dialog id="fullscreenHelp" aria-labelledby="fullscreenTitle"><h2 id="fullscreenTitle">Fullscreen play</h2><p id="fullscreenMessage"></p><form method="dialog"><button>Got it</button></form></dialog>
+-<script type="module" src="./js/battlefield/campaign/scene.js?v=2.2.0"></script></body></html>
+\ No newline at end of file
++<script type="module" src="./js/battlefield/campaign/scene.js?v=2.2.1"></script></body></html>
+\ No newline at end of file
+diff --git a/docs/js/battlefield/ai/platoons.js b/docs/js/battlefield/ai/platoons.js
+index 0e14474..a8f3cb3 100644
+--- a/docs/js/battlefield/ai/platoons.js
++++ b/docs/js/battlefield/ai/platoons.js
+@@ -1,6 +1,7 @@
+ import {MANEUVER_RULES,compactOffset,maneuverCenter,updateManeuver} from './platoonManeuvers.js?v=2.2.0';
+ // PL-01..08: paid sergeant-led formations; no DOM, wall clock or hidden buffs.
+ import {purchaseUnit,SUPPLY_RULES} from '../economy/supply.js?v=2.2.0';
++import {nearestEnemyBase} from './assaultRecovery.js?v=2.2.1';
+ export const PLATOON_TACTICS=Object.freeze({
+  assault:Object.freeze({name:'Assault',standoff:330,rocketRange:550,rifles:[100,140],rockets:[-110,-160],cohesion:280}),
+  siege:Object.freeze({name:'Siege',standoff:420,rocketRange:700,rifles:[180,220],rockets:[-180,-220],cohesion:280,fortification:Object.freeze({standoff:460,rifles:[100,140],rockets:[-100,-150]})}),
+@@ -56,7 +57,7 @@ export function updatePlatoons(w,spawn,emit=()=>{}, {purchases=w.systems.command
+   for(const slot of g.slots){const u=live(w,slot.unitId);if(u&&!slot.joined&&Math.abs(u.x-slotGoal(w,g,slot))<=(['rally','retreat','regroup'].includes(g.phase)?8:35)){slot.joined=true;slot.replacement=false;emit({type:'platoonJoined',groupId:g.id,unitId:u.id});}}
+   if(g.phase==='rally'&&!g.holdRally&&Math.abs(leader.x-g.rallyX)<=8&&g.slots.every(s=>live(w,s.unitId)&&s.joined&&Math.abs(live(w,s.unitId).x-slotGoal(w,g,s))<=8)){g.phase='advance';g.launchedAt=w.time;g.blockReason='advancing';emit({type:'platoonLaunched',groupId:g.id,team:g.team});}
+   updateManeuver(w,g,emit);
+-  if(g.launchedAt!==null&&!['retreat','regroup'].includes(g.phase)){const dir=g.team===0?1:-1,base=w.bases.filter(b=>b.team!==g.team&&(b.x-leader.x)*dir>=-80).sort((a,b)=>(a.x-b.x)*dir)[0];g.objectiveId=base?.id??null;g.phase=base?(base.defensePoints>0?'breach':'capture'):'advance';}
++  if(g.launchedAt!==null&&!['retreat','regroup'].includes(g.phase)){const base=nearestEnemyBase(leader,w.bases);g.objectiveId=base?.id??null;g.phase=base?(base.defensePoints>0?'breach':'capture'):'advance';}
+  }
+ }
+ export function prunePlatoons(w){w.platoons.groups=w.platoons.groups.filter(g=>active(g)||w.time-(g.endedAt??w.time)<30);}
+@@ -66,7 +67,8 @@ export function platoonOrder(w,u){
+  const limits={captureMin:leader.x-radius,captureMax:leader.x+radius,allowCapture:!withdraw&&g.phase!=='rally'&&!policy.holdCapture,withdraw};
+  if(u.id!==g.leaderId){
+   const slot=g.slots.find(s=>s.unitId===u.id);if(!slot)return null;const desired=slotGoal(w,g,slot),joining=slot.replacement&&!slot.joined;
+-  let goal=g.phase==='rally'||withdraw||joining||policy.holdCapture?desired:(dir*Math.max(u.x*dir,desired*dir));
++  const objective=w.bases.find(b=>b.id===g.objectiveId&&b.team!==g.team),recovering=objective&&(objective.x-u.x)*dir<(u.type==='rocket'?225:0);
++  let goal=g.phase==='rally'||withdraw||joining||policy.holdCapture||recovering?desired:(dir*Math.max(u.x*dir,desired*dir));
+   if(!joining&&!withdraw&&g.phase!=='rally')goal=Math.max(limits.captureMin,Math.min(limits.captureMax,goal));
+   return {goalX:goal,speed:joining?Math.abs(u.velocity)*2:Math.abs(desired-u.x)>8&&slot.type==='rifle'?47:33,sprint:joining,joining:!slot.joined,...limits,allowCapture:limits.allowCapture&&!joining};
+  }
+diff --git a/docs/js/battlefield/campaign/scene.js b/docs/js/battlefield/campaign/scene.js
+index 661768d..3f06bd2 100644
+--- a/docs/js/battlefield/campaign/scene.js
++++ b/docs/js/battlefield/campaign/scene.js
+@@ -1,8 +1,8 @@
+-import {activePlatoons,platoonSummary} from '../ai/platoons.js?v=2.2.0';
++import {activePlatoons,platoonSummary} from '../ai/platoons.js?v=2.2.1';
+ import {installTestInteractions} from '../ui/testInteractions.js?v=2.2.0';
+ import {fetchJson,validateCampaign,validateBattlefield} from './definition.js?v=2.2.0';
+ import {PROGRESS_KEY,readProgress,unlocked,completeLevel} from './progress.js?v=2.2.0';
+-import {createWorld,stepWorld,buySergeant,buyInfantry,turnAircraft,worldSnapshot,CAMPAIGN_STEP,spawn} from './world.js?v=2.2.0';
++import {createWorld,stepWorld,buySergeant,buyInfantry,buyCaptureRifle,turnAircraft,worldSnapshot,CAMPAIGN_STEP,spawn} from './world.js?v=2.2.1';
+ import {drawCampaign} from './renderer.js?v=2.2.0';
+ import {groundY} from '../terrain/heightfield.js?v=2.2.0';
+ import {pilotView,groundOffset} from '../ui/battlefieldCamera.js?v=2.2.0';
+@@ -11,6 +11,7 @@ import {installGameMenu} from '../ui/gameMenu.js?v=2.2.0';
+ import {installTouchGuards} from '../ui/touchGuards.js?v=2.2.0';
+ import {installFullscreen} from '../ui/fullscreen.js?v=2.2.0';
+ import {renderRedEconomy} from '../ui/redEconomyPanel.js?v=2.2.0';
++import {captureRecruitmentStatus} from '../ai/assaultRecovery.js?v=2.2.1';
+ import {purchaseStatus} from '../economy/supply.js?v=2.2.0';
+ import {baseStatus} from '../bases/takeoverRenderer.js?v=2.2.0';
+ const $=id=>document.getElementById(id),canvas=$('field'),ctx=canvas.getContext('2d'),testing=new URLSearchParams(location.search).has('test');
+@@ -35,11 +36,12 @@ function draw(){
+  const home=mode==='menu'||mode==='loading';$('mainMenu').hidden=!home;$('mainMenu').inert=!home;for(const id of['gameMenu','battleHUD','pilotControls']){$(id).hidden=home||mode==='result';$(id).inert=$(id).hidden;}$('matchResult').hidden=mode!=='result';$('matchResult').inert=mode!=='result';
+  if(world){const h=world.helicopter;if(follow)view=pilotView(h,width,height,world.level.world.width,groundY(world.level,h.x));$('missionBrief').textContent=world.level.description;$('sessionModeLabel').hidden=false;$('sessionModeLabel').textContent=world.level.name;$('pilotStatus').textContent=h.hp>0?'Hull '+Math.ceil(h.hp)+' · Ammo '+Math.floor(h.ammo)+(h.rearming?' · REARM':''):h.respawnRemaining>0?'Respawn '+Math.ceil(h.respawnRemaining)+'s':'Need90 Supply';
+   const reports=world.commanders.map(c=>({...c,observations:{...c.observations,living:world.units.filter(u=>u.hp>0&&u.team===c.rules.team).length}}));renderRedEconomy($('blueEconomy'),reports[0],$('blueStrategy'));renderRedEconomy($('redEconomy'),reports[1],$('redStrategy'));
+-  for(const[id,type]of[['blueRifle','rifle'],['blueRocket','rocket']])$(id).disabled=mode!=='play'||world.paused||purchaseStatus(world.commanders[0].supply,type,world.units.filter(u=>u.hp>0&&u.team===0).length)!=='ready';$('blueSergeant').disabled=mode!=='play'||world.paused||activePlatoons(world,0).length>=2||purchaseStatus(world.commanders[0].supply,'rifle',world.units.filter(u=>u.hp>0&&u.team===0).length)!=='ready';$('platoonStatus').textContent='Blue: '+platoonSummary(world,0)+' | Red: '+platoonSummary(world,1);$('pause').textContent=world.paused?'Resume':'Pause';$('baseObjectives').textContent=world.bases.map(baseStatus).join(' · ');$('count').textContent=world.time.toFixed(1)+'s · '+world.stats.rocketShots+' rockets · '+world.stats.helicopterShots+' helicopter rounds';
++  for(const[id,type]of[['blueRifle','rifle'],['blueRocket','rocket']])$(id).disabled=mode!=='play'||world.paused||purchaseStatus(world.commanders[0].supply,type,world.units.filter(u=>u.hp>0&&u.team===0).length)!=='ready';$('blueSergeant').disabled=mode!=='play'||world.paused||activePlatoons(world,0).length>=2||purchaseStatus(world.commanders[0].supply,'rifle',world.units.filter(u=>u.hp>0&&u.team===0).length)!=='ready';$('blueCapture').disabled=mode!=='play'||captureRecruitmentStatus(world)!=='ready';$('blueCapture').textContent=world.units.filter(u=>u.hp>0&&u.team===0).length>=15?'Capture rifle ·25 + retire rocket':'Capture rifle ·25';$('platoonStatus').textContent='Blue: '+platoonSummary(world,0)+' | Red: '+platoonSummary(world,1);$('pause').textContent=world.paused?'Resume':'Pause';$('baseObjectives').textContent=world.bases.map(baseStatus).join(' · ');$('count').textContent=world.time.toFixed(1)+'s · '+world.stats.rocketShots+' rockets · '+world.stats.helicopterShots+' helicopter rounds';
+  }
+  ctx.setTransform(dpr,0,0,dpr,0,0);drawCampaign(ctx,width,height,world,view);
+ }
+ controls=installPilotControls({stick:$('pilotStick'),knob:$('pilotKnob'),fire:$('heliFire'),turn:$('heliTurn'),canControl:()=>mode==='play'&&world&&!world.paused&&world.helicopter.hp>0,onTurn:()=>turnAircraft(world),onEngage:()=>{follow=true;}});
++$('blueCapture').onclick=()=>{if(mode==='play')buyCaptureRifle(world);draw();};
+ $('blueSergeant').onclick=()=>{if(mode==='play')buySergeant(world,0,$('platoonTactic').value);draw();};
+ $('blueRifle').onclick=()=>{if(mode==='play')buyInfantry(world,'rifle');draw();};$('blueRocket').onclick=()=>{if(mode==='play')buyInfantry(world,'rocket');draw();};$('pause').onclick=()=>{if(world&&mode==='play'){world.paused=!world.paused;release();draw();}};
+ $('reset').textContent='Retry level';$('reset').onclick=$('resultNewGame').onclick=()=>{if(world)start(world.level.id);};$('endSession').onclick=$('resultMenu').onclick=menu;$('retryLoad').onclick=loadCampaign;$('followHelicopter').onclick=()=>{follow=true;draw();};
+diff --git a/docs/js/battlefield/campaign/world.js b/docs/js/battlefield/campaign/world.js
+index e530f6c..3c6068d 100644
+--- a/docs/js/battlefield/campaign/world.js
++++ b/docs/js/battlefield/campaign/world.js
+@@ -1,4 +1,4 @@
+-import {prunePlatoons,createPlatoonState,createSergeant,updatePlatoons,activePlatoons,platoonOrder,groupFor,permitsEngagement,PLATOON_TACTICS} from '../ai/platoons.js?v=2.2.0';
++import {prunePlatoons,createPlatoonState,createSergeant,updatePlatoons,activePlatoons,platoonOrder,groupFor,permitsEngagement,PLATOON_TACTICS} from '../ai/platoons.js?v=2.2.1';
+ import {planTerrainRocket} from '../terrain/ballistics.js?v=2.2.0';
+ import {planAirShot} from '../combat/airInterception.js?v=2.2.0';
+ // CP-02/03: pure campaign battlefield. UI injects input/orders; no DOM, storage or clock.
+@@ -14,6 +14,7 @@ import {rifleAssaultBase,rifleHoldBase} from '../bases/assaultOrders.js?v=2.2.0'
+ import {capturePoint,rocketDefenseBlast,updateTakeover,headquartersResult} from '../bases/takeover.js?v=2.2.0';
+ import {createCommander,updateCommander,commanderMovementOrder} from '../ai/redCommander.js?v=2.2.0';
+ import {purchaseUnit,accrueSupply} from '../economy/supply.js?v=2.2.0';
++import {rocketSupportGoal,recruitCaptureRifle} from '../ai/assaultRecovery.js?v=2.2.1';
+ import {createHelicopter,updateHelicopter,repairHelicopter,turnHelicopter,damageHelicopter} from '../aircraft/helicopter.js?v=2.2.0';
+ import {updateAircraftSupport} from '../aircraft/aircraftSupport.js?v=2.2.0';
+ import {updateHelicopterGun,resolveHelicopterHit} from '../combat/helicopterGun.js?v=2.2.0';
+@@ -40,6 +41,7 @@ export function createWorld(input,{seed=input.seed,systems={},platoons=false}={}
+ }
+ export function buyInfantry(w,type){if(w.paused||w.result)return {unit:null,reason:'paused-or-finished'};const c=w.commanders[0];return purchaseUnit(c.supply,type,w.units.filter(u=>u.hp>0&&u.team===0).length,kind=>{const u=spawn(w,0,kind,c.rules.spawnX);u.order={role:'garrison'};record(w,{type:'purchase',unitId:u.id,kind});return u;});}
+ export function buySergeant(w,team=0,strategy='assault'){return createSergeant(w,team,{strategy},(team,type,x)=>spawn(w,team,type,x),e=>record(w,e));}
++export function buyCaptureRifle(w,team=0){return recruitCaptureRifle(w,team,(t,k,x)=>spawn(w,t,k,x),e=>record(w,e));}
+ function groundTarget(w,u,includeBases=false){
+  const g=groupFor(w,u),policy=g?PLATOON_TACTICS[g.strategy]:null;
+  if(includeBases&&g?.strategy==='siege'){
+@@ -98,11 +100,11 @@ export function stepWorld(w,input={},count=1){
+   const platoonOrders=new Map(w.units.filter(u=>u.hp>0).map(u=>[u.id,platoonOrder(w,u)]));
+   const beforeChoices=w.systems.weapons?choices(w):new Map(),targets=new Map(w.units.filter(u=>u.hp>0).map(u=>[u.id,!w.systems.weapons?null:u.type==='rocket'?beforeChoices.get(u.id)?.target:groundTarget(w,u)]));
+   for(const u of w.units)if(u.hp>0){u.hitFlash=Math.max(0,u.hitFlash-dt);u.observedVelocity=0;u.y=groundY(w.level,u.x);
+-   if(u.guardBase===null&&!u.platoonId)for(const b of w.bases)if(!b.main&&b.team===u.team&&(b.x-u.x)*(u.team===0?1:-1)<=100&&(b.x-u.x)*(u.team===0?1:-1)>=-80&&assignDefender(b,u))break;
++   if(u.guardBase===null&&!u.platoonId&&!u.order?.captureReinforcement)for(const b of w.bases)if(!b.main&&b.team===u.team&&(b.x-u.x)*(u.team===0?1:-1)<=100&&(b.x-u.x)*(u.team===0?1:-1)>=-80&&assignDefender(b,u))break;
+    const engaging=!!targets.get(u.id),formation=platoonOrders.get(u.id),order=formation?null:commanderMovementOrder(w.commanders[u.team],u,w.units,dt),speed=Math.min(Math.abs(u.velocity)*(engaging?(u.type==='rifle'?.42:0):formation?.sprint?2:1),formation?.speed??order?.maxSpeed??Infinity);u.sprinting=!!formation?.sprint&&!engaging;u.withdrawing=!!formation?.withdraw;
+    if(w.systems.troops){let goal=u.team===0?w.level.world.width-40:40;
+     if(u.guardBase!==null){const b=w.bases.find(b=>b.x===u.guardBase);goal=b.x+(u.type==='rocket'?0:u.guardSlot===0?-43:43);move(w,u,goal,Math.abs(u.velocity)*dt*(engaging?(u.type==='rifle'?.42:0):1));if(Math.abs(u.x-goal)<1e-6){u.arrived=true;b.slots[u.type][u.guardSlot]=u.id;}}
+-    else{const b=w.systems.takeover&&(!formation||formation.allowCapture)?rifleAssaultBase(u,w.bases):null;if(formation)goal=formation.goalX;const hold=w.systems.takeover&&w.systems.rifleHold&&!formation?.withdraw?rifleHoldBase(u,w.bases):null;if(hold){const dir=u.team===0?1:-1;goal=dir*Math.min(goal*dir,(hold.x-dir*120)*dir);}if(b)goal=formation?Math.max(formation.captureMin,Math.min(formation.captureMax,capturePoint(b,u.team))):capturePoint(b,u.team);move(w,u,goal,(b?Math.abs(u.velocity)*(engaging?.42:formation?.sprint?2:1):speed)*dt);}
++    else{const b=w.systems.takeover&&(!formation||formation.allowCapture)?rifleAssaultBase(u,w.bases):null,support=w.systems.takeover&&!formation?rocketSupportGoal(u,w.bases):null;if(formation)goal=formation.goalX;else if(support!==null)goal=support;const hold=w.systems.takeover&&w.systems.rifleHold&&!formation?.withdraw?rifleHoldBase(u,w.bases):null;if(hold){const dir=u.team===0?1:-1;goal=dir*Math.min(goal*dir,(hold.x-dir*120)*dir);}if(b)goal=formation?Math.max(formation.captureMin,Math.min(formation.captureMax,capturePoint(b,u.team))):capturePoint(b,u.team);const recovering=support!==null&&(goal-u.x)*(u.team===0?1:-1)<0&&!engaging;move(w,u,goal,(b?Math.abs(u.velocity)*(engaging?.42:formation?.sprint?2:1):recovering?Math.abs(u.velocity):speed)*dt);}
+    }
+    u.mode='walk';u.state=engaging?(u.type==='rifle'?'fireWalk':'fireStop'):u.arrived?'guard':'march';
+   }
+diff --git a/docs/specs/implementation-status.md b/docs/specs/implementation-status.md
+index 3179b1f..0921d0e 100644
+--- a/docs/specs/implementation-status.md
++++ b/docs/specs/implementation-status.md
+@@ -327,3 +327,11 @@ Six-file UI/spec/test story from merged PR45 (`b2b91c8`). The existing platoon l
+ Real Run/Pause, step, reset, Fit/Zoom/pan and select handlers are shared with the existing test interaction registry. Actual initial value, living units, both sergeants' strength/phases and attacker/defender spending/bank are visible. Settings reset the episode; invalid seeds pause it and block both transport controls and scripted advance. Reset restores Fit. Ordinary pages expose no test hooks, and classic scenarios remain selectable. Lab module URL is versioned to refresh cached scene code.
+ 
+ Evidence at authoring: first focused browser run12/12 PASS (seven new plus five classic regressions); corrected-input run11/12 PASS, with one pause assertion sampling before its click completed. That assertion now samples after the actual pause handler. Final current-source PR CI is the remaining test gate; no pass is inferred for the corrected test until execution. New tests compare exact real-lab state/results at90s to the shared fixture in all three layouts and both directions, verify real capture and paid-defender240s unfinished outcome, reset replay, invalid-input blocking, camera changes, mobile settings/control bounds, and production Run/Pause with no test hooks. Six portrait/landscape screenshots were captured and inspected by implementer. Fresh adversarial review passed frozen source, independent VM-adapter negative/parity probes and all six screenshots, with no source blocker. Final current-tree browser CI and public preview verification remain the completion gates and will be recorded on the PR. Physical Safari and Campaign promotion remain outside this story.
++
++## Issue48 rocket/capture-cap recovery — CAP-01/03, CP-02, PL-02, QA-01
++
++Repairs the reported end-of-map deadlock without new damage/range/economy buffs. Independent rockets physically return to the near side of the nearest unresolved enemy structure, including past forward-only squad goals; platoons retain an overshot objective and allow followers to recover a legal position. Rockets hold for rifle capture after breach; they never capture buildings. Guards retain their existing posts.
++
++The explicit Campaign menu Capture rifle command spends the normal25 Supply at HQ and advances past friendly guard vacancies. At15 living troops it atomically retires one field rocketeer with no refund and recruits that rifleman, never a guard or front-line spawn. Normal cooldown/funds, pause/result gates and15 living cap remain. It is never automatic for blue. Failed factory/invalid/poor/paused/cooldown orders do not retire anyone or spend. Module versions are bumped along the Campaign dependency path so cached world/AI code cannot hide the repair.
++
++Local focused Campaign suite16/16 PASS, including mirrored recovery/fire, overshot formations, atomic cap/factory failures, guard preservation, physical rifle passage and real post-recovery HQ capture; full module suite187/187 PASS. Two new real-browser regressions cover actual rocket launches after overshoot and the menu's capped paid recruitment, pause gates and both mobile orientations. Local browser startup stalled before execution; GitHub CI and fresh independent review are pending and will be linked on the PR. No publication or completed browser evidence is inferred. Historical assault matrices precede this objective-order correction; no new balance tuning is claimed.
+diff --git a/tests-unit/campaign.test.js b/tests-unit/campaign.test.js
+index f8b617a..ece1d7a 100644
+--- a/tests-unit/campaign.test.js
++++ b/tests-unit/campaign.test.js
+@@ -4,6 +4,9 @@ import {readProgress,completeLevel,unlocked,PROGRESS_KEY} from '../docs/js/battl
+ import {createWorld,stepWorld,worldSnapshot,buyInfantry,explode,aircraftGround} from '../docs/js/battlefield/campaign/world.js';
+ import {groundY} from '../docs/js/battlefield/terrain/heightfield.js';
+ import {updateHelicopter,createHelicopter,parkedOnPad} from '../docs/js/battlefield/aircraft/helicopter.js';
++import {spawn,buyCaptureRifle,buySergeant} from '../docs/js/battlefield/campaign/world.js';
++import {captureRecruitmentStatus,recruitCaptureRifle} from '../docs/js/battlefield/ai/assaultRecovery.js';
++import {createSquad,addMember} from '../docs/js/battlefield/ai/squads.js';
+ const data=id=>JSON.parse(readFileSync('docs/campaign/'+id+'.json'));const manifest=()=>validateCampaign(data('campaign'));
+ test('CP-01 both JSON battlefields validate/clone, malformed maps/profile/footprints/factions rejected',()=>{
+  for(const id of ['first-assault','ridgeline']){const d=data(id),v=validateBattlefield(d);assert.deepEqual(validateBattlefield(v),v);d.world.width=999;assert.notEqual(v.world.width,999);}
+@@ -34,3 +37,43 @@ test('CP-03 helicopter terrain contact, configurable pad, repair/rearm preserve
+  const flight=createHelicopter(460);flight.x=1600;flight.y=320;flight.vy=100;flight.grounded=false;updateHelicopter(flight,{},1/120,()=>300,3600);assert.equal(flight.y,277);assert.ok(flight.grounded);assert.equal(flight.hp,65);
+  w.helicopter.hp=50;w.helicopter.ammo=0;stepWorld(w,{},120);assert.ok(w.helicopter.hp>54&&w.helicopter.ammo>29);stepWorld(w,{y:-1},240);assert.ok(w.helicopter.y<groundY(w.level,400)-40);const ammo=w.helicopter.ammo;stepWorld(w,{fire:true},120);assert.ok(w.helicopter.ammo<ammo);assert.ok(w.stats.helicopterShots>0);
+ });
++
++// CAP-01/03, CP-02: controlled regression setups, not natural balance wins.
++function recoveryWorld(team=0){const w=createWorld(data('first-assault'),{platoons:true,systems:{commanders:false,flight:false,repairs:false}});w.units=[];w.helicopter.hp=0;w.bases=w.bases.filter(b=>b.main&&b.team!==team);return w;}
++for(const team of[0,1])test(`CAP-01 rocket physically recovers from beyond HQ and fires, team${team}`,()=>{
++ const w=recoveryWorld(team),base=w.bases[0],u=spawn(w,team,'rocket',team===0?w.level.world.width-40:40),dir=team===0?1:-1;
++ const squad=createSquad(99,'assault',{rifle:0,rocket:1},0,w.commanders[team].rules);squad.phase='advance';squad.goalX=base.x-dir*60;addMember(squad,u);w.commanders[team].squads.push(squad);
++ const initial=u.x,hp=u.hp;for(let n=0;n<120*35;n++){const x=u.x;stepWorld(w);assert.ok(Math.abs(u.x-x)<=33/120+1e-7);}
++ assert.ok((initial-u.x)*dir>100);assert.ok(u.shotsFired>0);assert.ok(base.defensePoints<6);assert.equal(base.team,1-team);assert.equal(base.captureProgress,0);assert.equal(u.hp,hp);
++});
++for(const team of[0,1])test(`PL-02 overshot platoon retains enemy objective and recovers launchers, team${team}`,()=>{
++ const w=recoveryWorld(team),base=w.bases[0],edge=team===0?w.level.world.width-40:40;w.commanders[team].rules.spawnX=edge;
++ const {group}=buySergeant(w,team,'siege');assert.ok(group);group.phase='advance';group.launchedAt=0;
++ for(const slot of group.slots){const u=spawn(w,team,slot.type,edge);u.platoonId=group.id;u.platoonSlot=slot.index;u.order={role:'platoon',platoonId:group.id};slot.unitId=u.id;slot.joined=true;}
++ for(let n=0;n<120*35&&!w.stats.rocketShots;n++)stepWorld(w);
++ assert.equal(group.objectiveId,base.id);assert.ok(w.stats.rocketShots>0);assert.ok(w.units.some(u=>u.type==='rocket'&&(edge-u.x)*(team===0?1:-1)>100));
++});
++for(const team of[0,1])test(`CP-02 explicit capped capture recruitment pays, preserves guards and walks past friendly vacancies, team${team}`,()=>{
++ const w=createWorld(data('first-assault'),{systems:{commanders:false,flight:false,repairs:false,weapons:false}});w.units=[];
++ for(let i=0;i<15;i++)spawn(w,team,'rocket',w.commanders[team].rules.spawnX);
++ const guard=w.units[0],base=w.bases.find(b=>!b.main&&b.team===team);guard.guardBase=base.x;const guardHP=guard.hp;
++ const result=buyCaptureRifle(w,team);assert.ok(result.unit);assert.equal(result.unit.x,w.commanders[team].rules.spawnX);assert.equal(result.unit.hp,3);
++ assert.equal(w.units.filter(u=>u.hp>0&&u.team===team).length,15);assert.equal(w.units.filter(u=>u.retired).length,1);assert.equal(guard.hp,guardHP);
++ assert.equal(w.commanders[team].supply.spent,25);assert.equal(w.commanders[team].supply.balance,95);assert.equal(w.commanders[team].supply.ledger.length,1);assert.equal(w.commanders[team].supply.cooldown,2);
++ stepWorld(w,{},120*25);assert.equal(result.unit.guardBase,null);assert.ok((result.unit.x-base.x)*(team===0?1:-1)>0);assert.equal(result.unit.order.captureReinforcement,true);
++});
++test('CP-02 failed/paused/finished/cooldown/poor cap orders do not retire or charge, and guards cannot be exchanged',()=>{
++ for(const mode of['paused','finished','cooldown','poor','factory']){
++  const w=recoveryWorld();for(let i=0;i<15;i++)spawn(w,0,'rocket',500);const account=w.commanders[0].supply;
++  if(mode==='paused')w.paused=true;if(mode==='finished')w.result={winner:0};if(mode==='cooldown')account.cooldown=1;if(mode==='poor')account.balance=24;
++  const before=worldSnapshot(w),r=mode==='factory'?recruitCaptureRifle(w,0,()=>null):buyCaptureRifle(w);assert.equal(r.unit,null);assert.deepEqual(worldSnapshot(w),before);
++ }
++ const w=recoveryWorld();for(let i=0;i<15;i++){const u=spawn(w,0,'rocket',500);u.guardBase=500;}assert.equal(captureRecruitmentStatus(w),'no-field-rocketeer');assert.equal(buyCaptureRifle(w).unit,null);
++ assert.equal(captureRecruitmentStatus(w,2),'invalid-faction');
++});
++for(const team of[0,1])test(`CAP-03 full rocket army can recover a real HQ capture without restarting, team${team}`,()=>{
++ const w=recoveryWorld(team),base=w.bases[0];w.systems.weapons=false;base.defensePoints=0;base.x=team===0?1000:1800;
++ for(let i=0;i<15;i++)spawn(w,team,'rocket',team===0?w.level.world.width-40:40);
++ const r=buyCaptureRifle(w,team);assert.ok(r.unit);stepWorld(w,{},120*5);assert.equal(base.team,1-team);assert.ok(Math.abs(r.unit.x-w.commanders[team].rules.spawnX)<=47*5+1e-7);
++ for(let i=0;i<120*80&&!w.result;i++)stepWorld(w);assert.equal(w.result?.winner,team);assert.equal(base.team,team);assert.equal(w.commanders[team].supply.spent,25);
++});
+diff --git a/tests/campaign.spec.js b/tests/campaign.spec.js
+index 1679869..bab15a1 100644
+--- a/tests/campaign.spec.js
++++ b/tests/campaign.spec.js
+@@ -31,3 +31,17 @@ test('CP-01 failed/invalid JSON preserves menu and retries successfully; no part
+ test('CP-04 blocked persistent storage retains session unlock and honestly reports that it was not saved',async({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked');}}));await ready(page);await start(page);await setupCapture(page);await page.evaluate(()=>campaignTest.step(600));await expect(page.locator('#resultText')).toContainText('could not be saved');await page.click('#resultMenu');await expect(page.locator('[data-level="ridgeline"]')).toBeEnabled();await expect(page.locator('#campaignProgress')).toContainText('could not be saved');await page.reload();await expect(page.locator('[data-level="ridgeline"]')).toBeDisabled();
+ });
++
++test('CAP-01 Campaign rocketeer recovers after passing enemy HQ and launches real rockets',async({page})=>{
++ await page.setViewportSize({width:844,height:390});await ready(page);await start(page);
++ const id=await page.evaluate(()=>{const w=campaignTest.snapshot().world;campaignTest.systems({commanders:false,flight:false,repairs:false});for(const u of w.units)campaignTest.patchUnit(u.id,{hp:0});return campaignTest.spawn(0,'rocket',2760);});
++ await page.evaluate(()=>campaignTest.step(120*14));const w=(await snap(page)).world,u=w.units.find(u=>u.id===id),hq=w.bases.find(b=>b.id==='red-hq');expect(u.x).toBeLessThan(2600);expect(u.shotsFired).toBeGreaterThan(0);expect(hq.defensePoints).toBeLessThan(6);expect(hq.team).toBe(1);expect(hq.captureProgress).toBe(0);
++ await page.click('#menuToggle');await page.click('#jumpRed');await page.click('#menuToggle');await page.mouse.move(500,180);await page.mouse.down();await page.mouse.move(200,180);await page.mouse.up();await page.screenshot({path:'docs/quality/evidence/campaign-rocket-recovery.png'});
++});
++test('CP-02 actual capture-rifle action recovers a full army without free troops or guard theft',async({page})=>{
++ await ready(page);await start(page);await page.evaluate(()=>{const w=campaignTest.snapshot().world;campaignTest.systems({commanders:false,weapons:false,flight:false,repairs:false});for(const u of w.units)campaignTest.patchUnit(u.id,{hp:0});for(let i=0;i<15;i++)campaignTest.spawn(0,'rocket',2760);});
++ await expect(page.locator('#blueRifle')).toBeDisabled();await page.click('#menuToggle');await page.locator('#blueCapture').scrollIntoViewIfNeeded();await page.click('#pause');await expect(page.locator('#blueCapture')).toBeDisabled();expect((await page.evaluate(()=>campaignTest.interact.click('blueCapture'))).ok).toBe(false);await page.click('#pause');await page.locator('#blueCapture').scrollIntoViewIfNeeded();await expect(page.locator('#blueCapture')).toContainText('retire rocket');await page.click('#blueCapture');
++ let w=(await snap(page)).world;const fresh=w.units.find(u=>u.hp>0&&u.team===0&&u.type==='rifle');expect(fresh.x).toBe(170);expect(fresh.hp).toBe(3);expect(w.units.filter(u=>u.hp>0&&u.team===0)).toHaveLength(15);expect(w.units.filter(u=>u.retired)).toHaveLength(1);expect(w.commanders[0].supply.spent).toBe(25);expect(w.commanders[0].supply.balance).toBe(95);await expect(page.locator('#blueCapture')).toBeDisabled();
++ for(const[name,size]of[['portrait',{width:390,height:844}],['landscape',{width:844,height:390}]]){await page.setViewportSize(size);await page.locator('#blueCapture').scrollIntoViewIfNeeded();await expect(page.locator('#blueCapture')).toBeInViewport();await page.screenshot({path:'docs/quality/evidence/campaign-capture-recruit-'+name+'.png'});}
++ await page.click('#menuToggle');await page.evaluate(()=>campaignTest.step(120*25));w=(await snap(page)).world;const r=w.units.find(u=>u.id===fresh.id);expect(r.x).toBeGreaterThan(w.bases.find(b=>b.id==='blue-fob').x);expect(r.guardBase).toBeNull();expect(w.commanders[0].supply.spent).toBe(25);
++});
+diff --git a/docs/js/battlefield/ai/assaultRecovery.js b/docs/js/battlefield/ai/assaultRecovery.js
+new file mode 100644
+--- /dev/null
++++ b/docs/js/battlefield/ai/assaultRecovery.js
+@@ -0,0 +1,34 @@
++// CAP-01/03, CP-02: recover unresolved objectives; never grant capture to rockets.
++import {purchaseStatus,purchaseUnit,SUPPLY_RULES} from '../economy/supply.js?v=2.2.0';
++export function nearestEnemyBase(unit,bases){
++ return bases.filter(b=>b.team!==unit.team).sort((a,b)=>Math.abs(a.x-unit.x)-Math.abs(b.x-unit.x)||(a.x-b.x)*(unit.team===0?1:-1))[0]??null;
++}
++export function rocketSupportGoal(unit,bases){
++ if(unit.type!=='rocket'||unit.guardBase!==null)return null;
++ const base=nearestEnemyBase(unit,bases);return base?base.x-(unit.team===0?1:-1)*300:null;
++}
++const living=(w,team)=>w.units.filter(u=>u.hp>0&&u.team===team);
++function retiree(w,team){return living(w,team).filter(u=>u.type==='rocket'&&u.guardBase===null).sort((a,b)=>Number(!!a.platoonId)-Number(!!b.platoonId)||a.hp-b.hp||a.id-b.id)[0]??null;}
++export function captureRecruitmentStatus(w,team=0){
++ if(![0,1].includes(team))return 'invalid-faction';
++ if(w.paused||w.result)return 'paused-or-finished';
++ if(!w.bases.some(b=>b.team!==team))return 'no-capture-objective';
++ const count=living(w,team).length;
++ if(count>SUPPLY_RULES.unitLimit)return 'unit-limit';
++ if(count===SUPPLY_RULES.unitLimit&&!retiree(w,team))return 'no-field-rocketeer';
++ return purchaseStatus(w.commanders[team].supply,'rifle',count-(count===SUPPLY_RULES.unitLimit?1:0));
++}
++// Explicit player command. Retirement and the normal HQ purchase are atomic;
++// failed/paused/unaffordable orders never discard an existing paid soldier.
++export function recruitCaptureRifle(w,team=0,spawn,emit=()=>{}){
++ const reason=captureRecruitmentStatus(w,team);if(reason!=='ready')return {unit:null,reason};
++ const count=living(w,team).length,victim=count===SUPPLY_RULES.unitLimit?retiree(w,team):null;
++ const result=purchaseUnit(w.commanders[team].supply,'rifle',count-(victim?1:0),()=>{
++  const unit=spawn(team,'rifle',w.commanders[team].rules.spawnX);if(!unit)return null;
++  unit.order={role:'advance',captureReinforcement:true};
++  if(victim){victim.hp=0;victim.retired=true;emit({type:'unitRetired',team,unitId:victim.id,refund:0});}
++  return unit;
++ });
++ if(result.unit)emit({type:'captureRecruit',team,unitId:result.unit.id,retiredId:victim?.id??null});
++ return result;
++}

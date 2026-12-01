@@ -1,0 +1,54 @@
+{
+  "base": "d7101a8c3dbddc494a6914c77cee026dce4b1862",
+  "branch": "refs/heads/fix/48-rocket-recovery",
+  "files": {
+    "docs/campaign.html": {
+      "type": "file",
+      "sha256": "d7cbafeca381170230f8a7a1cc1e7da2ebbf13c08237c2829f829e727fc40398",
+      "bytes": 16987,
+      "mode": 384
+    },
+    "docs/js/battlefield/ai/platoons.js": {
+      "type": "file",
+      "sha256": "2eb60d81f44f81d9a79a8027d1e559e3c7339dfeee420bea22e7291285d01171",
+      "bytes": 11362,
+      "mode": 384
+    },
+    "docs/js/battlefield/campaign/scene.js": {
+      "type": "file",
+      "sha256": "abd95e98870794f1565c2c34134d314308d16c7def2c4a0489ac1c2e0e77de8c",
+      "bytes": 10425,
+      "mode": 384
+    },
+    "docs/js/battlefield/campaign/world.js": {
+      "type": "file",
+      "sha256": "fb9ea719d416b4e3143e872427ac27e22f5f3c595dcbbda9589d7189aa413acf",
+      "bytes": 17236,
+      "mode": 384
+    },
+    "docs/specs/implementation-status.md": {
+      "type": "file",
+      "sha256": "4efe9bf8926974a40cffd6e32bd6c364bc45819c869794e3cec21024af2e58c6",
+      "bytes": 74823,
+      "mode": 384
+    },
+    "tests-unit/campaign.test.js": {
+      "type": "file",
+      "sha256": "88c8627c4a4b520b03be451d79bc619c6aa28da7c7aea7bb63d643d95f4302f3",
+      "bytes": 11724,
+      "mode": 384
+    },
+    "tests/campaign.spec.js": {
+      "type": "file",
+      "sha256": "e88f377c718407d8a5994945037f9c862a9d19a672dc08242921f6b108fe3bd8",
+      "bytes": 11220,
+      "mode": 384
+    },
+    "docs/js/battlefield/ai/assaultRecovery.js": {
+      "type": "file",
+      "sha256": "efb87a29b86219398349da8891ad5d6e378bc2d1ab55ea9fce5f7849065ef935",
+      "bytes": 2194,
+      "mode": 384
+    }
+  }
+}

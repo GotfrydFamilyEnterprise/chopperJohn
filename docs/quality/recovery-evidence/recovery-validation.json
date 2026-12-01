@@ -1,0 +1,77 @@
+{
+  "structure": "PASS",
+  "dag_nodes": 21,
+  "enriched_existing_subtasks": 31,
+  "fields_per_record": 16,
+  "checkpoint_characters": 7599,
+  "checkpoint_words": 885,
+  "patch_against_exact_base": "PASS",
+  "no_gameplay_diff": "PASS",
+  "original_worktrees": [
+    {
+      "path": "/workspace/chopperJohn",
+      "state": "PASS"
+    },
+    {
+      "path": "/workspace/chopperJohn-combined",
+      "state": "PASS"
+    },
+    {
+      "path": "/workspace/chopperJohn-fob-balance",
+      "state": "PASS"
+    },
+    {
+      "path": "/workspace/chopperJohn-game-plan",
+      "state": "PASS"
+    },
+    {
+      "path": "/workspace/chopperJohn-monte-carlo",
+      "state": "PASS"
+    },
+    {
+      "path": "/workspace/chopperJohn-playable",
+      "state": "PASS"
+    },
+    {
+      "path": "/workspace/chopperJohn-recovery",
+      "state": "PASS"
+    },
+    {
+      "path": "/workspace/chopperJohn-reinforcement",
+      "state": "PASS"
+    },
+    {
+      "path": "/workspace/chopperJohn-roadmap",
+      "state": "PASS"
+    },
+    {
+      "path": "/workspace/chopperJohn-work-dag",
+      "state": "PASS"
+    }
+  ],
+  "full_preservation": "PASS",
+  "known_feature_blocker": "FAIL_KNOWN_BLOCKER",
+  "status_classifications": {
+    "R0": "PARTIALLY_COMPLETE",
+    "T1": "VERIFIED_COMPLETE",
+    "T2": "VERIFIED_COMPLETE",
+    "T3": "VERIFIED_COMPLETE",
+    "T4": "VERIFIED_COMPLETE",
+    "B1": "VERIFIED_COMPLETE",
+    "B2": "VERIFIED_COMPLETE",
+    "T5": "VERIFIED_COMPLETE",
+    "T6": "PARTIALLY_COMPLETE",
+    "T7": "BLOCKED",
+    "T8": "NOT_STARTED",
+    "T9": "NOT_STARTED",
+    "T10": "BLOCKED",
+    "T11": "BLOCKED",
+    "T12": "PARTIALLY_COMPLETE",
+    "B3": "VERIFIED_COMPLETE",
+    "B4": "VERIFIED_COMPLETE",
+    "B5": "VERIFIED_COMPLETE",
+    "B6": "VERIFIED_COMPLETE",
+    "B7": "BLOCKED",
+    "B8": "VERIFIED_COMPLETE"
+  }
+}

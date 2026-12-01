@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "repository": "GotfrydFamilyEnterprise/chopperJohn",
+  "owner": "GotfrydFamilyEnterprise",
+  "projectTitle": "ChopperJohn — Roadmap & Delivery",
+  "projectDescription": "Issue-driven delivery for platoon command, tactical balance and JSON campaign progression. Preview and production verification are separate gates.",
+  "stages": [
+    "Backlog",
+    "Ready",
+    "In progress",
+    "In review",
+    "Done"
+  ],
+  "priorities": [
+    "P0",
+    "P1",
+    "P2"
+  ],
+  "releases": [
+    {
+      "title": "v2.2 — Cohesion and tactical lab",
+      "description": "Current implementation: cohesion,60/80 retreat/regroup, tactical lab, controlled evidence and validated release."
+    },
+    {
+      "title": "v2.3 — Defended-base and combined-arms balance",
+      "description": "Proposed next: defended FOB assaults, measured helicopter coordination and robust/adaptive tactics."
+    },
+    {
+      "title": "v2.4 — Terrain and campaign progression",
+      "description": "Proposed later: terrain-sensitive platoon tactics and additional JSON campaign progression."
+    },
+    {
+      "title": "Delivery workflow",
+      "description": "Project workflow, issue discipline and repeatable validated releases."
+    }
+  ],
+  "items": [
+    {
+      "key": "leader-cohesion",
+      "title": "Keep the sergeant physically with the fighting platoon",
+      "release": "v2.2 — Cohesion and tactical lab",
+      "area": "Command",
+      "priority": "P1",
+      "stage": "In review",
+      "goal": "The leader remains near the joined fighting cohort and supports bounded capture movement rather than parking far behind.",
+      "acceptance": [
+        "Compact fighting slots remain within220 units; capture movement obeys a280-unit leash.",
+        "Leader target band240 accommodates every supported survivor composition; physical movement never teleports.",
+        "Above-threshold rifle casualties cannot immobilize a rocket-heavy surviving group.",
+        "Preserve ordinary unit health, weapon ranges, terrain walking, gait and guard posts."
+      ],
+      "depends_on": [],
+      "evidence": "Local v2.2 implementation and evidence are on feature/sergeant-platoons (implementation commits1e38337,49a30ee,ef06569). PR #14 currently still exposes its earlier v2.1 head; pushing final v2.2 is tracked separately. 158 module assertions and648 final controlled simulation rows pass; final browser/visual/release gates remain open. Do not mark Done solely from source implementation. Requirements PL-07; exhaustive6825 cohort geometries,216 physical roster lifecycles and10 casualty cohorts pass."
+    },
+    {
+      "key": "retreat-regroup",
+      "title": "Withdraw at60% strength and regroup before resuming at80%",
+      "release": "v2.2 — Cohesion and tactical lab",
+      "area": "Command",
+      "priority": "P1",
+      "stage": "In review",
+      "goal": "A depleted platoon withdraws together, rebuilds physically and makes a deliberate second attack.",
+      "acceptance": [
+        "Trigger at60% or less combat-ready roster strength, including the leader and excluding incoming replacements.",
+        "Choose a fixed rear regroup point or eligible friendly cover; no free health, damage or speed bonus.",
+        "Regroup in actual individual positions for at least6s; resume only at80% or more assembled strength.",
+        "Handle repeated losses, all supported roster sizes, pause, results, reset and leader death."
+      ],
+      "depends_on": [
+        "leader-cohesion"
+      ],
+      "evidence": "Local v2.2 implementation and evidence are on feature/sergeant-platoons (implementation commits1e38337,49a30ee,ef06569). PR #14 currently still exposes its earlier v2.1 head; pushing final v2.2 is tracked separately. 158 module assertions and648 final controlled simulation rows pass; final browser/visual/release gates remain open. Do not mark Done solely from source implementation. Requirements PL-08; threshold and larger-roster deadlocks have independent regression evidence."
+    },
+    {
+      "key": "paid-lifecycle",
+      "title": "Preserve paid resupply, leader-loss cancellation and combat/capture safeguards",
+      "release": "v2.2 — Cohesion and tactical lab",
+      "area": "Command",
+      "priority": "P1",
+      "stage": "In review",
+      "goal": "Cohesion and retreat use the existing fair economy and shared combat rules.",
+      "acceptance": [
+        "Each casualty or capture detachment queues one same-type paid HQ replacement at25/60 Supply.",
+        "Respect2s cooldown,15-unit cap and insufficient-funds queues;2× catch-up ends on joining.",
+        "Leader death stops platoon resupply and retains already-paid survivors.",
+        "Retreat and incoming joining cannot silently override capture rules; legitimate priority AA and ordinary rifle fire-walk remain.",
+        "Ordinary blue units remain manual outside explicitly deployed platoons."
+      ],
+      "depends_on": [
+        "retreat-regroup"
+      ],
+      "evidence": "Local v2.2 implementation and evidence are on feature/sergeant-platoons (implementation commits1e38337,49a30ee,ef06569). PR #14 currently still exposes its earlier v2.1 head; pushing final v2.2 is tracked separately. 158 module assertions and648 final controlled simulation rows pass; final browser/visual/release gates remain open. Do not mark Done solely from source implementation. Requirements PL-01/03/07/08; no hidden stat buffs."
+    },
+    {
+      "key": "tactical-lab",
+      "title": "Deliver the JSON-driven playable platoon tactics laboratory",
+      "release": "v2.2 — Cohesion and tactical lab",
+      "area": "Simulation",
+      "priority": "P1",
+      "stage": "In review",
+      "goal": "Make isolated forces, doctrines and base interactions visible and reproducible.",
+      "acceptance": [
+        "Load a validated JSON catalog with smaller/equal/larger independent forces and empty/staffed/supplied FOBs.",
+        "Offer3R2K,4R1K and2R3K attackers, doctrines, seed and mirrored sides with fresh reset.",
+        "Use the same Campaign units, projectiles, damage, cover, breach/capture and Supply primitives.",
+        "Provide horizontal mobile controls and actual button/select test hooks only under?test.",
+        "Label scenario grants, fixed-force versus paid-resupply modes and legacy comparison honestly."
+      ],
+      "depends_on": [
+        "leader-cohesion",
+        "retreat-regroup"
+      ],
+      "evidence": "Local v2.2 implementation and evidence are on feature/sergeant-platoons (implementation commits1e38337,49a30ee,ef06569). PR #14 currently still exposes its earlier v2.1 head; pushing final v2.2 is tracked separately. 158 module assertions and648 final controlled simulation rows pass; final browser/visual/release gates remain open. Do not mark Done solely from source implementation. Requirements PL-09; docs/platoon-lab.html and docs/platoon-lab/encounters.json."
+    },
+    {
+      "key": "controlled-study",
+      "title": "Publish the controlled, Supply-aware platoon comparison and findings",
+      "release": "v2.2 — Cohesion and tactical lab",
+      "area": "Balance",
+      "priority": "P1",
+      "stage": "In review",
+      "goal": "Determine where grouping helps or hurts without confusing formation effects with more spending or troops.",
+      "acceptance": [
+        "Compare matched initial units, positions, HP, seed and purchase settings within each controller comparison.",
+        "Record outcomes, stop times, breach/capture, survivor value, HP, additional Supply and retreat/regroup/resume.",
+        "Separate fixed-force cases from paid replacement cases, unequal force values and preassembly grants.",
+        "Report paired mirrors separately from independent seeds and preserve discordant outcomes.",
+        "Publish readable filterable results, raw evidence and both positive and negative findings."
+      ],
+      "depends_on": [
+        "tactical-lab"
+      ],
+      "evidence": "Local v2.2 implementation and evidence are on feature/sergeant-platoons (implementation commits1e38337,49a30ee,ef06569). PR #14 currently still exposes its earlier v2.1 head; pushing final v2.2 is tracked separately. 158 module assertions and648 final controlled simulation rows pass; final browser/visual/release gates remain open. Do not mark Done solely from source implementation. Requirements PL-10;648 runs,8 exact independent replays and108 report-card audits pass. No staffed or supplied FOB capture was demonstrated by the tested five-person forces."
+    },
+    {
+      "key": "browser-finish",
+      "title": "Finish retreat/regroup browser validation and mobile screenshots",
+      "release": "v2.2 — Cohesion and tactical lab",
+      "area": "QA",
+      "priority": "P0",
+      "stage": "In progress",
+      "goal": "Close the remaining real-browser acceptance gap before v2.2 release.",
+      "acceptance": [
+        "Run the corrected async-readiness and isolated retreat fixture through real Playwright browser controls.",
+        "Verify physical withdrawal, regroup status, no fixed-case free recruitment, portrait/landscape bounds and screenshot fidelity.",
+        "Keep the158 passing module checks and full existing browser regressions green.",
+        "Retain failed attempts as diagnostics; record final executed results accurately."
+      ],
+      "depends_on": [
+        "leader-cohesion",
+        "retreat-regroup",
+        "tactical-lab"
+      ],
+      "evidence": "First full browser run128PASS/1FAIL; corrected focused attempt4PASS/1FAIL. Failures were test readiness/scenario assumptions; the latest fixture correction still needs an executed retest. Four inspected captures pass, three retreat/regroup captures remain pending."
+    },
+    {
+      "key": "independent-acceptance",
+      "title": "Finalize adversarial review and mobile acceptance for v2.2",
+      "release": "v2.2 — Cohesion and tactical lab",
+      "area": "QA",
+      "priority": "P0",
+      "stage": "Ready",
+      "goal": "A fresh reviewer challenges the actual behavior and evidence before user acceptance.",
+      "acceptance": [
+        "Map PL-07–10 to PASS/FAIL/UNVERIFIED with exact tests, traces and inspected screenshots.",
+        "Inspect actual retreat/regroup mobile captures plus Campaign status, capture and report views.",
+        "Resolve blocking discrepancies and distinguish supplied execution from reviewer-owned execution.",
+        "Keep physical Safari/Home Screen checks explicitly UNVERIFIED until performed; do not invent merge approval."
+      ],
+      "depends_on": [
+        "browser-finish",
+        "controlled-study"
+      ],
+      "evidence": "Independent source/data review currently finds no remaining source blocker. Formal recommendation remains INSUFFICIENT EVIDENCE pending browser/visual/publication gates."
+    },
+    {
+      "key": "release-v22",
+      "title": "Publish the validated v2.2 preview and update PR14",
+      "release": "v2.2 — Cohesion and tactical lab",
+      "area": "Release",
+      "priority": "P0",
+      "stage": "Backlog",
+      "goal": "Make the validated build playable and reviewable before production acceptance.",
+      "acceptance": [
+        "Commit current v2.2 source, final tests and reviewed evidence; push them to PR #14.",
+        "Publish and verify public Campaign, tactics-lab and results URLs with correct version/provenance.",
+        "Provide concise mobile review instructions and known limitations.",
+        "Keep preview publication distinct from production; do not merge automatically."
+      ],
+      "depends_on": [
+        "browser-finish",
+        "independent-acceptance"
+      ],
+      "evidence": "Public preview is currently v2.1; PR14 is open/unmerged at b8aed58. Do not label v2.2 released yet."
+    },
+    {
+      "key": "production-v22",
+      "title": "Accept v2.2 on mobile, merge PR14 and verify GitHub Pages",
+      "release": "v2.2 — Cohesion and tactical lab",
+      "area": "Release",
+      "priority": "P0",
+      "stage": "Backlog",
+      "goal": "Ship the accepted build to main/production with actual live-version verification.",
+      "acceptance": [
+        "Complete mobile review and reconcile any remaining blocking acceptance findings.",
+        "Obtain explicit user authorization before merging PR #14.",
+        "Verify required CI, perform the approved merge and verify the GitHub Pages deployment.",
+        "Record production source commit, workflow result, live version and playable URL; close release issues only with evidence."
+      ],
+      "depends_on": [
+        "release-v22",
+        "physical-mobile",
+        "independent-acceptance"
+      ],
+      "evidence": "Current production/master remains the previous release; no merge authorization for v2.2 has been given."
+    },
+    {
+      "key": "defended-base-balance",
+      "title": "Find viable, balanced assaults against staffed FOBs",
+      "release": "v2.3 — Defended-base and combined-arms balance",
+      "area": "Balance",
+      "priority": "P1",
+      "stage": "Backlog",
+      "goal": "Address the demonstrated defended-base stalemate without erasing the defensive advantage.",
+      "acceptance": [
+        "Retain the current fixed/supplied FOB baselines and define success/cost/duration metrics before tuning.",
+        "Compare additional assault sizes/mixes, screened rockets and regroup strategies using real paid troops.",
+        "Demonstrate feasible capture routes and their costs; keep rocket-only breach and rifle-required capture.",
+        "Select changes from repeatable evidence and report tradeoffs rather than forcing every five-person attack to win."
+      ],
+      "depends_on": [
+        "controlled-study"
+      ],
+      "evidence": ""
+    },
+    {
+      "key": "air-ground-coordination",
+      "title": "Measure helicopter support with cohesive platoons against FOBs and HQs",
+      "release": "v2.3 — Defended-base and combined-arms balance",
+      "area": "Balance",
+      "priority": "P1",
+      "stage": "Backlog",
+      "goal": "Measure the combined-arms benefit and support burden after the new ground command behavior.",
+      "acceptance": [
+        "Use actual flight/fire controls, ammo, rearm/repair, paid aircraft replacement and enemy AA.",
+        "Compare no, limited and sustained support under matching purchase policies and stated seeds.",
+        "Track actual capture times, Supply, aircraft rounds/sorties and platoon survival.",
+        "Preserve helicopter-first threat handling and launcher responsibility splits; make no universal necessity claim."
+      ],
+      "depends_on": [
+        "defended-base-balance",
+        "release-v22"
+      ],
+      "evidence": ""
+    },
+    {
+      "key": "robust-balance-study",
+      "title": "Expand tactical sample sizes and investigate mirror sensitivity",
+      "release": "v2.3 — Defended-base and combined-arms balance",
+      "area": "Simulation",
+      "priority": "P1",
+      "stage": "Backlog",
+      "goal": "Check whether the current three-seed advantages survive wider sampling.",
+      "acceptance": [
+        "Predeclare targeted cases and seed counts, using at least20 independent seeds for critical balance decisions.",
+        "Keep paired colors distinct from independent samples and investigate outcome-discordant pairs.",
+        "Report uncertainty, unresolved outcomes, HP and resource efficiency at clearly stated stop conditions.",
+        "Preserve current648 rows as a versioned baseline and regenerate report findings from fresh results."
+      ],
+      "depends_on": [
+        "controlled-study"
+      ],
+      "evidence": ""
+    },
+    {
+      "key": "adaptive-red-command",
+      "title": "Select red doctrine and objectives from observable battlefield conditions",
+      "release": "v2.3 — Defended-base and combined-arms balance",
+      "area": "Command",
+      "priority": "P2",
+      "stage": "Backlog",
+      "goal": "Make enemy pressure more varied and purposeful without cheating or asymmetric prices.",
+      "acceptance": [
+        "Define deterministic observations for force composition, nearby threats, defenses and public positions.",
+        "Compare doctrine/objective choices against fixed-policy baselines before enabling them.",
+        "Retain garrison/emergency/AA purchase priorities and normal Supply/cooldown/cap.",
+        "Keep blue provisioning manual except for explicitly authorized platoons."
+      ],
+      "depends_on": [
+        "defended-base-balance",
+        "robust-balance-study"
+      ],
+      "evidence": ""
+    },
+    {
+      "key": "terrain-tactics",
+      "title": "Add terrain-sensitive platoon and regroup scenarios",
+      "release": "v2.4 — Terrain and campaign progression",
+      "area": "Levels",
+      "priority": "P1",
+      "stage": "Backlog",
+      "goal": "Test whether cohesion and retreat work across hills, valleys and reverse-slope cover.",
+      "acceptance": [
+        "Add validated JSON scenarios for uneven approach, crest defense and reverse-slope regroup.",
+        "Use real surface travel, line of sight, angled bullets and height-dependent rocket trajectories.",
+        "Verify leader/cohort proximity and paid reinforcement travel over slopes without teleportation.",
+        "Compare matched doctrines and force values; document terrain-specific strengths and weaknesses."
+      ],
+      "depends_on": [
+        "release-v22",
+        "robust-balance-study"
+      ],
+      "evidence": ""
+    },
+    {
+      "key": "campaign-expansion",
+      "title": "Expand the JSON campaign with measured progression and support demands",
+      "release": "v2.4 — Terrain and campaign progression",
+      "area": "Levels",
+      "priority": "P2",
+      "stage": "Backlog",
+      "goal": "Add levels that require increasingly capable combined-arms play through configuration.",
+      "acceptance": [
+        "Design new mission JSON and catalog progression with explicit objectives and fair starting resources.",
+        "Keep retry, unlock/persistence, menu and existing missions working.",
+        "Measure the benefit/cost of helicopter support and ground tactics across the proposed difficulty sequence.",
+        "Avoid hidden level-specific HP, damage or income bonuses and unsupported claims of mandatory air support."
+      ],
+      "depends_on": [
+        "air-ground-coordination",
+        "terrain-tactics"
+      ],
+      "evidence": ""
+    },
+    {
+      "key": "physical-mobile",
+      "title": "Verify physical iPhone Safari and Home Screen gameplay",
+      "release": "v2.2 — Cohesion and tactical lab",
+      "area": "QA",
+      "priority": "P1",
+      "stage": "Backlog",
+      "goal": "Close physical-device behaviors that desktop Chromium cannot prove.",
+      "acceptance": [
+        "Verify portrait/landscape controls, selection prevention and menu scrolling on an actual iPhone.",
+        "Verify Safari fullscreen guidance and Add to Home Screen standalone launch.",
+        "Play retreat/regroup, troop purchasing, helicopter controls and an actual capture.",
+        "Record device/browser/version and evidence; do not substitute emulation for device verification."
+      ],
+      "depends_on": [
+        "release-v22"
+      ],
+      "evidence": ""
+    },
+    {
+      "key": "issue-workflow",
+      "title": "Establish issue-driven delivery, project stages and roadmap maintenance",
+      "release": "Delivery workflow",
+      "area": "Delivery",
+      "priority": "P1",
+      "stage": "In progress",
+      "goal": "Use GitHub issues and a project as the operational backlog instead of scattered chat history.",
+      "acceptance": [
+        "Create/reuse a linked GitHub project with Backlog, Ready, In progress, In review and Done stages.",
+        "Create linked work items with acceptance criteria, release, priority, dependencies and evidence.",
+        "Add a repository roadmap and lightweight issue templates; keep existing work/history intact.",
+        "Link PRs to issues; Done requires applicable validation and verified delivery, with no automatic merge."
+      ],
+      "depends_on": [],
+      "evidence": ""
+    },
+    {
+      "key": "release-traceability",
+      "title": "Make release verification and evidence links repeatable",
+      "release": "Delivery workflow",
+      "area": "Delivery",
+      "priority": "P1",
+      "stage": "Backlog",
+      "goal": "Prevent code completion from being mistaken for a published release.",
+      "acceptance": [
+        "Associate each release with issue scope, source commit, CI run, deployment and playable URL.",
+        "Expose and verify the live version after accepted merge; report deployment failures accurately.",
+        "Retain downloadable browser evidence and concise mobile review instructions.",
+        "Keep experimental previews distinct from production and do not enable automatic merging."
+      ],
+      "depends_on": [
+        "issue-workflow",
+        "release-v22"
+      ],
+      "evidence": ""
+    }
+  ]
+}

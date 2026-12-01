@@ -1,0 +1,2 @@
+{"levels":["first-assault","ridgeline"],"catalogueCount":2}
+{"unsupportedDoctrineSurvives":false,"factionKeys":["team","controller","spawnX","rallyX","defenseX","supply","opening","wave"]}

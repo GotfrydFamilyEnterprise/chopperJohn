@@ -1,4 +1,7 @@
 # Design decisions and changes recorded from ChopperJohn conversation
+
+> Older sections below record decision history. Current Campaign contracts and explicit later user scope supersede earlier range, capture-out-of-scope, automatic-blue and unpaid-aircraft clauses. The original FOB-defect declaration is historical; do not reactivate it as an unresolved current defect. See the current scope entry at the end and `docs/project/recovery-checkpoint.md`.
+
 Last updated 2026-10-25. This file records *why* the current agreed specification differs from earlier iterations.
 
 1. User wanted a mobile browser game for immediate iPhone play and GitHub Pages delivery, developing ChopperJohn in the existing repository rather than replacing legacy Unity project.
@@ -56,3 +59,12 @@ User requested angled bullet appearance, uneven rocketeer approaches, increased 
 
 ## Terrain Lab v0.4 relative height instead of a distance cap
 User supersedes the fixed800 rule: use height difference between weapon and target. Keep approximate800 equal-ground baseline by calibrating constant launch power413.6, rather than retaining520 power and silently increasing level-ground reach. No absolute-altitude bonus, height damage boost or arbitrary linear range multiplier. Actual ballistic feasibility stays authoritative. Clear-air range is approximate diagnostics only; mirrored860-unit presets expose the difference.
+
+
+## Recovery consolidation: current scope and unresolved choices
+
+- User accepted the observed troop strength, paused more helicopter/balance experiments for now, and requested Campaign integration followed by several authored JSON levels, plus a repair for rocketeers overshooting structures and a full-cap capture deadlock. These requests do not authorize hidden stat/economy buffs or rocket capture.
+- Several levels were requested; three was an implementer-proposed first pack. Exact Campaign doctrine name/default recipe, precise mission count/pacing and a retirement-command UX are not recovered explicit user decisions. The existing draft must be reviewed rather than labeled pre-approved.
+- The latest user task suspends feature development for operational recovery. Preserve all WIP; enrich the existing tree, verify the handoff and stop before applying the known B7 fix.
+- Current code status, evidence limits, superseded critical paths and rejected experiments are in linked node records, not inferred from older chronological sections. Normal GitHub Pages is canonical production; the old raw.githack preview is not the normal hosting route.
+- Paid platoons are the explicit exception to manual Blue recruitment. The normal fair account rules and3R+2K free opening remain; later BAL/CP/TL contracts override historical fixed-ground-arc/25-radius/free-replacement proposals.

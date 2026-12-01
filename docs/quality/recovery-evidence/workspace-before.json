@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "observed_at_utc": "2026-12-01T04:50:26.347243+00:00",
+  "scope": "All pre-existing worktrees: branch/head/index semantics, dirty and untracked files, protected browser code/tests/config. Six named evidence directories copied in full. No dependency symlink followed; unchanged Unity trees not traversed.",
+  "backup_directory": "/workspace/recovery-preservation/operational-reset",
+  "refs": "07da73369e599cc8e97804709e72e08a8bf871d7 refs/heads/backup/platoon-v22-local-07da733\n8806e6dd115cd79eb0b2b3232856e0bf135d77ae refs/heads/chore/github-roadmap\nbfb3919fd012ce600bba28cec3b14e37489bfbc2 refs/heads/chore/work-dag-integration\ncdaaceba961bbbf3da16ec71e4b25323c75290f6 refs/heads/docs/37-end-to-end-game-plan\n0c99139f88f71a8dfdc0a13d74e502b8c1cc4375 refs/heads/docs/v1-helicopter-plan\n6c87e87f30ebe4e271198ee13fba46bbd146e03a refs/heads/feature/34-paid-fob-assault-harness\nf439beb8cc3e8ecfe9cb5c2641e4694db0370946 refs/heads/feature/40-monte-carlo-assaults\n86e14dec65731b3d170257a52a73ab6d6c20d8d8 refs/heads/feature/42-reinforcement-response\n337f92c27986feee8e085fbd2bb00d11811b8fa3 refs/heads/feature/44-combined-assaults\n77a5a2e8d9083d7319b7236ab59a5eb63b10b9af refs/heads/feature/46-playable-assaults\nda8a4d302172da7e04e1ac9f1c90bff5bbb647f5 refs/heads/feature/base-takeover\n23cae861fdbc19a90d6f2a3f0b0a507f50780a06 refs/heads/feature/battlefield-fullscreen\nc3785d878f9c476c8894999b14d847892f213aa7 refs/heads/feature/main-menu-and-tutorial\nb77486ac85f3cbb1ea14fb7beb162e385daaf2c5 refs/heads/feature/manual-blue-and-air-balance\n994a9a992caf746c11d3148f7b2916bca3cd83e9 refs/heads/feature/red-supply-and-strategy\nbcaf18320be4331ec0670e36feef6b1b1fb23b01 refs/heads/feature/rocket-combat-and-bunker-cover\nfb0ba31dfc46542b1d5468c96802881930a02758 refs/heads/feature/sergeant-platoons\n0916daa8eab41c7ad984d590c07a22b71231a6d1 refs/heads/feature/shared-faction-economy\n803cc0fe3a3ad355984b068bcc54d76b63a071b2 refs/heads/feature/terrain-playground\n9e83dd441ab5aa30c0d03fff15b79aa2acccd6c6 refs/heads/feature/two-level-campaign\n8e9c70686eb54688545ada19fb3488fba86e1ddc refs/heads/feature/v1-battlefield-helicopter\nd7101a8c3dbddc494a6914c77cee026dce4b1862 refs/heads/fix/48-rocket-recovery\n22ae881756a67ed80d144a545c3b9144685c90aa refs/heads/fix/issue-1-physical-fob\nd7101a8c3dbddc494a6914c77cee026dce4b1862 refs/heads/master\nd7101a8c3dbddc494a6914c77cee026dce4b1862 refs/remotes/origin/HEAD\n97f08c115e8a5aa8a0e6687939429610f56f184f refs/remotes/origin/codex/add-work-dag-skill\nf0e19b49a6493c0a8eb602600c228bb4e5f834e6 refs/remotes/origin/docs/37-end-to-end-game-plan\n0c99139f88f71a8dfdc0a13d74e502b8c1cc4375 refs/remotes/origin/docs/v1-helicopter-plan\n6c87e87f30ebe4e271198ee13fba46bbd146e03a refs/remotes/origin/feature/34-paid-fob-assault-harness\nf439beb8cc3e8ecfe9cb5c2641e4694db0370946 refs/remotes/origin/feature/40-monte-carlo-assaults\n86e14dec65731b3d170257a52a73ab6d6c20d8d8 refs/remotes/origin/feature/42-reinforcement-response\nda8a4d302172da7e04e1ac9f1c90bff5bbb647f5 refs/remotes/origin/feature/base-takeover\n23cae861fdbc19a90d6f2a3f0b0a507f50780a06 refs/remotes/origin/feature/battlefield-fullscreen\nc3785d878f9c476c8894999b14d847892f213aa7 refs/remotes/origin/feature/main-menu-and-tutorial\nb77486ac85f3cbb1ea14fb7beb162e385daaf2c5 refs/remotes/origin/feature/manual-blue-and-air-balance\n994a9a992caf746c11d3148f7b2916bca3cd83e9 refs/remotes/origin/feature/red-supply-and-strategy\nbcaf18320be4331ec0670e36feef6b1b1fb23b01 refs/remotes/origin/feature/rocket-combat-and-bunker-cover\nfb0ba31dfc46542b1d5468c96802881930a02758 refs/remotes/origin/feature/sergeant-platoons\n0916daa8eab41c7ad984d590c07a22b71231a6d1 refs/remotes/origin/feature/shared-faction-economy\n803cc0fe3a3ad355984b068bcc54d76b63a071b2 refs/remotes/origin/feature/terrain-playground\nc9e459c7ac80ec74f3b3086a9d1be3e12769a204 refs/remotes/origin/feature/two-level-campaign\n8e9c70686eb54688545ada19fb3488fba86e1ddc refs/remotes/origin/feature/v1-battlefield-helicopter\n22ae881756a67ed80d144a545c3b9144685c90aa refs/remotes/origin/fix/issue-1-physical-fob\nd7101a8c3dbddc494a6914c77cee026dce4b1862 refs/remotes/origin/master\n",
+  "worktrees": [
+    {
+      "path": "/workspace/chopperJohn",
+      "head": "d7101a8c3dbddc494a6914c77cee026dce4b1862",
+      "branch": "refs/heads/master",
+      "status": "?? .github/ISSUE_TEMPLATE/\n?? .work-dag/\n?? CLAUDE.md\n?? docs/project-workflow.md\n?? docs/project/\n?? docs/quality/evidence/cohesion-browser-first-focused.txt\n?? docs/quality/evidence/cohesion-browser-first-full.txt\n?? docs/quality/evidence/cohesion-browser-focused.txt\n?? docs/quality/evidence/cohesion-browser-full.txt\n?? docs/quality/evidence/platoon-review-landscape-tactic.png\n?? docs/quality/evidence/platoon-review-report-390.png\n?? docs/quality/evidence/platoon-review-report-844.png\n?? docs/quality/evidence/platoon-review-sprint-landscape.png\n?? docs/quality/evidence/platoon-review-sprint-portrait.png\n?? docs/roadmap.md\n?? docs/token-efficient-workflow.md\n?? scripts/github-roadmap.mjs\n?? scripts/render-roadmap.mjs\n",
+      "index_entries_sha256": "110d8d918fdfb1536a0040e61a354a645bd6386f5e1b9a7913588aff0c3c03e6",
+      "dirty_paths": [],
+      "untracked_paths": [
+        ".github/ISSUE_TEMPLATE/bug.yml",
+        ".github/ISSUE_TEMPLATE/work-item.yml",
+        ".work-dag/dag.json",
+        ".work-dag/exercise.md",
+        "CLAUDE.md",
+        "docs/project-workflow.md",
+        "docs/project/github-state.json",
+        "docs/project/roadmap-plan.json",
+        "docs/quality/evidence/cohesion-browser-first-focused.txt",
+        "docs/quality/evidence/cohesion-browser-first-full.txt",
+        "docs/quality/evidence/cohesion-browser-focused.txt",
+        "docs/quality/evidence/cohesion-browser-full.txt",
+        "docs/quality/evidence/platoon-review-landscape-tactic.png",
+        "docs/quality/evidence/platoon-review-report-390.png",
+        "docs/quality/evidence/platoon-review-report-844.png",
+        "docs/quality/evidence/platoon-review-sprint-landscape.png",
+        "docs/quality/evidence/platoon-review-sprint-portrait.png",
+        "docs/roadmap.md",
+        "docs/token-efficient-workflow.md",
+        "scripts/github-roadmap.mjs",
+        "scripts/render-roadmap.mjs"
+      ],
+      "dirty_files": {
+        ".github/ISSUE_TEMPLATE/bug.yml": {
+          "type": "file",
+          "sha256": "5966ee03c6180f691c25442f4837d65e9891ca6f21e030e5d6c89d8e68c5a920",
+          "bytes": 573,
+          "mode": 384
+        },
+        ".github/ISSUE_TEMPLATE/work-item.yml": {
+          "type": "file",
+          "sha256": "33a58b0799ec0caa647ee82fde0937e35ff6ebc1e043a01c7e234a9a1003552b",
+          "bytes": 703,
+          "mode": 384
+        },
+        ".work-dag/dag.json": {
+          "type": "file",
+          "sha256": "b0d3d20860f6fd95b66159325c45d0cfdb6dcbc4b2040f35fb972587839d545b",
+          "bytes": 49537,
+          "mode": 384
+        },
+        ".work-dag/exercise.md": {
+          "type": "file",
+          "sha256": "8051bfae7005790e3a262918223d1f0c3933bbad21449583fd20ead34d4752b6",
+          "bytes": 935,
+          "mode": 384
+        },
+        "CLAUDE.md": {
+          "type": "file",
+          "sha256": "3664d387559ef3687fb67bad3056132f573171b18bbed540f15cb7a9fbfe3964",
+          "bytes": 225,
+          "mode": 384
+        },
+        "docs/project-workflow.md": {
+          "type": "file",
+          "sha256": "3839b32e0724fcc9869e38592bb34ff24210a2bc90785bc28d48b4d1e18ee35d",
+          "bytes": 1695,
+          "mode": 384
+        },
+        "docs/project/github-state.json": {
+          "type": "file",
+          "sha256": "023121c7d97752cf3851c9014885c1b4b2d1a164250c42b387033f7b51fcc0f8",
+          "bytes": 3511,
+          "mode": 384
+        },
+        "docs/project/roadmap-plan.json": {
+          "type": "file",
+          "sha256": "cb740036c97178708343981ce0014a427229cfc63d8a30f4ddc6d94ec294d0dc",
+          "bytes": 20973,
+          "mode": 384
+        },
+        "docs/quality/evidence/cohesion-browser-first-focused.txt": {
+          "type": "file",
+          "sha256": "c97176fa46d4aea211abf0a34138cd7ebb6b2454a3c89b102b9bc380c83beb9c",
+          "bytes": 27048,
+          "mode": 384
+        },
+        "docs/quality/evidence/cohesion-browser-first-full.txt": {
+          "type": "file",
+          "sha256": "9637453de5817eafcc157fcdc5ee3fa88e33a160276311027fd3ff735c9534be",
+          "bytes": 613828,
+          "mode": 384
+        },
+        "docs/quality/evidence/cohesion-browser-focused.txt": {
+          "type": "file",
+          "sha256": "c97176fa46d4aea211abf0a34138cd7ebb6b2454a3c89b102b9bc380c83beb9c",
+          "bytes": 27048,
+          "mode": 384
+        },
+        "docs/quality/evidence/cohesion-browser-full.txt": {
+          "type": "file",
+          "sha256": "9637453de5817eafcc157fcdc5ee3fa88e33a160276311027fd3ff735c9534be",
+          "bytes": 613828,
+          "mode": 384
+        },
+        "docs/quality/evidence/platoon-review-landscape-tactic.png": {
+          "type": "file",
+          "sha256": "1e0e31db5d2f8cbb0d11dce52bf55e6d2fd672e695058c754c2b23688ba2122c",
+          "bytes": 81599,
+          "mode": 384
+        },
+        "docs/quality/evidence/platoon-review-report-390.png": {
+          "type": "file",
+          "sha256": "3c8c53d40229c02cff41e53ad2c4c18d8f8198cc92250eaa4af6c117dde973e2",
+          "bytes": 261512,
+          "mode": 384
+        },
+        "docs/quality/evidence/platoon-review-report-844.png": {
+          "type": "file",
+          "sha256": "03886056827e4e8a5cc820969f99b8aa4a95ca7ee4aa1c48aca4c38dd9d6c7e8",
+          "bytes": 229167,
+          "mode": 384
+        },
+        "docs/quality/evidence/platoon-review-sprint-landscape.png": {
+          "type": "file",
+          "sha256": "b0c6d7d3a616a1a72ddf72a48d64afd7e322c99bb3f1bce36b0003dac5c29675",
+          "bytes": 48034,
+          "mode": 384
+        },
+        "docs/quality/evidence/platoon-review-sprint-portrait.png": {
+          "type": "file",
+          "sha256": "05ca6651294c9da0efe383ed89743a7ab3efe9eac91f99baf1f03adedc116d6a",
+          "bytes": 35611,
+          "mode": 384
+        },
+        "docs/roadmap.md": {
+          "type": "file",
+          "sha256": "c589ba95f7733d6d01a128fc64fc4ecae20a5638e3059e19057dfa80531ccd2a",
+          "bytes": 15285,
+          "mode": 384
+        },
+        "docs/token-efficient-workflow.md": {
+          "type": "file",
+          "sha256": "d0780f6154d006e61899080470170e1947d32ea91227500bb1784763432c138a",
+          "bytes": 4844,
+          "mode": 384
+        },
+        "scripts/github-roadmap.mjs": {
+          "type": "file",
+          "sha256": "52e0cac3aa6ab0cf5f07e131a54730cb16b80cfa1ba80e5dcdaef751c65e79e2",
+          "bytes": 9641,
+          "mode": 384
+        },
+        "scripts/render-roadmap.mjs": {
+          "type": "file",
+          "sha256": "5323e6d5cbb4d4dc052403bf9838909d3cab7f559cc3501fa3e2eda85b1259ef",
+          "bytes": 2276,
+          "mode": 384
+        }
+      },
+      "protected_file_count": 160,
+      "protected_digest": "84010eff03c46190e20434c691f933158f959b9ef9b00eb9c215cd7a74cc4618"
+    },
+    {
+      "path": "/workspace/chopperJohn-combined",
+      "head": "337f92c27986feee8e085fbd2bb00d11811b8fa3",
+      "branch": "refs/heads/feature/44-combined-assaults",
+      "status": "?? docs/quality/evidence/combined-assault-one-landscape.png\n?? docs/quality/evidence/combined-assault-support-landscape.png\n?? docs/quality/evidence/combined-assault-two-landscape.png\n?? node_modules\n",
+      "index_entries_sha256": "9c7095506f4e37948be00c912da3d17867365cbd72a94a39f32269a765b509ec",
+      "dirty_paths": [],
+      "untracked_paths": [
+        "docs/quality/evidence/combined-assault-one-landscape.png",
+        "docs/quality/evidence/combined-assault-support-landscape.png",
+        "docs/quality/evidence/combined-assault-two-landscape.png",
+        "node_modules"
+      ],
+      "dirty_files": {
+        "docs/quality/evidence/combined-assault-one-landscape.png": {
+          "type": "file",
+          "sha256": "e9d44decc951c70bcbf2957e68716a80d059dfdb07c878e3a040d5f5cfdf6d71",
+          "bytes": 17634,
+          "mode": 384
+        },
+        "docs/quality/evidence/combined-assault-support-landscape.png": {
+          "type": "file",
+          "sha256": "da635cc973ed7854b19131b74f6fbc88288f351d862116d320acad1d7bf3a7c9",
+          "bytes": 22815,
+          "mode": 384
+        },
+        "docs/quality/evidence/combined-assault-two-landscape.png": {
+          "type": "file",
+          "sha256": "19a4300ce1230e0ab2ef38084a1346cad17d49f677e6af60476334a58e25fc49",
+          "bytes": 17636,
+          "mode": 384
+        },
+        "node_modules": {
+          "type": "symlink",
+          "target": "/workspace/chopperJohn/node_modules"
+        }
+      },
+      "protected_file_count": 159,
+      "protected_digest": "306e0ca14b202f19a4f72686910bc6047b8cd307296d4e3e5b7031cf9adc2a8c"
+    },
+    {
+      "path": "/workspace/chopperJohn-fob-balance",
+      "head": "6c87e87f30ebe4e271198ee13fba46bbd146e03a",
+      "branch": "refs/heads/feature/34-paid-fob-assault-harness",
+      "status": "",
+      "index_entries_sha256": "97a711586a1366ec82d05ff44805507db26c023eec20ddd513debe53d9317893",
+      "dirty_paths": [],
+      "untracked_paths": [],
+      "dirty_files": {},
+      "protected_file_count": 153,
+      "protected_digest": "fe44d6003463c07f9b0cf505f3a599f42c6809ec3d44074fd6539b961800b996"
+    },
+    {
+      "path": "/workspace/chopperJohn-game-plan",
+      "head": "cdaaceba961bbbf3da16ec71e4b25323c75290f6",
+      "branch": "refs/heads/docs/37-end-to-end-game-plan",
+      "status": "",
+      "index_entries_sha256": "b8143f5fc03fbff21241ef98716d4252f68d38df8ed60c0835f3842d8e845692",
+      "dirty_paths": [],
+      "untracked_paths": [],
+      "dirty_files": {},
+      "protected_file_count": 153,
+      "protected_digest": "aadd39171973701b7239d097f80bae9d0ffa1be8a7fb035646bf4c893a2837a9"
+    },
+    {
+      "path": "/workspace/chopperJohn-monte-carlo",
+      "head": "f439beb8cc3e8ecfe9cb5c2641e4694db0370946",
+      "branch": "refs/heads/feature/40-monte-carlo-assaults",
+      "status": "",
+      "index_entries_sha256": "fdd97021434e04c285afab8e72c055e24379d8385ea90e38d0ec044190eeb1c3",
+      "dirty_paths": [],
+      "untracked_paths": [],
+      "dirty_files": {},
+      "protected_file_count": 155,
+      "protected_digest": "c995fa2843f8b9cb27e30ecd1c0d9a502e2fcd760fd50a78a844c5e3d3a14db7"
+    },
+    {
+      "path": "/workspace/chopperJohn-playable",
+      "head": "77a5a2e8d9083d7319b7236ab59a5eb63b10b9af",
+      "branch": "refs/heads/feature/46-playable-assaults",
+      "status": "?? docs/quality/evidence/playable-assault-landscape-assembly.png\n?? docs/quality/evidence/playable-assault-landscape-combat.png\n?? docs/quality/evidence/playable-assault-landscape-settings.png\n?? docs/quality/evidence/playable-assault-portrait-assembly.png\n?? docs/quality/evidence/playable-assault-portrait-combat.png\n?? docs/quality/evidence/playable-assault-portrait-settings.png\n?? node_modules\n",
+      "index_entries_sha256": "110d8d918fdfb1536a0040e61a354a645bd6386f5e1b9a7913588aff0c3c03e6",
+      "dirty_paths": [],
+      "untracked_paths": [
+        "docs/quality/evidence/playable-assault-landscape-assembly.png",
+        "docs/quality/evidence/playable-assault-landscape-combat.png",
+        "docs/quality/evidence/playable-assault-landscape-settings.png",
+        "docs/quality/evidence/playable-assault-portrait-assembly.png",
+        "docs/quality/evidence/playable-assault-portrait-combat.png",
+        "docs/quality/evidence/playable-assault-portrait-settings.png",
+        "node_modules"
+      ],
+      "dirty_files": {
+        "docs/quality/evidence/playable-assault-landscape-assembly.png": {
+          "type": "file",
+          "sha256": "6b4b1a6ddd2c668c75463ab47afa2c0bc8807d4b3e6aca4bc8d71cb1e3d6686d",
+          "bytes": 27164,
+          "mode": 384
+        },
+        "docs/quality/evidence/playable-assault-landscape-combat.png": {
+          "type": "file",
+          "sha256": "8e085395b7aab874a889092c97c52fa76d814ec221f2529c41bb2d05dc1a3b61",
+          "bytes": 24677,
+          "mode": 384
+        },
+        "docs/quality/evidence/playable-assault-landscape-settings.png": {
+          "type": "file",
+          "sha256": "e7b679515c0121f88b5bde5f14c3d1b8c277305d7fb88d251ba9151327b1a80f",
+          "bytes": 40852,
+          "mode": 384
+        },
+        "docs/quality/evidence/playable-assault-portrait-assembly.png": {
+          "type": "file",
+          "sha256": "a43ef6d78edbefefb44f1e9d29519f8ff86c012f5698f6afa4e0685f67a31733",
+          "bytes": 25531,
+          "mode": 384
+        },
+        "docs/quality/evidence/playable-assault-portrait-combat.png": {
+          "type": "file",
+          "sha256": "667bb3974e7e1f9cfd5a9f2aa5aa8bd3c4a8c461e9396b5e4b546ada0c23f98f",
+          "bytes": 25175,
+          "mode": 384
+        },
+        "docs/quality/evidence/playable-assault-portrait-settings.png": {
+          "type": "file",
+          "sha256": "9008b91847e704be1a50b2f27e61c68222d3b824a25b07ef9fd1c5a9c732c9d4",
+          "bytes": 90418,
+          "mode": 384
+        },
+        "node_modules": {
+          "type": "symlink",
+          "target": "/workspace/chopperJohn/node_modules"
+        }
+      },
+      "protected_file_count": 160,
+      "protected_digest": "84010eff03c46190e20434c691f933158f959b9ef9b00eb9c215cd7a74cc4618"
+    },
+    {
+      "path": "/workspace/chopperJohn-recovery",
+      "head": "d7101a8c3dbddc494a6914c77cee026dce4b1862",
+      "branch": "refs/heads/fix/48-rocket-recovery",
+      "status": " M docs/campaign.html\n M docs/js/battlefield/ai/platoons.js\n M docs/js/battlefield/campaign/scene.js\n M docs/js/battlefield/campaign/world.js\n M docs/specs/implementation-status.md\n M tests-unit/campaign.test.js\n M tests/campaign.spec.js\n?? docs/js/battlefield/ai/assaultRecovery.js\n?? node_modules\n",
+      "index_entries_sha256": "110d8d918fdfb1536a0040e61a354a645bd6386f5e1b9a7913588aff0c3c03e6",
+      "dirty_paths": [
+        "docs/campaign.html",
+        "docs/js/battlefield/ai/platoons.js",
+        "docs/js/battlefield/campaign/scene.js",
+        "docs/js/battlefield/campaign/world.js",
+        "docs/specs/implementation-status.md",
+        "tests-unit/campaign.test.js",
+        "tests/campaign.spec.js"
+      ],
+      "untracked_paths": [
+        "docs/js/battlefield/ai/assaultRecovery.js",
+        "node_modules"
+      ],
+      "dirty_files": {
+        "docs/campaign.html": {
+          "type": "file",
+          "sha256": "d7cbafeca381170230f8a7a1cc1e7da2ebbf13c08237c2829f829e727fc40398",
+          "bytes": 16987,
+          "mode": 384
+        },
+        "docs/js/battlefield/ai/assaultRecovery.js": {
+          "type": "file",
+          "sha256": "efb87a29b86219398349da8891ad5d6e378bc2d1ab55ea9fce5f7849065ef935",
+          "bytes": 2194,
+          "mode": 384
+        },
+        "docs/js/battlefield/ai/platoons.js": {
+          "type": "file",
+          "sha256": "2eb60d81f44f81d9a79a8027d1e559e3c7339dfeee420bea22e7291285d01171",
+          "bytes": 11362,
+          "mode": 384
+        },
+        "docs/js/battlefield/campaign/scene.js": {
+          "type": "file",
+          "sha256": "abd95e98870794f1565c2c34134d314308d16c7def2c4a0489ac1c2e0e77de8c",
+          "bytes": 10425,
+          "mode": 384
+        },
+        "docs/js/battlefield/campaign/world.js": {
+          "type": "file",
+          "sha256": "fb9ea719d416b4e3143e872427ac27e22f5f3c595dcbbda9589d7189aa413acf",
+          "bytes": 17236,
+          "mode": 384
+        },
+        "docs/specs/implementation-status.md": {
+          "type": "file",
+          "sha256": "4efe9bf8926974a40cffd6e32bd6c364bc45819c869794e3cec21024af2e58c6",
+          "bytes": 74823,
+          "mode": 384
+        },
+        "node_modules": {
+          "type": "symlink",
+          "target": "/workspace/chopperJohn/node_modules"
+        },
+        "tests-unit/campaign.test.js": {
+          "type": "file",
+          "sha256": "88c8627c4a4b520b03be451d79bc619c6aa28da7c7aea7bb63d643d95f4302f3",
+          "bytes": 11724,
+          "mode": 384
+        },
+        "tests/campaign.spec.js": {
+          "type": "file",
+          "sha256": "e88f377c718407d8a5994945037f9c862a9d19a672dc08242921f6b108fe3bd8",
+          "bytes": 11220,
+          "mode": 384
+        }
+      },
+      "protected_file_count": 160,
+      "protected_digest": "8c9fbb305b21a838fcc64eec948520816d5c3fbea73b4578b8a7b119d5e25a13"
+    },
+    {
+      "path": "/workspace/chopperJohn-reinforcement",
+      "head": "86e14dec65731b3d170257a52a73ab6d6c20d8d8",
+      "branch": "refs/heads/feature/42-reinforcement-response",
+      "status": "",
+      "index_entries_sha256": "5030425023f6d2d55ad842bc3ae4990edcba29901fa8a421a50aabcd7fdad4f1",
+      "dirty_paths": [],
+      "untracked_paths": [],
+      "dirty_files": {},
+      "protected_file_count": 155,
+      "protected_digest": "f4e04bff14b13c70e0524c16d4e82caee877ee3ec2affba27746a083c3a6d291"
+    },
+    {
+      "path": "/workspace/chopperJohn-roadmap",
+      "head": "8806e6dd115cd79eb0b2b3232856e0bf135d77ae",
+      "branch": "refs/heads/chore/github-roadmap",
+      "status": " M AGENTS.md\n?? .github/ISSUE_TEMPLATE/\n?? .github/pull_request_template.md\n?? docs/project-workflow.md\n?? docs/project/\n?? docs/roadmap.md\n?? scripts/github-roadmap.mjs\n?? scripts/render-roadmap.mjs\n",
+      "index_entries_sha256": "9bfe6431544f8b6cc782e624e84f92ff1ab4f62fc460b4ca665dbe4861f18029",
+      "dirty_paths": [
+        "AGENTS.md"
+      ],
+      "untracked_paths": [
+        ".github/ISSUE_TEMPLATE/bug.yml",
+        ".github/ISSUE_TEMPLATE/work-item.yml",
+        ".github/pull_request_template.md",
+        "docs/project-workflow.md",
+        "docs/project/access.md",
+        "docs/project/github-state.json",
+        "docs/project/roadmap-plan.json",
+        "docs/project/setup-evidence.md",
+        "docs/roadmap.md",
+        "scripts/github-roadmap.mjs",
+        "scripts/render-roadmap.mjs"
+      ],
+      "dirty_files": {
+        ".github/ISSUE_TEMPLATE/bug.yml": {
+          "type": "file",
+          "sha256": "5966ee03c6180f691c25442f4837d65e9891ca6f21e030e5d6c89d8e68c5a920",
+          "bytes": 573,
+          "mode": 384
+        },
+        ".github/ISSUE_TEMPLATE/work-item.yml": {
+          "type": "file",
+          "sha256": "33a58b0799ec0caa647ee82fde0937e35ff6ebc1e043a01c7e234a9a1003552b",
+          "bytes": 703,
+          "mode": 384
+        },
+        ".github/pull_request_template.md": {
+          "type": "file",
+          "sha256": "cc98aa9f78bb1f9b1fc1f3168c8d972570892fac8503a3498e6191ee13503eec",
+          "bytes": 170,
+          "mode": 384
+        },
+        "AGENTS.md": {
+          "type": "file",
+          "sha256": "c7d46a842512f80e20a43d66e2c62ae5aec9717718cd074bacd66adab97802fb",
+          "bytes": 2330,
+          "mode": 384
+        },
+        "docs/project-workflow.md": {
+          "type": "file",
+          "sha256": "3839b32e0724fcc9869e38592bb34ff24210a2bc90785bc28d48b4d1e18ee35d",
+          "bytes": 1695,
+          "mode": 384
+        },
+        "docs/project/access.md": {
+          "type": "file",
+          "sha256": "26395211a5efee9358a8c4a8b06e0b5c93bdefabbd712bb21e2dc0cfa08ef604",
+          "bytes": 1513,
+          "mode": 384
+        },
+        "docs/project/github-state.json": {
+          "type": "file",
+          "sha256": "bae2f77a31009a90d78c0064d33f35e23f4a3eeb8af0981321070d42de1f8c10",
+          "bytes": 4055,
+          "mode": 384
+        },
+        "docs/project/roadmap-plan.json": {
+          "type": "file",
+          "sha256": "cb740036c97178708343981ce0014a427229cfc63d8a30f4ddc6d94ec294d0dc",
+          "bytes": 20973,
+          "mode": 384
+        },
+        "docs/project/setup-evidence.md": {
+          "type": "file",
+          "sha256": "4de1fe4d01050dd9cd516699e3f3c0eb2e2b919bff4ade5d3e0d20de2ba326af",
+          "bytes": 1467,
+          "mode": 384
+        },
+        "docs/roadmap.md": {
+          "type": "file",
+          "sha256": "9fe1873e9ba2dc5b09b974434a62db41acd4518e1a961a1cb8c5500f71c98afe",
+          "bytes": 7659,
+          "mode": 384
+        },
+        "scripts/github-roadmap.mjs": {
+          "type": "file",
+          "sha256": "52e0cac3aa6ab0cf5f07e131a54730cb16b80cfa1ba80e5dcdaef751c65e79e2",
+          "bytes": 9641,
+          "mode": 384
+        },
+        "scripts/render-roadmap.mjs": {
+          "type": "file",
+          "sha256": "5e521ee63eaa1b8509ec1162107561614aeb6c272d49d17abc29eb7a353eae7f",
+          "bytes": 2452,
+          "mode": 384
+        }
+      },
+      "protected_file_count": 128,
+      "protected_digest": "4998a9b81c28415cd613385a52a5274fdcce12211ae146d56a698179bc5444ca"
+    },
+    {
+      "path": "/workspace/chopperJohn-work-dag",
+      "head": "bfb3919fd012ce600bba28cec3b14e37489bfbc2",
+      "branch": "refs/heads/chore/work-dag-integration",
+      "status": "?? .agents/skills/work-dag/tests/__pycache__/\n",
+      "index_entries_sha256": "02267726f6318512b180f0763cba55ee1d12a6cd5d15197785fddaf59965cd2a",
+      "dirty_paths": [],
+      "untracked_paths": [
+        ".agents/skills/work-dag/tests/__pycache__/test_dag.cpython-312.pyc"
+      ],
+      "dirty_files": {
+        ".agents/skills/work-dag/tests/__pycache__/test_dag.cpython-312.pyc": {
+          "type": "file",
+          "sha256": "76d7e2188577e41866a59e2929a7c4084268d6f3c034ae5f87ebecabc62d6c50",
+          "bytes": 17912,
+          "mode": 384
+        }
+      },
+      "protected_file_count": 150,
+      "protected_digest": "773d3dd290fc5992422dfde1f5dc1206a1e473673320c9bbd5e5b7fadcedb3ee"
+    }
+  ],
+  "external_evidence_files": 96
+}

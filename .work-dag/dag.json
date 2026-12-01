@@ -1,0 +1,1557 @@
+{
+  "version": 1,
+  "root": "R0",
+  "cursor": "B8",
+  "history": [
+    {
+      "at": "2026-11-14T22:04",
+      "event": "init",
+      "node": "R0",
+      "text": "Integrate and exercise work-dag on ChopperJohn"
+    },
+    {
+      "at": "2026-11-14T22:04",
+      "event": "add",
+      "node": "T1",
+      "text": "Review and test skill PR36"
+    },
+    {
+      "at": "2026-11-14T22:04",
+      "event": "add",
+      "node": "T2",
+      "text": "Merge and refresh project checkout"
+    },
+    {
+      "at": "2026-11-14T22:04",
+      "event": "add",
+      "node": "T3",
+      "text": "Exercise project tracking and resume"
+    },
+    {
+      "at": "2026-11-14T22:04",
+      "event": "add",
+      "node": "T4",
+      "text": "Persist evidence and hand off"
+    },
+    {
+      "at": "2026-11-14T22:04",
+      "event": "go",
+      "node": "T1",
+      "text": ""
+    },
+    {
+      "at": "2026-11-14T22:04",
+      "event": "note",
+      "node": "T1",
+      "text": "16 Python tests passed locally; both PR36 GitHub checks passed; independent source review already recorded in skill VALIDATION.md."
+    },
+    {
+      "at": "2026-11-14T22:04",
+      "event": "done",
+      "node": "T1",
+      "text": "Verified exact PR blob hashes and executed all16 bundled tests."
+    },
+    {
+      "at": "2026-11-14T22:04",
+      "event": "next",
+      "node": "T2",
+      "text": ""
+    },
+    {
+      "at": "2026-11-14T22:04",
+      "event": "note",
+      "node": "T2",
+      "text": "PR36 merged with user authorization as bfb3919fd012ce600bba28cec3b14e37489bfbc2. Refreshing exact Git objects through connected GitHub API because the shell proxy is unreachable; local edits retained."
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "output",
+      "node": "T2",
+      "text": "AGENTS.md"
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "output",
+      "node": "T2",
+      "text": ".agents/skills/work-dag/SKILL.md"
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "done",
+      "node": "T2",
+      "text": "Merged PR36 and refreshed canonical master to bfb3919; all8 files and imported Git objects hash-verified; pre-existing work preserved."
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "next",
+      "node": "T3",
+      "text": ""
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "add",
+      "node": "B1",
+      "text": "Paid assault harness PR35"
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "enter",
+      "node": "B1",
+      "text": ""
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "park",
+      "node": "B1",
+      "text": "Keep the six-file paid-assault story separate and await its own acceptance."
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "trunk",
+      "node": "T3",
+      "text": ""
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "add",
+      "node": "B2",
+      "text": "Next small FOB tactics story"
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "enter",
+      "node": "B2",
+      "text": ""
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "park",
+      "node": "B2",
+      "text": "Backlog only; this exercise changes no gameplay."
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "trunk",
+      "node": "T3",
+      "text": ""
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "link",
+      "node": "B1",
+      "text": "extra parent T4"
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "note",
+      "node": "T3",
+      "text": "Seven live-state probes passed: four read-only commands, overwrite refusal, cycle refusal, and fresh-process resume. State/history bytes remained identical across all probes."
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "done",
+      "node": "T3",
+      "text": "Exercised real project branches, parking, cursor return, an extra parent link and evidence-preserving resume; no gameplay completion inferred."
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "next",
+      "node": "T4",
+      "text": ""
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "note",
+      "node": "T4",
+      "text": "State intentionally kept local at canonical project root for this first exercise. No additional source PR, game change or deployment required. The skill itself is merged and versioned in PR36."
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "output",
+      "node": "T4",
+      "text": ".work-dag/dag.json"
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "output",
+      "node": "T4",
+      "text": ".work-dag/exercise.md"
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "done",
+      "node": "T4",
+      "text": "Saved local plan and concise exercise evidence; PR35 remains unmerged and both future gameplay branches remain parked."
+    },
+    {
+      "at": "2026-11-14T22:06",
+      "event": "done",
+      "node": "R0",
+      "text": "Skill merged, canonical project refreshed and live-state exercise completed. Parked branches are future project work, not unfinished skill installation."
+    },
+    {
+      "at": "2026-11-15T05:27",
+      "event": "rename",
+      "node": "R0",
+      "text": "Integrate and exercise work-dag on ChopperJohn -> Deliver the ChopperJohn combined-arms campaign"
+    },
+    {
+      "at": "2026-11-15T05:27",
+      "event": "revise",
+      "node": "R0",
+      "text": "User requests the complete original-game-to-level-generation plan; expand the existing skill-exercise DAG and preserve its history."
+    },
+    {
+      "at": "2026-11-15T05:27",
+      "event": "add",
+      "node": "T5",
+      "text": "Reconcile the end-to-end game roadmap"
+    },
+    {
+      "at": "2026-11-15T05:27",
+      "event": "go",
+      "node": "T5",
+      "text": ""
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "rename",
+      "node": "T1",
+      "text": "Review and test skill PR36 -> Workflow: review tracking skill"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "rename",
+      "node": "T2",
+      "text": "Merge and refresh project checkout -> Workflow: merge tracking skill"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "rename",
+      "node": "T3",
+      "text": "Exercise project tracking and resume -> Workflow: exercise tracking"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "rename",
+      "node": "T4",
+      "text": "Persist evidence and hand off -> Workflow: save initial local plan"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "add",
+      "node": "T6",
+      "text": "Resolve defended-base assault tactics"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "add",
+      "node": "T7",
+      "text": "Validate helicopter-ground cooperation"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "add",
+      "node": "T8",
+      "text": "Develop terrain-aware troop decisions"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "add",
+      "node": "T9",
+      "text": "Expand the authored JSON campaign"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "add",
+      "node": "T10",
+      "text": "Design optional seeded level generation"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "add",
+      "node": "T11",
+      "text": "Qualify generated missions if selected"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "add",
+      "node": "T12",
+      "text": "Complete mobile campaign release"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "link",
+      "node": "B1",
+      "text": "extra parent T6"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "link",
+      "node": "B2",
+      "text": "extra parent T6"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "park",
+      "node": "T10",
+      "text": "Await authored-versus-procedural product decision; current task plans it, not implements it."
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "park",
+      "node": "T11",
+      "text": "No generator implementation until design and content role are agreed."
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "go",
+      "node": "T5",
+      "text": ""
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "add",
+      "node": "B3",
+      "text": "Requirements and release audit"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "enter",
+      "node": "B3",
+      "text": ""
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "done",
+      "node": "B3",
+      "text": "Mapped current, unmerged, missing and proposed work to requirement IDs and live issues; no fresh gameplay acceptance inferred."
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "trunk",
+      "node": "T5",
+      "text": ""
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "note",
+      "node": "T5",
+      "text": "Planning issue37, isolated four-file doc/state PR; new generation-design issue38 fills the missing planning boundary. Independent planning review underway."
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "output",
+      "node": "T5",
+      "text": "docs/roadmap.md"
+    },
+    {
+      "at": "2026-11-15T05:30",
+      "event": "output",
+      "node": "T5",
+      "text": ".work-dag/dag.json"
+    },
+    {
+      "at": "2026-11-15T05:31",
+      "event": "note",
+      "node": "T7",
+      "text": "The support study described as final in campaign/README predates v2.2 cohesion; it does not qualify current combined-arms balance. Measure current engine/policies under issue26."
+    },
+    {
+      "at": "2026-11-15T05:31",
+      "event": "note",
+      "node": "T12",
+      "text": "Accepted authored campaign may ship without optional generator stagesT10/T11. Device and release work runs throughout; no procedural prerequisite is implied."
+    },
+    {
+      "at": "2026-11-15T05:31",
+      "event": "note",
+      "node": "T5",
+      "text": "Fresh planning review found no direction blocker; clarified historical support evidence, optional generation versus release and authorized platoon spending exception."
+    },
+    {
+      "at": "2026-11-15T05:32",
+      "event": "note",
+      "node": "T4",
+      "text": "Initial exercise.md is deliberately local-only historical evidence; this planning PR versions the living DAG and roadmap, not that old report."
+    },
+    {
+      "at": "2026-11-15T05:59",
+      "event": "note",
+      "node": "T5",
+      "text": "Four-file planning/state scope independently reviewed: no remaining planning blocker after clarifying historical support evidence and optional generation. DAG/link/history checks and Markdown/catalog checks PASS; no gameplay tests rerun for this documentation-only change."
+    },
+    {
+      "at": "2026-11-15T05:59",
+      "event": "done",
+      "node": "T5",
+      "text": "Prepared the end-to-end roadmap and durable DAG for issue37 review. This completes planning only; future gameplay stages remain pending, optional generation parked, PR35 unmerged."
+    },
+    {
+      "at": "2026-11-15T06:16",
+      "event": "note",
+      "node": "T5",
+      "text": "Published planning PR39 and reconciled GitHub roadmap15; added generation-design proposal38 under campaign30. Four-file plan remains unmerged for review; no gameplay stage executed."
+    },
+    {
+      "at": "2026-11-15T06:31",
+      "event": "go",
+      "node": "T6",
+      "text": ""
+    },
+    {
+      "at": "2026-11-15T06:31",
+      "event": "add",
+      "node": "B4",
+      "text": "Monte Carlo assault policy study"
+    },
+    {
+      "at": "2026-11-15T06:31",
+      "event": "enter",
+      "node": "B4",
+      "text": ""
+    },
+    {
+      "at": "2026-11-15T06:31",
+      "event": "note",
+      "node": "T6",
+      "text": "Proposed design targets: equal-cost field60–70%, ordinary staffed-FOB20–40%, prepared FOB55–70%, supported prepared75–85%. First study tests only ground FOB positioning/capture policy with fresh holdout seeds; targets are not observed rates."
+    },
+    {
+      "at": "2026-11-15T06:45",
+      "event": "note",
+      "node": "B4",
+      "text": "PR41 on feature/40-monte-carlo-assaults stacks on unmerged PR35. Frozen reserve680 heldout240 battles: ordinary25%/25%, prepared100%/95%, supplied0%/0%; no global activation. Six tests+independent336 default orders/240 rows passed; standard CI running."
+    },
+    {
+      "at": "2026-11-15T06:45",
+      "event": "output",
+      "node": "B4",
+      "text": "docs/quality/monte-carlo-assaults.md"
+    },
+    {
+      "at": "2026-11-15T16:58",
+      "event": "done",
+      "node": "B4",
+      "text": "PR41 research complete for review:6files; final CI168 module/129 browser PASS;240 heldout rows audited. Candidate conditionally improves static assaults but fails reinforced bases; no normal-game activation or merge. Follow-up42 targets observable reinforcement pressure."
+    },
+    {
+      "at": "2026-11-15T16:58",
+      "event": "trunk",
+      "node": "T6",
+      "text": ""
+    },
+    {
+      "at": "2026-11-15T16:58",
+      "event": "note",
+      "node": "T6",
+      "text": "Monte Carlo research PR41 is reviewable, stacked on PR35. Assault-tactics stage remains unfinished: reinforcement response42, selectable/playable promotion and broader current-engine validation are separate work."
+    },
+    {
+      "at": "2026-11-16T18:53",
+      "event": "rename",
+      "node": "B1",
+      "text": "Paid assault harness PR35 -> Paid assault harness: PR35 review"
+    },
+    {
+      "at": "2026-11-16T18:53",
+      "event": "rename",
+      "node": "B2",
+      "text": "Next small FOB tactics story -> Next: reinforcement response (#42)"
+    },
+    {
+      "at": "2026-11-16T18:53",
+      "event": "rename",
+      "node": "B4",
+      "text": "Monte Carlo assault policy study -> Monte Carlo study: PR41 review"
+    },
+    {
+      "at": "2026-11-16T18:53",
+      "event": "note",
+      "node": "B1",
+      "text": "Status refresh2026-11-16: PR35 remains open/unmerged; implementation and prior162 module/129 browser checks complete. Awaiting review, not absent gameplay."
+    },
+    {
+      "at": "2026-11-16T18:53",
+      "event": "note",
+      "node": "B2",
+      "text": "Status refresh2026-11-16: issue42 remains open. Next scoped strategy study; not implemented or currently running."
+    },
+    {
+      "at": "2026-11-16T18:53",
+      "event": "note",
+      "node": "B4",
+      "text": "Status refresh2026-11-16: PR41 remains open/unmerged, stacked on PR35. Research completed;168 module/129 browser CI passed. Experimental tactic is not enabled in production."
+    },
+    {
+      "at": "2026-11-16T18:53",
+      "event": "note",
+      "node": "T5",
+      "text": "Status refresh2026-11-16: end-to-end planning is complete; PR39 remains open/unmerged. Preserve distinction between a reviewed plan and its production merge."
+    },
+    {
+      "at": "2026-11-16T18:53",
+      "event": "note",
+      "node": "T6",
+      "text": "Current cursor: assault strategy work. Monte Carlo findings are complete for review; next implementation is reinforcement response42. No new battles or implementation run in this status update."
+    },
+    {
+      "at": "2026-11-16T18:53",
+      "event": "go",
+      "node": "T6",
+      "text": ""
+    },
+    {
+      "at": "2026-11-16T22:44",
+      "event": "rename",
+      "node": "B1",
+      "text": "Paid assault harness: PR35 review -> Paid assault harness merged (PR35)"
+    },
+    {
+      "at": "2026-11-16T22:44",
+      "event": "done",
+      "node": "B1",
+      "text": "User-authorized PR35 merge VERIFIED as08e74ca7c45d9587c69fc4306df371c7529b1bab. Shared review dependency cleared forT3,T4,T6. Source unchanged from tested9eecaef; status-document conflict resolved preserving both histories."
+    },
+    {
+      "at": "2026-11-16T22:44",
+      "event": "note",
+      "node": "T3",
+      "text": "PR35 is merged; shared B1 dependency is done. Historical workflow exercise remains complete."
+    },
+    {
+      "at": "2026-11-16T22:44",
+      "event": "note",
+      "node": "T4",
+      "text": "PR35 is merged; shared B1 dependency is done. Initial persistence/handoff remains complete."
+    },
+    {
+      "at": "2026-11-16T22:44",
+      "event": "note",
+      "node": "T6",
+      "text": "PR35 is merged and no longer blocks assault work. PR41 remains unmerged for its own acceptance; issue42 is the next unfinished strategy story. This milestone remains active, not falsely marked complete."
+    },
+    {
+      "at": "2026-11-16T22:44",
+      "event": "go",
+      "node": "T6",
+      "text": ""
+    },
+    {
+      "at": "2026-11-16T23:00",
+      "event": "note",
+      "node": "T6",
+      "text": "PR41 has been retargeted to master after PR35 merge; remaining source branch refreshes preserve all tested gameplay/research code and resolve documentation integration only."
+    },
+    {
+      "at": "2026-11-21T13:34",
+      "event": "rename",
+      "node": "B4",
+      "text": "Monte Carlo study: PR41 review -> Monte Carlo research merged (PR41)"
+    },
+    {
+      "at": "2026-11-21T13:34",
+      "event": "note",
+      "node": "B4",
+      "text": "User merged PR41; verified master commitd05fa01. Research is integrated; experimental policy remains opt-in and is not normal-game AI."
+    },
+    {
+      "at": "2026-11-21T13:34",
+      "event": "rename",
+      "node": "B2",
+      "text": "Next: reinforcement response (#42) -> Reinforcement response (#42)"
+    },
+    {
+      "at": "2026-11-21T13:34",
+      "event": "go",
+      "node": "B2",
+      "text": ""
+    },
+    {
+      "at": "2026-11-21T13:34",
+      "event": "note",
+      "node": "B2",
+      "text": "User says merged, keep going. Issue42 started in its own feature/42-reinforcement-response branch from current master; diagnose a failure before selecting one observable-conditions tactic."
+    },
+    {
+      "at": "2026-11-21T13:34",
+      "event": "go",
+      "node": "T6",
+      "text": ""
+    },
+    {
+      "at": "2026-11-21T16:30",
+      "event": "note",
+      "node": "T6",
+      "text": "User clarifies that capture is the outcome of a combined force, not a requirement for each individual platoon. Next comparison: one8-person4R4K platoon, two4-person2R2K platoons, or one small platoon plus equivalent independent support, each340 total Supply and real paid preparation. Helicopter support remains a separate controlled extension."
+    },
+    {
+      "at": "2026-11-21T16:30",
+      "event": "done",
+      "node": "B2",
+      "text": "Leader-protection research is ready in PR43:240 fresh validation battles, independent audit, standard CI passed. Supplied leader survival improves to20/20 and19/20 but capture remains0/20 and spending increases. Research is not normal-game activation or completion of T6."
+    },
+    {
+      "at": "2026-11-21T16:30",
+      "event": "add",
+      "node": "B5",
+      "text": "Compare coordinated assault forces (#25)"
+    },
+    {
+      "at": "2026-11-21T16:30",
+      "event": "go",
+      "node": "T6",
+      "text": ""
+    },
+    {
+      "at": "2026-11-21T20:49",
+      "event": "rename",
+      "node": "B2",
+      "text": "Reinforcement response (#42) -> Leader-protection research merged (PR43)"
+    },
+    {
+      "at": "2026-11-21T20:49",
+      "event": "note",
+      "node": "B2",
+      "text": "User merged PR43; mainfd4ec84 verified. Survival research is integrated and still opt-in; no normal-game doctrine activation."
+    },
+    {
+      "at": "2026-11-21T20:49",
+      "event": "rename",
+      "node": "B5",
+      "text": "Compare coordinated assault forces (#25) -> Coordinated assault forces (#44)"
+    },
+    {
+      "at": "2026-11-21T20:49",
+      "event": "go",
+      "node": "B5",
+      "text": ""
+    },
+    {
+      "at": "2026-11-21T20:49",
+      "event": "note",
+      "node": "B5",
+      "text": "Issue44 created and started on feature/44-combined-assaults from mainfd4ec84. All comparison arms use4R4K/340 Supply with paid HQ assembly. Whole-force capture is the endpoint, not individual-platoon victory."
+    },
+    {
+      "at": "2026-11-21T20:49",
+      "event": "go",
+      "node": "T6",
+      "text": ""
+    },
+    {
+      "at": "2026-11-21T23:52",
+      "event": "note",
+      "node": "B5",
+      "text": "Issue44 implemented on feature/44-combined-assaults from merged fd4ec84. Matched4R4K/340Supply one8 vs two4 vs4+independent4, synchronized/staggered and fixed/supplied. Five initial tests PASS; independent source/accounting review found no source blocker. Corrected a one-tick single-component release confound and rerunning the same7001–7010 seeds; prior matrix archived as protocol-bug-original. Browser/final CI pending; not complete or activated."
+    },
+    {
+      "at": "2026-11-25T01:06",
+      "event": "note",
+      "node": "B5",
+      "text": "Corrected comparison complete:240battles; synchronized two4 captures10/10 both mirrors vs one8 9/10 and10/10 fixed; all supplied cases0/10, all breached/unfinished.178 module tests and3 focused browser cases PASS; independent corrected source/data/docs/screens audit PASS,6259 paid transactions. Native PR creation underway; broad CI and user review remain. Not production activation, not playable new menu, T6 unresolved."
+    },
+    {
+      "at": "2026-11-25T01:06",
+      "event": "note",
+      "node": "B5",
+      "text": "PR45 open at337f92c,9files/260additions. Corrected study and independent review PASS; full GitHub CI45523196156 pending. This is automated sandbox research only; source is not activated in Campaign. Whole-force defended capture remains unresolved under continuous paid reinforcement; next bounded story should expose playable presets and then test capture-window tactics."
+    },
+    {
+      "at": "2026-11-25T01:07",
+      "event": "note",
+      "node": "B5",
+      "text": "PR45 commit337f92c published. GitHub PR CI45523196156 full unit step PASS, broad browser suite running. Independent corrected research acceptance PASS; final merge review still pending. Current study is closed scientifically with honest reinforced-defense failure, not campaign balance completion."
+    },
+    {
+      "at": "2026-11-25T01:13",
+      "event": "note",
+      "node": "B5",
+      "text": "PR45 ready for user review, not merged. Final GitHub CI45523196156 at337f92c SUCCESS:178 unit +132 Playwright tests, screenshot artifact14980862172. Corrected240battle study and independent source/data/docs/screens PASS. Scientific result: coordinated two4 effective against fixed garrison; sustained supplied FOB capture remains0/10 eachdirection. No playable new UI or production activation; T6 remains active and next practical checkpoint is a playable combined-arms capture-window mission."
+    },
+    {
+      "at": "2026-11-25T01:28",
+      "event": "done",
+      "node": "B5",
+      "text": "PR45 accepted and merge completed b2b91c8;178unit/132browser checks and independent review PASS. Research-only; T6 remains active."
+    },
+    {
+      "at": "2026-11-25T01:28",
+      "event": "add",
+      "node": "B6",
+      "text": "Playable combined-force lab (#46)"
+    },
+    {
+      "at": "2026-11-25T01:29",
+      "event": "go",
+      "node": "B6",
+      "text": ""
+    },
+    {
+      "at": "2026-11-25T02:03",
+      "event": "note",
+      "node": "B6",
+      "text": "UI implemented in existing lab, shared paid engine and7 new real-browser tests plus5classic regressions. Initial12PASS; input gate tightened; latest pause-only failure was test timing, corrected to sample after click. Final CI/review/public preview pending. No new matrix or Campaign policy activation."
+    },
+    {
+      "at": "2026-11-25T03:53",
+      "event": "note",
+      "node": "B6",
+      "text": "Six-file UI implementation and independent source/negative/visual review PASS. Seven new Playwright tests exercise controls and exact fixture parity; first12/12focusedPASS, a later pause assertion race fixed by sampling after click. New PR creation and full current-tree CI underway; public preview verification pending. No Campaign activation."
+    },
+    {
+      "at": "2026-11-25T04:28",
+      "event": "note",
+      "node": "B6",
+      "text": "PR47 open at77a5a2e,6files/88additions. Independent source/VM negative/parity and six mobile screenshots PASS; push CI45543081475 SUCCESS. PR CI45544448039 pending. Public pinned preview browser probe in progress; no merge/production promotion authorized for this new PR."
+    },
+    {
+      "at": "2026-11-25T04:29",
+      "event": "note",
+      "node": "B6",
+      "text": "PR47 current-head CI45544448039 SUCCESS:178unit0fail +139Playwright, artifact14990168923; independent source/negative/screens PASS, final CI verification by reviewer pending. Preview hosted-browser check in progress. PR47 remains unmerged; Campaign tactics unchanged."
+    },
+    {
+      "at": "2026-11-25T04:46",
+      "event": "note",
+      "node": "B6",
+      "text": "Hosted pinned77a5a2e lab preview VERIFIED in normal Chromium: HTTP200, realRun/Pause/+5s6.2s, nohooks/no pageerrors, actualhost screenshot. Host first shows Open the page informationalbutton.178unit/139browser CI and independent source/CI/mobile screenshots PASS. PR47 ready for user acceptance; not merged, no Campaign activation. Final preview review closing."
+    },
+    {
+      "at": "2026-11-25T04:47",
+      "event": "rename",
+      "node": "B6",
+      "text": "Playable combined-force lab (#46) -> Playable combined-force lab ready (PR47)"
+    },
+    {
+      "at": "2026-11-25T04:47",
+      "event": "note",
+      "node": "B6",
+      "text": "Final independent review PASS: current source, scoped negative/parity probes,139browser/178unitCI and hosted preview screenshot/Run/Pause/step all verified. PR47 ready for user acceptance, remains unmerged. T6 remains active; next Campaign/heli cooperation is a separate small story."
+    },
+    {
+      "at": "2026-11-26T03:08",
+      "event": "rename",
+      "node": "B6",
+      "text": "Playable combined-force lab ready (PR47) -> Playable combined-force lab merged (PR47)"
+    },
+    {
+      "at": "2026-11-26T03:08",
+      "event": "done",
+      "node": "B6",
+      "text": "PR47 merge verified d7101a8c; master matches. Prior final178unit/139browser and independent source/CI/preview review PASS. GitHub Pages45746816447 publishing; merge-head CI45746817073 running. Lab complete; Campaign policy unchanged."
+    },
+    {
+      "at": "2026-11-26T03:08",
+      "event": "go",
+      "node": "T6",
+      "text": ""
+    },
+    {
+      "at": "2026-11-26T03:08",
+      "event": "note",
+      "node": "T7",
+      "text": "Next proposed bounded story after mergedPR47: same paid ground force versus suppliedFOB, compare no-air control with documented helicopter-support schedule using normal flight, ammo, AA, damage and capture; fresh paired seeds, explicit air/Supply expenditure, actual breach/capture/unfinished. Ground study already breaches but captures0/10 with resupply; do not force unsupported infantry-only success. Add a playable/support control after the isolated comparison, then authored Campaign integration separately. No implementation started in this status turn."
+    },
+    {
+      "at": "2026-11-26T03:09",
+      "event": "note",
+      "node": "B6",
+      "text": "GitHub Pages deployment45746816447 succeeded for mergedmaster d7101a8c; deployment logs confirm normalURL https://gotfrydfamilyenterprise.github.io/chopperJohn/. Paidlab is now published there; no thirdparty CDN needed. Postmerge browserCI45746817073 still running at status check; original exactfeature178/139 and independent review remain accepted evidence."
+    },
+    {
+      "at": "2026-11-27T16:20",
+      "event": "park",
+      "node": "T7",
+      "text": "User accepted current strength after play and pauses further helicopter/balance experiments. Prioritize rocket/cap recovery, Campaign integration, then three additional JSON missions; no extra MonteCarlo tuning."
+    },
+    {
+      "at": "2026-11-27T16:20",
+      "event": "add",
+      "node": "B7",
+      "text": "Campaign rocket and capture-cap recovery"
+    },
+    {
+      "at": "2026-11-27T16:20",
+      "event": "go",
+      "node": "B7",
+      "text": ""
+    },
+    {
+      "at": "2026-11-27T16:20",
+      "event": "note",
+      "node": "T9",
+      "text": "User authorizes three new authored JSON levels after accepted doctrine integration. Existing two missions/progress retained; difficulty via geometry and declared waves only."
+    },
+    {
+      "at": "2026-12-01T04:54",
+      "event": "add",
+      "node": "B8",
+      "text": "Operational recovery and restart checkpoint"
+    },
+    {
+      "at": "2026-12-01T04:54",
+      "event": "go",
+      "node": "B8",
+      "text": ""
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "R0",
+      "text": ".work-dag/node-context.md#r0"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T1",
+      "text": ".work-dag/node-context.md#t1"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T2",
+      "text": ".work-dag/node-context.md#t2"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T3",
+      "text": ".work-dag/node-context.md#t3"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T4",
+      "text": ".work-dag/node-context.md#t4"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B1",
+      "text": ".work-dag/node-context.md#b1"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B2",
+      "text": ".work-dag/node-context.md#b2"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T5",
+      "text": ".work-dag/node-context.md#t5"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T6",
+      "text": ".work-dag/node-context.md#t6"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T7",
+      "text": ".work-dag/node-context.md#t7"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T8",
+      "text": ".work-dag/node-context.md#t8"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T9",
+      "text": ".work-dag/node-context.md#t9"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T10",
+      "text": ".work-dag/node-context.md#t10"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T11",
+      "text": ".work-dag/node-context.md#t11"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": ".work-dag/node-context.md#t12"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B3",
+      "text": ".work-dag/node-context.md#b3"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B4",
+      "text": ".work-dag/node-context.md#b4"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B5",
+      "text": ".work-dag/node-context.md#b5"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B6",
+      "text": ".work-dag/node-context.md#b6"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B7",
+      "text": ".work-dag/node-context.md#b7"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B8",
+      "text": ".work-dag/node-context.md#b8"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T6",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-leader-cohesion"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T6",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-retreat-regroup"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T6",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-paid-lifecycle"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B6",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-tactical-lab"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B4",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-controlled-study"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-browser-finish"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-independent-acceptance"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-release-v22"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-production-v22"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T6",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-defended-base-balance"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T7",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-air-ground-coordination"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T7",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-robust-balance-study"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T6",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-adaptive-red-command"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T8",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-terrain-tactics"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T9",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-campaign-expansion"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-physical-mobile"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T5",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-issue-workflow"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#roadmap-release-traceability"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-01"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-02"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-03"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-04"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-05"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-06"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-07"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-08"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-09"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-10"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-11"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-12"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "T12",
+      "text": "docs/project/work-item-crosswalk.md#v1-13"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "park",
+      "node": "B7",
+      "text": "Recovery classification BLOCKED/PARTIALLY_COMPLETE:8file localWIP,187 module checks pass but explicit capture rifle is adopted into unfinished platoon. Both-direction order loss reproduced; no new browser run, remote source branch or deployment. Feature work suspended by user; preserve source unchanged."
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "note",
+      "node": "T9",
+      "text": "Recovery correction: user requested SEVERAL additional JSON levels; three was the implementer proposal, not an explicit user-selected count. No additional maps were authored. Earlier mandatory air/terrain study prerequisites are superseded by accepted strength/integration priority."
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "note",
+      "node": "R0",
+      "text": "Operational recovery is current scope. Canonical state imported unchanged from newest root copy to docs/operational-recovery; originals preserved. Read checkpoint and linked node classifications, not stale historical pending/unmerged labels. No source feature fix is authorized during this recovery."
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B8",
+      "text": "docs/project/recovery-checkpoint.md"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B8",
+      "text": "docs/project/recovery-findings.md"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B8",
+      "text": "scripts/verify-recovery.py"
+    },
+    {
+      "at": "2026-12-01T05:14",
+      "event": "output",
+      "node": "B7",
+      "text": "docs/quality/recovery-evidence/issue48-working-changes.patch"
+    },
+    {
+      "at": "2026-12-01T05:25",
+      "event": "done",
+      "node": "B8",
+      "text": "Operational recovery verified: 21 nodes and31 linked existing subtasks enriched, 10 original worktrees/refs/index/content preserved, independent fresh-agent audit PASS. Stop at recovery checkpoint; B7 and all feature development remain paused. No merge or deployment."
+    }
+  ],
+  "nodes": {
+    "R0": {
+      "title": "Deliver the ChopperJohn combined-arms campaign",
+      "trunk": true,
+      "status": "revising",
+      "parents": [],
+      "notes": [
+        "[2026-11-14] Skill merged, canonical project refreshed and live-state exercise completed. Parked branches are future project work, not unfinished skill installation.",
+        "[2026-11-15] revise: User requests the complete original-game-to-level-generation plan; expand the existing skill-exercise DAG and preserve its history.",
+        "[2026-12-01] Operational recovery is current scope. Canonical state imported unchanged from newest root copy to docs/operational-recovery; originals preserved. Read checkpoint and linked node classifications, not stale historical pending/unmerged labels. No source feature fix is authorized during this recovery."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#r0"
+      ]
+    },
+    "T1": {
+      "title": "Workflow: review tracking skill",
+      "trunk": true,
+      "status": "done",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-11-14] 16 Python tests passed locally; both PR36 GitHub checks passed; independent source review already recorded in skill VALIDATION.md.",
+        "[2026-11-14] Verified exact PR blob hashes and executed all16 bundled tests."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#t1"
+      ]
+    },
+    "T2": {
+      "title": "Workflow: merge tracking skill",
+      "trunk": true,
+      "status": "done",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-11-14] PR36 merged with user authorization as bfb3919fd012ce600bba28cec3b14e37489bfbc2. Refreshing exact Git objects through connected GitHub API because the shell proxy is unreachable; local edits retained.",
+        "[2026-11-14] Merged PR36 and refreshed canonical master to bfb3919; all8 files and imported Git objects hash-verified; pre-existing work preserved."
+      ],
+      "outputs": [
+        "AGENTS.md",
+        ".agents/skills/work-dag/SKILL.md",
+        ".work-dag/node-context.md#t2"
+      ]
+    },
+    "T3": {
+      "title": "Workflow: exercise tracking",
+      "trunk": true,
+      "status": "done",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-11-14] Seven live-state probes passed: four read-only commands, overwrite refusal, cycle refusal, and fresh-process resume. State/history bytes remained identical across all probes.",
+        "[2026-11-14] Exercised real project branches, parking, cursor return, an extra parent link and evidence-preserving resume; no gameplay completion inferred.",
+        "[2026-11-16] PR35 is merged; shared B1 dependency is done. Historical workflow exercise remains complete."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#t3"
+      ]
+    },
+    "T4": {
+      "title": "Workflow: save initial local plan",
+      "trunk": true,
+      "status": "done",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-11-14] State intentionally kept local at canonical project root for this first exercise. No additional source PR, game change or deployment required. The skill itself is merged and versioned in PR36.",
+        "[2026-11-14] Saved local plan and concise exercise evidence; PR35 remains unmerged and both future gameplay branches remain parked.",
+        "[2026-11-15] Initial exercise.md is deliberately local-only historical evidence; this planning PR versions the living DAG and roadmap, not that old report.",
+        "[2026-11-16] PR35 is merged; shared B1 dependency is done. Initial persistence/handoff remains complete."
+      ],
+      "outputs": [
+        ".work-dag/dag.json",
+        ".work-dag/exercise.md",
+        ".work-dag/node-context.md#t4"
+      ]
+    },
+    "B1": {
+      "title": "Paid assault harness merged (PR35)",
+      "trunk": false,
+      "status": "done",
+      "parents": [
+        "T3",
+        "T4",
+        "T6"
+      ],
+      "notes": [
+        "[2026-11-14] GitHub confirms PR35 is open and unmerged at9eecaef. Existing CI162 unit assertions/129 browser regressions passed. User acceptance is pending; no merge authorized in this skill task.",
+        "[2026-11-14] Keep the six-file paid-assault story separate and await its own acceptance.",
+        "[2026-11-16] Status refresh2026-11-16: PR35 remains open/unmerged; implementation and prior162 module/129 browser checks complete. Awaiting review, not absent gameplay.",
+        "[2026-11-16] User-authorized PR35 merge VERIFIED as08e74ca7c45d9587c69fc4306df371c7529b1bab. Shared review dependency cleared forT3,T4,T6. Source unchanged from tested9eecaef; status-document conflict resolved preserving both histories."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#b1"
+      ]
+    },
+    "B2": {
+      "title": "Leader-protection research merged (PR43)",
+      "trunk": false,
+      "status": "done",
+      "parents": [
+        "T3",
+        "T6"
+      ],
+      "notes": [
+        "[2026-11-14] Parent issue25: investigate preserving capture riflemen. Prior16 paid probes had no capture at240s. Any future implementation needs its own issue, branch and focused tests.",
+        "[2026-11-14] Backlog only; this exercise changes no gameplay.",
+        "[2026-11-16] Status refresh2026-11-16: issue42 remains open. Next scoped strategy study; not implemented or currently running.",
+        "[2026-11-21] User says merged, keep going. Issue42 started in its own feature/42-reinforcement-response branch from current master; diagnose a failure before selecting one observable-conditions tactic.",
+        "[2026-11-21] Leader-protection research is ready in PR43:240 fresh validation battles, independent audit, standard CI passed. Supplied leader survival improves to20/20 and19/20 but capture remains0/20 and spending increases. Research is not normal-game activation or completion of T6.",
+        "[2026-11-21] User merged PR43; mainfd4ec84 verified. Survival research is integrated and still opt-in; no normal-game doctrine activation."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#b2"
+      ]
+    },
+    "T5": {
+      "title": "Reconcile the end-to-end game roadmap",
+      "trunk": true,
+      "status": "done",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-11-15] Current planning-only audit: requirements, merged releases, missing decisions and short stories.",
+        "[2026-11-15] Planning issue37, isolated four-file doc/state PR; new generation-design issue38 fills the missing planning boundary. Independent planning review underway.",
+        "[2026-11-15] Fresh planning review found no direction blocker; clarified historical support evidence, optional generation versus release and authorized platoon spending exception.",
+        "[2026-11-15] Four-file planning/state scope independently reviewed: no remaining planning blocker after clarifying historical support evidence and optional generation. DAG/link/history checks and Markdown/catalog checks PASS; no gameplay tests rerun for this documentation-only change.",
+        "[2026-11-15] Prepared the end-to-end roadmap and durable DAG for issue37 review. This completes planning only; future gameplay stages remain pending, optional generation parked, PR35 unmerged.",
+        "[2026-11-15] Published planning PR39 and reconciled GitHub roadmap15; added generation-design proposal38 under campaign30. Four-file plan remains unmerged for review; no gameplay stage executed.",
+        "[2026-11-16] Status refresh2026-11-16: end-to-end planning is complete; PR39 remains open/unmerged. Preserve distinction between a reviewed plan and its production merge."
+      ],
+      "outputs": [
+        "docs/roadmap.md",
+        ".work-dag/dag.json",
+        ".work-dag/node-context.md#t5",
+        "docs/project/work-item-crosswalk.md#roadmap-issue-workflow"
+      ]
+    },
+    "T6": {
+      "title": "Resolve defended-base assault tactics",
+      "trunk": true,
+      "status": "active",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-11-15] Issue25; review issue34/PR35 separately, then one paid capture-force survival fix per issue/branch. No universal platoon superiority claim.",
+        "[2026-11-15] Proposed design targets: equal-cost field60–70%, ordinary staffed-FOB20–40%, prepared FOB55–70%, supported prepared75–85%. First study tests only ground FOB positioning/capture policy with fresh holdout seeds; targets are not observed rates.",
+        "[2026-11-15] Monte Carlo research PR41 is reviewable, stacked on PR35. Assault-tactics stage remains unfinished: reinforcement response42, selectable/playable promotion and broader current-engine validation are separate work.",
+        "[2026-11-16] Current cursor: assault strategy work. Monte Carlo findings are complete for review; next implementation is reinforcement response42. No new battles or implementation run in this status update.",
+        "[2026-11-16] PR35 is merged and no longer blocks assault work. PR41 remains unmerged for its own acceptance; issue42 is the next unfinished strategy story. This milestone remains active, not falsely marked complete.",
+        "[2026-11-16] PR41 has been retargeted to master after PR35 merge; remaining source branch refreshes preserve all tested gameplay/research code and resolve documentation integration only.",
+        "[2026-11-21] User clarifies that capture is the outcome of a combined force, not a requirement for each individual platoon. Next comparison: one8-person4R4K platoon, two4-person2R2K platoons, or one small platoon plus equivalent independent support, each340 total Supply and real paid preparation. Helicopter support remains a separate controlled extension."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#t6",
+        "docs/project/work-item-crosswalk.md#roadmap-leader-cohesion",
+        "docs/project/work-item-crosswalk.md#roadmap-retreat-regroup",
+        "docs/project/work-item-crosswalk.md#roadmap-paid-lifecycle",
+        "docs/project/work-item-crosswalk.md#roadmap-defended-base-balance",
+        "docs/project/work-item-crosswalk.md#roadmap-adaptive-red-command"
+      ]
+    },
+    "T7": {
+      "title": "Validate helicopter-ground cooperation",
+      "trunk": true,
+      "status": "parked",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-11-15] Issues26/27/28: current-engine real-control support comparisons, targeted critical seed study and observable enemy decisions.",
+        "[2026-11-15] The support study described as final in campaign/README predates v2.2 cohesion; it does not qualify current combined-arms balance. Measure current engine/policies under issue26.",
+        "[2026-11-26] Next proposed bounded story after mergedPR47: same paid ground force versus suppliedFOB, compare no-air control with documented helicopter-support schedule using normal flight, ammo, AA, damage and capture; fresh paired seeds, explicit air/Supply expenditure, actual breach/capture/unfinished. Ground study already breaches but captures0/10 with resupply; do not force unsupported infantry-only success. Add a playable/support control after the isolated comparison, then authored Campaign integration separately. No implementation started in this status turn.",
+        "[2026-11-27] User accepted current strength after play and pauses further helicopter/balance experiments. Prioritize rocket/cap recovery, Campaign integration, then three additional JSON missions; no extra MonteCarlo tuning."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#t7",
+        "docs/project/work-item-crosswalk.md#roadmap-air-ground-coordination",
+        "docs/project/work-item-crosswalk.md#roadmap-robust-balance-study"
+      ]
+    },
+    "T8": {
+      "title": "Develop terrain-aware troop decisions",
+      "trunk": true,
+      "status": "pending",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-11-15] Issue29: actual terrain physics exists; deliberate crest/cover/regroup decisions need separate experiments."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#t8",
+        "docs/project/work-item-crosswalk.md#roadmap-terrain-tactics"
+      ]
+    },
+    "T9": {
+      "title": "Expand the authored JSON campaign",
+      "trunk": true,
+      "status": "pending",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-11-15] Issue30: two maps already exist; add one mission at a time, measuring progression, support demand and unlock/retry behavior.",
+        "[2026-11-27] User authorizes three new authored JSON levels after accepted doctrine integration. Existing two missions/progress retained; difficulty via geometry and declared waves only.",
+        "[2026-12-01] Recovery correction: user requested SEVERAL additional JSON levels; three was the implementer proposal, not an explicit user-selected count. No additional maps were authored. Earlier mandatory air/terrain study prerequisites are superseded by accepted strength/integration priority."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#t9",
+        "docs/project/work-item-crosswalk.md#roadmap-campaign-expansion"
+      ]
+    },
+    "T10": {
+      "title": "Design optional seeded level generation",
+      "trunk": true,
+      "status": "parked",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-11-15] Proposal only, design issue38. JSON maps are authored; combat RNG is not terrain generation. Decide scope before implementation.",
+        "[2026-11-15] Await authored-versus-procedural product decision; current task plans it, not implements it."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#t10"
+      ]
+    },
+    "T11": {
+      "title": "Qualify generated missions if selected",
+      "trunk": true,
+      "status": "parked",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-11-15] Blocked on the level-generation design decision, not an approved implementation. Reuse shared engine and validated mission JSON; stable seed/version/identity and qualification limits.",
+        "[2026-11-15] No generator implementation until design and content role are agreed."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#t11"
+      ]
+    },
+    "T12": {
+      "title": "Complete mobile campaign release",
+      "trunk": true,
+      "status": "pending",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-11-15] Issues31/33: device acceptance and release traceability run throughout. Final release needs scoped user acceptance, CI and verified Pages version.",
+        "[2026-11-15] Accepted authored campaign may ship without optional generator stagesT10/T11. Device and release work runs throughout; no procedural prerequisite is implied."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#t12",
+        "docs/project/work-item-crosswalk.md#roadmap-browser-finish",
+        "docs/project/work-item-crosswalk.md#roadmap-independent-acceptance",
+        "docs/project/work-item-crosswalk.md#roadmap-release-v22",
+        "docs/project/work-item-crosswalk.md#roadmap-production-v22",
+        "docs/project/work-item-crosswalk.md#roadmap-physical-mobile",
+        "docs/project/work-item-crosswalk.md#roadmap-release-traceability",
+        "docs/project/work-item-crosswalk.md#v1-01",
+        "docs/project/work-item-crosswalk.md#v1-02",
+        "docs/project/work-item-crosswalk.md#v1-03",
+        "docs/project/work-item-crosswalk.md#v1-04",
+        "docs/project/work-item-crosswalk.md#v1-05",
+        "docs/project/work-item-crosswalk.md#v1-06",
+        "docs/project/work-item-crosswalk.md#v1-07",
+        "docs/project/work-item-crosswalk.md#v1-08",
+        "docs/project/work-item-crosswalk.md#v1-09",
+        "docs/project/work-item-crosswalk.md#v1-10",
+        "docs/project/work-item-crosswalk.md#v1-11",
+        "docs/project/work-item-crosswalk.md#v1-12",
+        "docs/project/work-item-crosswalk.md#v1-13"
+      ]
+    },
+    "B3": {
+      "title": "Requirements and release audit",
+      "trunk": false,
+      "status": "done",
+      "parents": [
+        "T5"
+      ],
+      "notes": [
+        "[2026-11-15] Read original and superseding contracts; verified master/PRs/catalog; found stale pre-merge roadmap and two authored maps, no procedural generator.",
+        "[2026-11-15] Mapped current, unmerged, missing and proposed work to requirement IDs and live issues; no fresh gameplay acceptance inferred."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#b3"
+      ]
+    },
+    "B4": {
+      "title": "Monte Carlo research merged (PR41)",
+      "trunk": false,
+      "status": "done",
+      "parents": [
+        "T6"
+      ],
+      "notes": [
+        "[2026-11-15] Issue40: user authorizes defining success targets and tuning experimental positioning. New branch stacked on unmerged paid-harness PR35; no automatic prerequisite merge or production policy change.",
+        "[2026-11-15] PR41 on feature/40-monte-carlo-assaults stacks on unmerged PR35. Frozen reserve680 heldout240 battles: ordinary25%/25%, prepared100%/95%, supplied0%/0%; no global activation. Six tests+independent336 default orders/240 rows passed; standard CI running.",
+        "[2026-11-15] PR41 research complete for review:6files; final CI168 module/129 browser PASS;240 heldout rows audited. Candidate conditionally improves static assaults but fails reinforced bases; no normal-game activation or merge. Follow-up42 targets observable reinforcement pressure.",
+        "[2026-11-16] Status refresh2026-11-16: PR41 remains open/unmerged, stacked on PR35. Research completed;168 module/129 browser CI passed. Experimental tactic is not enabled in production.",
+        "[2026-11-21] User merged PR41; verified master commitd05fa01. Research is integrated; experimental policy remains opt-in and is not normal-game AI."
+      ],
+      "outputs": [
+        "docs/quality/monte-carlo-assaults.md",
+        ".work-dag/node-context.md#b4",
+        "docs/project/work-item-crosswalk.md#roadmap-controlled-study"
+      ]
+    },
+    "B5": {
+      "title": "Coordinated assault forces (#44)",
+      "trunk": false,
+      "status": "done",
+      "parents": [
+        "T6"
+      ],
+      "notes": [
+        "[2026-11-21] User-directed next study; matched total troop composition/Supply, paid HQ preparation and combined-force capture. Do not demand a single platoon win alone.",
+        "[2026-11-21] Issue44 created and started on feature/44-combined-assaults from mainfd4ec84. All comparison arms use4R4K/340 Supply with paid HQ assembly. Whole-force capture is the endpoint, not individual-platoon victory.",
+        "[2026-11-21] Issue44 implemented on feature/44-combined-assaults from merged fd4ec84. Matched4R4K/340Supply one8 vs two4 vs4+independent4, synchronized/staggered and fixed/supplied. Five initial tests PASS; independent source/accounting review found no source blocker. Corrected a one-tick single-component release confound and rerunning the same7001–7010 seeds; prior matrix archived as protocol-bug-original. Browser/final CI pending; not complete or activated.",
+        "[2026-11-25] Corrected comparison complete:240battles; synchronized two4 captures10/10 both mirrors vs one8 9/10 and10/10 fixed; all supplied cases0/10, all breached/unfinished.178 module tests and3 focused browser cases PASS; independent corrected source/data/docs/screens audit PASS,6259 paid transactions. Native PR creation underway; broad CI and user review remain. Not production activation, not playable new menu, T6 unresolved.",
+        "[2026-11-25] PR45 open at337f92c,9files/260additions. Corrected study and independent review PASS; full GitHub CI45523196156 pending. This is automated sandbox research only; source is not activated in Campaign. Whole-force defended capture remains unresolved under continuous paid reinforcement; next bounded story should expose playable presets and then test capture-window tactics.",
+        "[2026-11-25] PR45 commit337f92c published. GitHub PR CI45523196156 full unit step PASS, broad browser suite running. Independent corrected research acceptance PASS; final merge review still pending. Current study is closed scientifically with honest reinforced-defense failure, not campaign balance completion.",
+        "[2026-11-25] PR45 ready for user review, not merged. Final GitHub CI45523196156 at337f92c SUCCESS:178 unit +132 Playwright tests, screenshot artifact14980862172. Corrected240battle study and independent source/data/docs/screens PASS. Scientific result: coordinated two4 effective against fixed garrison; sustained supplied FOB capture remains0/10 eachdirection. No playable new UI or production activation; T6 remains active and next practical checkpoint is a playable combined-arms capture-window mission.",
+        "[2026-11-25] PR45 accepted and merge completed b2b91c8;178unit/132browser checks and independent review PASS. Research-only; T6 remains active."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#b5"
+      ]
+    },
+    "B6": {
+      "title": "Playable combined-force lab merged (PR47)",
+      "trunk": false,
+      "status": "done",
+      "parents": [
+        "T6"
+      ],
+      "notes": [
+        "[2026-11-25] New small feature/46-playable-assaults from merged b2b91c8; shared paid engine, real controls, both mirrors, mobile screenshots, fresh review and CI; no Campaign activation.",
+        "[2026-11-25] UI implemented in existing lab, shared paid engine and7 new real-browser tests plus5classic regressions. Initial12PASS; input gate tightened; latest pause-only failure was test timing, corrected to sample after click. Final CI/review/public preview pending. No new matrix or Campaign policy activation.",
+        "[2026-11-25] Six-file UI implementation and independent source/negative/visual review PASS. Seven new Playwright tests exercise controls and exact fixture parity; first12/12focusedPASS, a later pause assertion race fixed by sampling after click. New PR creation and full current-tree CI underway; public preview verification pending. No Campaign activation.",
+        "[2026-11-25] PR47 open at77a5a2e,6files/88additions. Independent source/VM negative/parity and six mobile screenshots PASS; push CI45543081475 SUCCESS. PR CI45544448039 pending. Public pinned preview browser probe in progress; no merge/production promotion authorized for this new PR.",
+        "[2026-11-25] PR47 current-head CI45544448039 SUCCESS:178unit0fail +139Playwright, artifact14990168923; independent source/negative/screens PASS, final CI verification by reviewer pending. Preview hosted-browser check in progress. PR47 remains unmerged; Campaign tactics unchanged.",
+        "[2026-11-25] Hosted pinned77a5a2e lab preview VERIFIED in normal Chromium: HTTP200, realRun/Pause/+5s6.2s, nohooks/no pageerrors, actualhost screenshot. Host first shows Open the page informationalbutton.178unit/139browser CI and independent source/CI/mobile screenshots PASS. PR47 ready for user acceptance; not merged, no Campaign activation. Final preview review closing.",
+        "[2026-11-25] Final independent review PASS: current source, scoped negative/parity probes,139browser/178unitCI and hosted preview screenshot/Run/Pause/step all verified. PR47 ready for user acceptance, remains unmerged. T6 remains active; next Campaign/heli cooperation is a separate small story.",
+        "[2026-11-26] PR47 merge verified d7101a8c; master matches. Prior final178unit/139browser and independent source/CI/preview review PASS. GitHub Pages45746816447 publishing; merge-head CI45746817073 running. Lab complete; Campaign policy unchanged.",
+        "[2026-11-26] GitHub Pages deployment45746816447 succeeded for mergedmaster d7101a8c; deployment logs confirm normalURL https://gotfrydfamilyenterprise.github.io/chopperJohn/. Paidlab is now published there; no thirdparty CDN needed. Postmerge browserCI45746817073 still running at status check; original exactfeature178/139 and independent review remain accepted evidence."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#b6",
+        "docs/project/work-item-crosswalk.md#roadmap-tactical-lab"
+      ]
+    },
+    "B7": {
+      "title": "Campaign rocket and capture-cap recovery",
+      "trunk": false,
+      "status": "parked",
+      "parents": [
+        "T6"
+      ],
+      "notes": [
+        "[2026-11-27] Current bug repair on fix/rocket-objective-recovery. Follow with separate explicit cap-recovery action, protected Siege Campaign integration and three JSON missions. Preserve rifle-only capture and all ordinary costs.",
+        "[2026-12-01] Recovery classification BLOCKED/PARTIALLY_COMPLETE:8file localWIP,187 module checks pass but explicit capture rifle is adopted into unfinished platoon. Both-direction order loss reproduced; no new browser run, remote source branch or deployment. Feature work suspended by user; preserve source unchanged."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#b7",
+        "docs/quality/recovery-evidence/issue48-working-changes.patch"
+      ]
+    },
+    "B8": {
+      "title": "Operational recovery and restart checkpoint",
+      "trunk": false,
+      "status": "done",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-12-01] User explicitly suspends feature development. Reconcile every existing node and roadmap subtask, preserve all work, diagnose failures, produce minimal checkpoint and independent audit; stop before feature work.",
+        "[2026-12-01] Operational recovery verified: 21 nodes and31 linked existing subtasks enriched, 10 original worktrees/refs/index/content preserved, independent fresh-agent audit PASS. Stop at recovery checkpoint; B7 and all feature development remain paused. No merge or deployment."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#b8",
+        "docs/project/recovery-checkpoint.md",
+        "docs/project/recovery-findings.md",
+        "scripts/verify-recovery.py"
+      ]
+    }
+  }
+}

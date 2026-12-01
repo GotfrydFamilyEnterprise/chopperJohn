@@ -1,0 +1,36 @@
+{
+  "issue48-independent-unit.txt": {
+    "sha256": "462fd05e27db2c6ef0d3d6b2a254dea86040f062939b14ebef6b8d1d391c75cb",
+    "tests": 187,
+    "failures": 0
+  },
+  "issue48-focused-unit.txt": {
+    "sha256": "5529e79d4b49a1d7566d241f5d1f6fd717a189f30d6d7ec993424ab4de3fc177",
+    "tests": 16,
+    "failures": 0
+  },
+  "dag-unit-validation.txt": {
+    "sha256": "26c859e995833383468c57c4b199b915622ba4da5f7593ffcd9709a5006e4bab",
+    "tests": 16,
+    "failures": null,
+    "result": "PASS"
+  },
+  "current_capture_probe": {
+    "result": "FAIL_KNOWN_BLOCKER",
+    "exit": 1,
+    "source": "capture-blocker-current.json",
+    "meaning": "Expected failure confirms the unresolved defect; not a feature PASS."
+  },
+  "current_environment": {
+    "workspace_read_write": "VERIFIED by operational commands",
+    "github_reads": "VERIFIED by metadata snapshots",
+    "github_mutations": "NOT_ATTEMPTED in recovery; earlier failures do not establish current blanket denial",
+    "browser_execution": "NOT_ATTEMPTED; no recovery feature validation required",
+    "physical_safari": "UNVERIFIED"
+  },
+  "preservation_bundle": {
+    "path": "uncommitted-preservation.tar.gz",
+    "bytes": 1067639,
+    "sha256": "cec4fb926cdd865c24b557cbcbb84682adf742fd1d7092603d60bb4080aed689"
+  }
+}

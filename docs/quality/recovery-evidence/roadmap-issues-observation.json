@@ -1,0 +1,135 @@
+[
+  {
+    "number": 15,
+    "title": "Roadmap: ChopperJohn delivery, platoon tactics and campaign progression",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/15",
+    "updated_at": "2026-11-15T06:16:15Z"
+  },
+  {
+    "number": 16,
+    "title": "Keep the sergeant physically with the fighting platoon",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/16",
+    "updated_at": "2026-11-07T16:58:03Z"
+  },
+  {
+    "number": 17,
+    "title": "Withdraw at60% strength and regroup before resuming at80%",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/17",
+    "updated_at": "2026-11-07T16:58:06Z"
+  },
+  {
+    "number": 18,
+    "title": "Preserve paid resupply, leader-loss cancellation and combat/capture safeguards",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/18",
+    "updated_at": "2026-11-07T16:58:10Z"
+  },
+  {
+    "number": 19,
+    "title": "Deliver the JSON-driven playable platoon tactics laboratory",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/19",
+    "updated_at": "2026-11-07T16:58:14Z"
+  },
+  {
+    "number": 20,
+    "title": "Publish the controlled, Supply-aware platoon comparison and findings",
+    "state": "closed",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/20",
+    "updated_at": "2026-11-08T07:09:56Z"
+  },
+  {
+    "number": 21,
+    "title": "Finish retreat/regroup browser validation and mobile screenshots",
+    "state": "closed",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/21",
+    "updated_at": "2026-11-08T07:08:01Z"
+  },
+  {
+    "number": 22,
+    "title": "Finalize adversarial review and mobile acceptance for v2.2",
+    "state": "closed",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/22",
+    "updated_at": "2026-11-08T07:09:57Z"
+  },
+  {
+    "number": 23,
+    "title": "Publish the validated v2.2 preview and update PR14",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/23",
+    "updated_at": "2026-11-08T07:09:58Z"
+  },
+  {
+    "number": 24,
+    "title": "Accept v2.2 on mobile, merge PR14 and verify GitHub Pages",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/24",
+    "updated_at": "2026-11-08T07:09:59Z"
+  },
+  {
+    "number": 25,
+    "title": "Find viable, balanced assaults against staffed FOBs",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/25",
+    "updated_at": "2026-11-08T07:08:02Z"
+  },
+  {
+    "number": 26,
+    "title": "Measure helicopter support with cohesive platoons against FOBs and HQs",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/26",
+    "updated_at": "2026-11-07T16:58:40Z"
+  },
+  {
+    "number": 27,
+    "title": "Expand tactical sample sizes and investigate mirror sensitivity",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/27",
+    "updated_at": "2026-11-07T16:58:44Z"
+  },
+  {
+    "number": 28,
+    "title": "Select red doctrine and objectives from observable battlefield conditions",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/28",
+    "updated_at": "2026-11-07T16:58:48Z"
+  },
+  {
+    "number": 29,
+    "title": "Add terrain-sensitive platoon and regroup scenarios",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/29",
+    "updated_at": "2026-11-07T16:58:51Z"
+  },
+  {
+    "number": 30,
+    "title": "Expand the JSON campaign with measured progression and support demands",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/30",
+    "updated_at": "2026-11-15T06:16:16Z"
+  },
+  {
+    "number": 31,
+    "title": "Verify physical iPhone Safari and Home Screen gameplay",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/31",
+    "updated_at": "2026-11-07T16:58:58Z"
+  },
+  {
+    "number": 32,
+    "title": "Establish issue-driven delivery, project stages and roadmap maintenance",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/32",
+    "updated_at": "2026-11-07T17:02:05Z"
+  },
+  {
+    "number": 33,
+    "title": "Make release verification and evidence links repeatable",
+    "state": "open",
+    "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/33",
+    "updated_at": "2026-11-07T16:59:06Z"
+  }
+]

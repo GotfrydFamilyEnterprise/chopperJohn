@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "repository": "GotfrydFamilyEnterprise/chopperJohn",
+  "issues": {
+    "roadmap": {
+      "number": 15,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/15"
+    },
+    "leader-cohesion": {
+      "number": 16,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/16"
+    },
+    "retreat-regroup": {
+      "number": 17,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/17"
+    },
+    "paid-lifecycle": {
+      "number": 18,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/18"
+    },
+    "tactical-lab": {
+      "number": 19,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/19"
+    },
+    "controlled-study": {
+      "number": 20,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/20"
+    },
+    "browser-finish": {
+      "number": 21,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/21"
+    },
+    "independent-acceptance": {
+      "number": 22,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/22"
+    },
+    "release-v22": {
+      "number": 23,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/23"
+    },
+    "production-v22": {
+      "number": 24,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/24"
+    },
+    "defended-base-balance": {
+      "number": 25,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/25"
+    },
+    "air-ground-coordination": {
+      "number": 26,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/26"
+    },
+    "robust-balance-study": {
+      "number": 27,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/27"
+    },
+    "adaptive-red-command": {
+      "number": 28,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/28"
+    },
+    "terrain-tactics": {
+      "number": 29,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/29"
+    },
+    "campaign-expansion": {
+      "number": 30,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/30"
+    },
+    "physical-mobile": {
+      "number": 31,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/31"
+    },
+    "issue-workflow": {
+      "number": 32,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/32"
+    },
+    "release-traceability": {
+      "number": 33,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/issues/33"
+    }
+  },
+  "milestones": {
+    "v2.2 — Cohesion and tactical lab": {
+      "number": 1,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/milestone/1"
+    },
+    "v2.3 — Defended-base and combined-arms balance": {
+      "number": 2,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/milestone/2"
+    },
+    "v2.4 — Terrain and campaign progression": {
+      "number": 3,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/milestone/3"
+    },
+    "Delivery workflow": {
+      "number": 4,
+      "url": "https://github.com/GotfrydFamilyEnterprise/chopperJohn/milestone/4"
+    }
+  },
+  "repositorySyncedAt": "2026-11-07T16:59:07.574Z",
+  "lastError": {
+    "action": "personal-project",
+    "message": "gh: ilyaGotfryd does not have the correct permissions to execute `CreateProjectV2`\n",
+    "time": "2026-11-07T16:59:14.700Z"
+  }
+}

@@ -1,0 +1,582 @@
+{
+  "backup_directory": "/workspace/recovery-preservation/operational-reset",
+  "classification": "Immutable historical raw evidence; not an active work tree. Raw matrices are not copied into Git. Reports/summary/provenance are in node records.",
+  "files": {
+    "campaign-release-artifacts/recovery-all-unit.log": {
+      "type": "file",
+      "sha256": "370a3d7c4a11504c680d8e1a8af6dc1d3fa00c4ad8afe1c8968cffdcd07f0ab3",
+      "bytes": 21344,
+      "mode": 384
+    },
+    "campaign-release-artifacts/recovery-independent-probes.mjs": {
+      "type": "file",
+      "sha256": "1c01159a56e4183b803bb02d9c4843784b218bd9f0e7de9e1f8b0181bca4c0e2",
+      "bytes": 4230,
+      "mode": 384
+    },
+    "campaign-release-artifacts/recovery-independent-review.md": {
+      "type": "file",
+      "sha256": "de18c04d1e7c14bd45bd62b4b363ea8180ccd05879dd6fc609b060a05bfab8d5",
+      "bytes": 4928,
+      "mode": 384
+    },
+    "campaign-release-artifacts/recovery-independent-unit.txt": {
+      "type": "file",
+      "sha256": "462fd05e27db2c6ef0d3d6b2a254dea86040f062939b14ebef6b8d1d391c75cb",
+      "bytes": 21314,
+      "mode": 384
+    },
+    "campaign-release-artifacts/recovery-unit-fixed.log": {
+      "type": "file",
+      "sha256": "5529e79d4b49a1d7566d241f5d1f6fd717a189f30d6d7ec993424ab4de3fc177",
+      "bytes": 1845,
+      "mode": 384
+    },
+    "campaign-release-artifacts/recovery-unit.log": {
+      "type": "file",
+      "sha256": "eeb5757e084a5a6a5bbe00d38c9115c00d71962ba5aa2b3edc1fa3e8660a76a6",
+      "bytes": 5388,
+      "mode": 384
+    },
+    "combined-assault-artifacts/browser-real.log": {
+      "type": "file",
+      "sha256": "d14cca09a1b9cfab67d1b286f8c4700012b85b8202d3898412324a46209155a3",
+      "bytes": 15350,
+      "mode": 384
+    },
+    "combined-assault-artifacts/browser.log": {
+      "type": "file",
+      "sha256": "bf57d173c3aa42a4e398ff59efae7e254dbaaa364995b628eafd20669e408ddd",
+      "bytes": 1487,
+      "mode": 384
+    },
+    "combined-assault-artifacts/development.json": {
+      "type": "file",
+      "sha256": "eb9f317c0eb9c3af97d076183f6a7b9b3729b8882633bad4f7f67b4a500f8a8f",
+      "bytes": 353107,
+      "mode": 384
+    },
+    "combined-assault-artifacts/development.log": {
+      "type": "file",
+      "sha256": "d7880d677f5973c1848ae5663a80b87a842d940cc98941fe37401573b19bf8e7",
+      "bytes": 201,
+      "mode": 384
+    },
+    "combined-assault-artifacts/independent-review.md": {
+      "type": "file",
+      "sha256": "ccf67baacc83fc55e9eb5f61a2f33bc465ea5aa22c583af34c605232cff5f13c",
+      "bytes": 9102,
+      "mode": 384
+    },
+    "combined-assault-artifacts/protocol-bug-original.json": {
+      "type": "file",
+      "sha256": "0ff239903c9127e5d8ce6e164bf63c42de6b2e3a6b6c658dd57998c929ec27c2",
+      "bytes": 1946379,
+      "mode": 384
+    },
+    "combined-assault-artifacts/reviewer-ci-verification.json": {
+      "type": "file",
+      "sha256": "6bc3a5d7ee8e1cfcc98b9603b44ddf124f0367bf62878a1d5423135577ba8706",
+      "bytes": 6028,
+      "mode": 384
+    },
+    "combined-assault-artifacts/reviewer-corrected-data-audit.json": {
+      "type": "file",
+      "sha256": "11a570fb894537a0f7e35823d1f73f5c499bd60e09182d1fe9ab081760f22a2f",
+      "bytes": 311,
+      "mode": 384
+    },
+    "combined-assault-artifacts/reviewer-corrected-focused.log": {
+      "type": "file",
+      "sha256": "8bb6410c822217c7ca97b444ff80f6b759ec9df45fae672e4f797ae7718cbdfd",
+      "bytes": 749,
+      "mode": 384
+    },
+    "combined-assault-artifacts/reviewer-corrected-replay.log": {
+      "type": "file",
+      "sha256": "b0ad96e07469fa0cc200455482f8e856b7b32092056ae4ab379fbdcb66244583",
+      "bytes": 385,
+      "mode": 384
+    },
+    "combined-assault-artifacts/reviewer-data-audit.json": {
+      "type": "file",
+      "sha256": "b578bd92f5c973885b7b7bc50cdbbee88194a89d75b55b31dcbd3b3b64832eeb",
+      "bytes": 274,
+      "mode": 384
+    },
+    "combined-assault-artifacts/reviewer-monte-carlo.log": {
+      "type": "file",
+      "sha256": "90dddf9be814357a50744b174608121472e4a0d817569a3541d2e1adf95a84db",
+      "bytes": 1167,
+      "mode": 384
+    },
+    "combined-assault-artifacts/reviewer-probes.json": {
+      "type": "file",
+      "sha256": "6fdb4e3f259ba60d4165615854e4ff3e933fd16167ec295f85d5c4e022ea6fe7",
+      "bytes": 1777,
+      "mode": 384
+    },
+    "combined-assault-artifacts/reviewer-probes.log": {
+      "type": "file",
+      "sha256": "1e7f345f1aaf45987fb07960e85e8b0cadcea3735898013a47e6ae18537d47e7",
+      "bytes": 1940,
+      "mode": 384
+    },
+    "combined-assault-artifacts/reviewer-probes.mjs": {
+      "type": "file",
+      "sha256": "0a1b7d2480019005f7ba64025538554fd0861d68d973d30f047f26aad94732bc",
+      "bytes": 3754,
+      "mode": 384
+    },
+    "combined-assault-artifacts/reviewer-replay.json": {
+      "type": "file",
+      "sha256": "b0ad96e07469fa0cc200455482f8e856b7b32092056ae4ab379fbdcb66244583",
+      "bytes": 385,
+      "mode": 384
+    },
+    "combined-assault-artifacts/reviewer-replay.log": {
+      "type": "file",
+      "sha256": "b0ad96e07469fa0cc200455482f8e856b7b32092056ae4ab379fbdcb66244583",
+      "bytes": 385,
+      "mode": 384
+    },
+    "combined-assault-artifacts/reviewer-replay.mjs": {
+      "type": "file",
+      "sha256": "b3a48ae2ae742660b0c35d3d9d23c01d2181e30e43b3110fd1bba0bf7533ed3f",
+      "bytes": 872,
+      "mode": 384
+    },
+    "combined-assault-artifacts/unit-all.log": {
+      "type": "file",
+      "sha256": "b0b5a63aadcc4b064be2c0a20bf09c733b8c6a77f503a03a5af1be90adb1520a",
+      "bytes": 20347,
+      "mode": 384
+    },
+    "combined-assault-artifacts/unit-final.log": {
+      "type": "file",
+      "sha256": "4c583b77eefbf110feda88f02b2520e24e622a95d5a24798a8fc5bac2c7db883",
+      "bytes": 20453,
+      "mode": 384
+    },
+    "combined-assault-artifacts/unit-initial.log": {
+      "type": "file",
+      "sha256": "f82c59e1a3a51cdff8a7987bc0a2ae0451fa3a03b8e78a76d8a8637357ad25b4",
+      "bytes": 2944,
+      "mode": 384
+    },
+    "combined-assault-artifacts/unit-second.log": {
+      "type": "file",
+      "sha256": "dfffee9d1395af9408a4a1c20f43df20c7ba77ba93ae73355cec46ee718f24d4",
+      "bytes": 646,
+      "mode": 384
+    },
+    "combined-assault-artifacts/validation-corrected.log": {
+      "type": "file",
+      "sha256": "fbb99de442ac121fd64c5019d87200e95abad11484c58343b993f01daaaa17f2",
+      "bytes": 715,
+      "mode": 384
+    },
+    "combined-assault-artifacts/validation.json": {
+      "type": "file",
+      "sha256": "ff0632f55943e8c0f7c1041d3ae70e9dceb2421dd754704b82128a144ccf0999",
+      "bytes": 1946748,
+      "mode": 384
+    },
+    "combined-assault-artifacts/validation.log": {
+      "type": "file",
+      "sha256": "2107fcfcd61aa44224a147f33f31021d295eff2c292c6ec9fc1c4f8a93d3c607",
+      "bytes": 718,
+      "mode": 384
+    },
+    "fob-study-artifacts/initial-nine-runs.json": {
+      "type": "file",
+      "sha256": "a7be908f1696fe35428916a6b8054e30f2ea156ee33cb0cbf1cb5e736219b85e",
+      "bytes": 32961,
+      "mode": 384
+    },
+    "fob-study-artifacts/paid-baseline-16.json": {
+      "type": "file",
+      "sha256": "ee71f4e0e016d1a7931f3f6e957491635b7329c5c385edea6f27fa549d6a4e9c",
+      "bytes": 107744,
+      "mode": 384
+    },
+    "fob-study-artifacts/unit-final.txt": {
+      "type": "file",
+      "sha256": "f2c34068887ebb07a06524fc6d351225cd940bf8bee5e292bb0f966d0b148d24",
+      "bytes": 540,
+      "mode": 384
+    },
+    "fob-study-artifacts/unit-first.txt": {
+      "type": "file",
+      "sha256": "f9ee5daff590bba40c1ae4aaf4ad0dadc9eff9a4b77c0bb685649b3257b2ba80",
+      "bytes": 1482,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/assault-study.zip": {
+      "type": "file",
+      "sha256": "c35c17ce3e9719c7f0b86c246da7d447f97531c9a1f04a8e3cd5a17ca2c5c2d8",
+      "bytes": 91333,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/default-encounters.txt": {
+      "type": "file",
+      "sha256": "9118f1b229f25f03b75c8c5c31fdc52b536753abc5cb47779b16784325d1087e",
+      "bytes": 750,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/default-platoons.txt": {
+      "type": "file",
+      "sha256": "0a07b633396176415aa7bf415b902d1c6f35bb1b319a622a9ef8a1b91da99f42",
+      "bytes": 1559,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/frozen-selection.json": {
+      "type": "file",
+      "sha256": "a48b22c48f11c0af59e27edb8fdb731aa1935ff4c104dc1ac675941af04949af",
+      "bytes": 704,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/holdout.json": {
+      "type": "file",
+      "sha256": "8d0b29d5412e51b52e5c2dd477a7cf4de2438f1dd09000d6a392c23798396fca",
+      "bytes": 1435136,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/holdout.log": {
+      "type": "file",
+      "sha256": "0193d964463b5730a461410dfc89a8c5caae87cdb7989d2bf98302526935c073",
+      "bytes": 3706,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/mc-tests-final.txt": {
+      "type": "file",
+      "sha256": "d8636765e55981bc837b5767671f7b7d68f7ec35c81132f7ad4b6da1f213ce16",
+      "bytes": 742,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/mc-tests.txt": {
+      "type": "file",
+      "sha256": "50cb8e23423cc518cb9967d4cb4b450d297d231548034780458b043c997f7ea8",
+      "bytes": 1535,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/paid-fixture-checks.txt": {
+      "type": "file",
+      "sha256": "22bac9e7a1d4f13bfa5601615377c4fe94b9af060078f31eea6c898941a56337",
+      "bytes": 542,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/screen-eight.json": {
+      "type": "file",
+      "sha256": "bec3137c33d6e84c2f873dc55173d00e4b955c55b410a2b2c11311b0f69dd309",
+      "bytes": 206222,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/screen-eight.log": {
+      "type": "file",
+      "sha256": "1bb05efcdfc0b61c48038203105e86c93aae5169ec14168e2e612d3946cb9da2",
+      "bytes": 1720,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/screen-first.json": {
+      "type": "file",
+      "sha256": "eb9d5877f088913064c07a183fb13e89313ceb1bf1adafc368aed3e3dd8b9c44",
+      "bytes": 134619,
+      "mode": 384
+    },
+    "monte-carlo-artifacts/screen-first.log": {
+      "type": "file",
+      "sha256": "1f3317380515051e79ebc031b1b0d3218e3c263b19d3040709080eb589d4a79e",
+      "bytes": 3890,
+      "mode": 384
+    },
+    "playable-assault-artifacts/all-blobs.json": {
+      "type": "file",
+      "sha256": "8d0048264879fdf4d9122a02161dc2ead3365f16fcbb94a5cb57d5baf261d7b7",
+      "bytes": 722,
+      "mode": 384
+    },
+    "playable-assault-artifacts/classic-screens/cohesion-campaign-status.png": {
+      "type": "file",
+      "sha256": "e7fda5b51442fc17541e2c6a3c6b97199f7875b67bc2b4867651f1c10166405b",
+      "bytes": 106047,
+      "mode": 384
+    },
+    "playable-assault-artifacts/classic-screens/cohesion-fob-capture.png": {
+      "type": "file",
+      "sha256": "e58047be99d4ddc696c2b7e7d01111f88612fce5d134abe5bed2134334b9c2b1",
+      "bytes": 45837,
+      "mode": 384
+    },
+    "playable-assault-artifacts/classic-screens/cohesion-regroup-landscape.png": {
+      "type": "file",
+      "sha256": "dba8fdb0ca4b51bd226097b71bf51f50688ba1e6617fa808a3071f905def2e82",
+      "bytes": 24132,
+      "mode": 384
+    },
+    "playable-assault-artifacts/classic-screens/cohesion-regroup-portrait.png": {
+      "type": "file",
+      "sha256": "557c58e8f79cf30349b6f46e38d54856f52aa4d156352bbe404e7ce95356fbc6",
+      "bytes": 22383,
+      "mode": 384
+    },
+    "playable-assault-artifacts/classic-screens/cohesion-report-landscape.png": {
+      "type": "file",
+      "sha256": "543593753755bb2bb17fd5b0fe166cec571386f18a69d0ca0fdf9f0479901fe5",
+      "bytes": 323598,
+      "mode": 384
+    },
+    "playable-assault-artifacts/classic-screens/cohesion-report-portrait.png": {
+      "type": "file",
+      "sha256": "37588d4c5dc48fc9426ad5b8cb7bf74d739fe457030c6f6cc71a8a30f673f908",
+      "bytes": 349225,
+      "mode": 384
+    },
+    "playable-assault-artifacts/classic-screens/cohesion-retreat-landscape.png": {
+      "type": "file",
+      "sha256": "d07582e34844039f1bee4870774081860f0ab7cad67740ab2a2c34604e4891f1",
+      "bytes": 24680,
+      "mode": 384
+    },
+    "playable-assault-artifacts/commit-meta.json": {
+      "type": "file",
+      "sha256": "df63250d26abcea3fb75df4966eeade63c06f067cf359b1b84ba5baf8bd5e819",
+      "bytes": 1278,
+      "mode": 384
+    },
+    "playable-assault-artifacts/core-blobs.json": {
+      "type": "file",
+      "sha256": "bef370530cd6e11202e87c19e30ae10b818c760929c2839496be1c75701a5fb5",
+      "bytes": 364,
+      "mode": 384
+    },
+    "playable-assault-artifacts/focused-browser-final.log": {
+      "type": "file",
+      "sha256": "c176a49ede5dce8095c655b91197ac52b2390fb335b428189f9c412c9f2f8963",
+      "bytes": 66555,
+      "mode": 384
+    },
+    "playable-assault-artifacts/focused-browser.log": {
+      "type": "file",
+      "sha256": "6cbca3ae11b7c51369cd96399e508859607da71acec1074d7a439bc3094e61a4",
+      "bytes": 64306,
+      "mode": 384
+    },
+    "playable-assault-artifacts/independent-review.md": {
+      "type": "file",
+      "sha256": "2bae87175a9140cef79021ea33c387a7c0b1d7ad1d472f0937a8e95923ace15a",
+      "bytes": 15941,
+      "mode": 384
+    },
+    "playable-assault-artifacts/preview-confirmed.log": {
+      "type": "file",
+      "sha256": "b032475dbedbc6cf0769b2eb2cca6675a401cc7b0c21ebbc9960ae5b7cae571d",
+      "bytes": 329,
+      "mode": 384
+    },
+    "playable-assault-artifacts/preview-diagnostic.log": {
+      "type": "file",
+      "sha256": "8cfcb8be46f230311d929d1b2de8627d8f3dbc36656983d4ef57068fb1bb29c1",
+      "bytes": 321,
+      "mode": 384
+    },
+    "playable-assault-artifacts/preview-error.png": {
+      "type": "file",
+      "sha256": "2b7e9550fd569bedceb44b2fb3bb137c051e28d4368f9d30a1dad3fb8343a808",
+      "bytes": 64108,
+      "mode": 384
+    },
+    "playable-assault-artifacts/preview-live-landscape.png": {
+      "type": "file",
+      "sha256": "a61657d0c317852cbea71dce715d4a8d16ab38ca127da281b0be6ff7e08c0ade",
+      "bytes": 27775,
+      "mode": 384
+    },
+    "playable-assault-artifacts/preview-probe-retry.log": {
+      "type": "file",
+      "sha256": "9bc225a75e29680951d373854fe0628a3b04ee436c3f8b7fc1159ece801b97ee",
+      "bytes": 234,
+      "mode": 384
+    },
+    "playable-assault-artifacts/preview-probe.log": {
+      "type": "file",
+      "sha256": "016647a2aa18a49c2a21f77955bfd3278cb24f88aaaff8e947318ac73d891401",
+      "bytes": 617,
+      "mode": 384
+    },
+    "playable-assault-artifacts/preview-verification.json": {
+      "type": "file",
+      "sha256": "70e2161e475035819ccc0b44bdbb93bd3dfac49dccc703dadf14d9a5129eec97",
+      "bytes": 513,
+      "mode": 384
+    },
+    "playable-assault-artifacts/preview-verified.log": {
+      "type": "file",
+      "sha256": "dbca36adc56821ad40c950f0517a142b400d95811fab0ff50cecc55bd04bcb47",
+      "bytes": 500,
+      "mode": 384
+    },
+    "playable-assault-artifacts/published-head.json": {
+      "type": "file",
+      "sha256": "c9b8903bcb146d2eb26f0c0ad3b99b7c9aa55091582983540c707f0fe6e2ffed",
+      "bytes": 101,
+      "mode": 384
+    },
+    "playable-assault-artifacts/review-adapter.log": {
+      "type": "file",
+      "sha256": "c9a3147ce2d20f1d077a11f452037d1b57712e3b916b7fbe3bda8bb1080c5d6a",
+      "bytes": 325,
+      "mode": 384
+    },
+    "playable-assault-artifacts/review-adapter.mjs": {
+      "type": "file",
+      "sha256": "db2a71d90cb3c0712295bded4065cd4a0e6d44357b76bf7aadee7dd6d3a48e27",
+      "bytes": 5661,
+      "mode": 384
+    },
+    "playable-assault-artifacts/roadmap-meta.json": {
+      "type": "file",
+      "sha256": "47e4dd6273b071939d8b216a08a4bf0b12e49aa024cd5c32c7aaba829ff53f17",
+      "bytes": 1278,
+      "mode": 384
+    },
+    "playable-assault-artifacts/verify-preview.mjs": {
+      "type": "file",
+      "sha256": "1dc7f2a28f3e30d8b5db5c26b5c1fe899678d9ef03cf7bb5143b923ac7d6dcd6",
+      "bytes": 2700,
+      "mode": 384
+    },
+    "reinforcement-artifacts/baseline-platoons.js": {
+      "type": "file",
+      "sha256": "d24055914f3b13e79730d28e4cf21b60c553971a6c1569d2e130e84e9a6c776a",
+      "bytes": 10667,
+      "mode": 384
+    },
+    "reinforcement-artifacts/comparison-summary.json": {
+      "type": "file",
+      "sha256": "063283e3d8a63c74aead0285491a887dcab5b398e1c2760908b09655546e4104",
+      "bytes": 1351,
+      "mode": 384
+    },
+    "reinforcement-artifacts/diagnosis.json": {
+      "type": "file",
+      "sha256": "b2a2d26b2e3139e13b75c0037ab0bf937f5d837e9338aaf00c19abd0b7ae74a0",
+      "bytes": 88511,
+      "mode": 384
+    },
+    "reinforcement-artifacts/frozen-selection.json": {
+      "type": "file",
+      "sha256": "d4b853ab3b03321e69c27e7a10d245c89840c95bec25a59cbdbcc61daef50084",
+      "bytes": 870,
+      "mode": 384
+    },
+    "reinforcement-artifacts/holdout.json": {
+      "type": "file",
+      "sha256": "d0ae039b3adaabaef3eb50190f9764fa3891cbae365d7f7dff3f5b5d22ea2c7f",
+      "bytes": 1282915,
+      "mode": 384
+    },
+    "reinforcement-artifacts/holdout.log": {
+      "type": "file",
+      "sha256": "c650d3cc552ac9f238e58ad467c11bcf82a498bbda101ddae790259fb695e912",
+      "bytes": 4288,
+      "mode": 384
+    },
+    "reinforcement-artifacts/independent-data-audit.json": {
+      "type": "file",
+      "sha256": "7e09e88a7060acdce92f97549f95cad3cf06ee81890defc0cf1ee167082fa598",
+      "bytes": 1492,
+      "mode": 384
+    },
+    "reinforcement-artifacts/independent-negative-probes.json": {
+      "type": "file",
+      "sha256": "fc189f5a6eb6bab89be788637f53611d1ecfa7441c6bad8931233ee87804629b",
+      "bytes": 108,
+      "mode": 384
+    },
+    "reinforcement-artifacts/platoon-monte-carlo.mjs.development": {
+      "type": "file",
+      "sha256": "2d7eeba78070e567ee3ed3bacce1ef756792a20ff9b98265cb8e71bf02813b29",
+      "bytes": 8647,
+      "mode": 384
+    },
+    "reinforcement-artifacts/platoon-monte-carlo.test.js.development": {
+      "type": "file",
+      "sha256": "9fc3103ff2672c0992970920bcd09fef9c2d24d53dbdf6f973d19f45b350f517",
+      "bytes": 8709,
+      "mode": 384
+    },
+    "reinforcement-artifacts/platoon-regressions.txt": {
+      "type": "file",
+      "sha256": "76f0eb389b10d306e0284900f036a71b57299908b50343f3cdb2a16599d52b8f",
+      "bytes": 1553,
+      "mode": 384
+    },
+    "reinforcement-artifacts/platoons.js.development": {
+      "type": "file",
+      "sha256": "e966f2e05aad51f06add49984d0476b3a9d47fb28d41672a89f8e344e8102713",
+      "bytes": 11504,
+      "mode": 384
+    },
+    "reinforcement-artifacts/screen-initial-spacing.json": {
+      "type": "file",
+      "sha256": "b6a0f2d4c8faba4428ef6b41e382442cf8795fd6e7eaee8d5bcfaee1a98a147e",
+      "bytes": 163257,
+      "mode": 384
+    },
+    "reinforcement-artifacts/screen-initial-spacing.log": {
+      "type": "file",
+      "sha256": "995f0fd4f1fa1d338a460d1eb3ac2d04cc0919e32ae382a389d98f9f56824844",
+      "bytes": 1502,
+      "mode": 384
+    },
+    "reinforcement-artifacts/screen-phase.json": {
+      "type": "file",
+      "sha256": "7dc412ee467f068b35232299bdb9158441eb3af99ada82997769383d5a045da1",
+      "bytes": 138360,
+      "mode": 384
+    },
+    "reinforcement-artifacts/screen-phase.log": {
+      "type": "file",
+      "sha256": "720e341292a28dfdb432bc6cd84058bf54f5d35931326140cd64ca16f397d6a5",
+      "bytes": 1027,
+      "mode": 384
+    },
+    "reinforcement-artifacts/screen-push.json": {
+      "type": "file",
+      "sha256": "7d52785f983ec185fe77324280e8ed8a2a2f3aaceb5d0b11e176d1d686a2c1a4",
+      "bytes": 141624,
+      "mode": 384
+    },
+    "reinforcement-artifacts/screen-push.log": {
+      "type": "file",
+      "sha256": "ed0d183fcb8b79b2518e4a4807d3127c84e5d90f7d56283bdb9c5029617e7099",
+      "bytes": 1022,
+      "mode": 384
+    },
+    "reinforcement-artifacts/screen.json": {
+      "type": "file",
+      "sha256": "de0a304d18bd76718fc5c42783e19b2b1bc2f5655a4ef9f58cdb1a507802ee12",
+      "bytes": 195257,
+      "mode": 384
+    },
+    "reinforcement-artifacts/screen.log": {
+      "type": "file",
+      "sha256": "bd2a53ae4380f89897aceb5fe868fd09964ca9be8e40cfe2b6076ab4d6ed3c8d",
+      "bytes": 1502,
+      "mode": 384
+    },
+    "reinforcement-artifacts/targeted-tests-final.txt": {
+      "type": "file",
+      "sha256": "93a4282b3db245c7634c7014aa29ff556b9ceb353b2da70cdd0833d5ae36de03",
+      "bytes": 1165,
+      "mode": 384
+    },
+    "reinforcement-artifacts/targeted-tests.txt": {
+      "type": "file",
+      "sha256": "2bd1a036736b7f9f466d361beec8f836b90f0990adaeca26d0e3f6bb957259be",
+      "bytes": 2248,
+      "mode": 384
+    }
+  }
+}

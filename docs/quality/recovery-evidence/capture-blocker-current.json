@@ -1,0 +1,42 @@
+{
+  "diagnostic": "issue48 capture-order adoption",
+  "worktree": "/workspace/chopperJohn-recovery",
+  "expected": "capture rifle remains independent and keeps its explicit order",
+  "state": "FAIL_KNOWN_BLOCKER",
+  "results": [
+    {
+      "team": 0,
+      "living": 15,
+      "spent": 50,
+      "groupPhase": "rally",
+      "composition": {
+        "rifle": 3,
+        "rocket": 2
+      },
+      "missingRifleSlots": 1,
+      "captureOrderPreserved": false,
+      "independent": false,
+      "actualOrder": {
+        "role": "platoon",
+        "platoonId": 1
+      }
+    },
+    {
+      "team": 1,
+      "living": 15,
+      "spent": 50,
+      "groupPhase": "rally",
+      "composition": {
+        "rifle": 2,
+        "rocket": 1
+      },
+      "missingRifleSlots": 0,
+      "captureOrderPreserved": false,
+      "independent": false,
+      "actualOrder": {
+        "role": "platoon",
+        "platoonId": 1
+      }
+    }
+  ]
+}

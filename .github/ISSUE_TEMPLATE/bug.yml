@@ -1,0 +1,20 @@
+name: Gameplay or release bug
+description: Report a reproducible gameplay, mobile UI or published-version problem.
+body:
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction details
+      description: Link/version, level/scenario, seed if known, device/browser and steps. Screenshots or recordings help.

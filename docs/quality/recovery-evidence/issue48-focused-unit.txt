@@ -1,0 +1,24 @@
+✔ CP-01 both JSON battlefields validate/clone, malformed maps/profile/footprints/factions rejected (12.583325ms)
+✔ CP-04 progression only unlocks from valid blue victories; corrupt/blocked storage and replay are safe (3.534997ms)
+✔ CP-02 fresh armies/economy, manual blue, paid red, pause and seed replay on both maps (1676.835712ms)
+✔ CP-03 troops follow terrain at bounded speed and real cover blocks bullets; free guard reservations become real posts (329.672049ms)
+✔ CP-02 shared exposed blast and bunker protection resolve before rocket-only breach (118.750714ms)
+✔ CP-03 real rifle capture ends mission, freezes clocks, and new attempts reset funds/army (22.634082ms)
+✔ CP-03 helicopter terrain contact, configurable pad, repair/rearm preserve real flight controls (97.4951ms)
+✔ CAP-01 rocket physically recovers from beyond HQ and fires, team0 (96.670085ms)
+✔ CAP-01 rocket physically recovers from beyond HQ and fires, team1 (85.045978ms)
+✔ PL-02 overshot platoon retains enemy objective and recovers launchers, team0 (43.259863ms)
+✔ PL-02 overshot platoon retains enemy objective and recovers launchers, team1 (23.121834ms)
+✔ CP-02 explicit capped capture recruitment pays, preserves guards and walks past friendly vacancies, team0 (142.353715ms)
+✔ CP-02 explicit capped capture recruitment pays, preserves guards and walks past friendly vacancies, team1 (100.340223ms)
+✔ CP-02 failed/paused/finished/cooldown/poor cap orders do not retire or charge, and guards cannot be exchanged (3.757216ms)
+✔ CAP-03 full rocket army can recover a real HQ capture without restarting, team0 (85.284172ms)
+✔ CAP-03 full rocket army can recover a real HQ capture without restarting, team1 (82.574617ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2941.09512

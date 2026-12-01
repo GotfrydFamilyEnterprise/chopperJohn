@@ -1,0 +1,634 @@
+{
+  "raw_path": "/workspace/combined-assault-artifacts/validation.json",
+  "raw_sha256": "ff0632f55943e8c0f7c1041d3ae70e9dceb2421dd754704b82128a144ccf0999",
+  "complete": true,
+  "settings": {
+    "count": 10,
+    "start": 7001,
+    "seconds": 240,
+    "workers": 4
+  },
+  "row_count": 240,
+  "summary": [
+    {
+      "key": "fixed-coordinated/one/false",
+      "seeds": 10,
+      "captures": 9,
+      "rate": 0.9,
+      "ci95": [
+        0.595849973204771,
+        0.9821237869049263
+      ],
+      "breached": 10,
+      "unfinished": 1,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 3,
+      "medianCapture": 117.11666666666666,
+      "medianSpent": 340,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "fixed-coordinated/one/true",
+      "seeds": 10,
+      "captures": 10,
+      "rate": 1,
+      "ci95": [
+        0.7224672001371218,
+        0.9999999999999999
+      ],
+      "breached": 10,
+      "unfinished": 0,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 3,
+      "medianCapture": 117.24166666666666,
+      "medianSpent": 340,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "fixed-coordinated/support/false",
+      "seeds": 10,
+      "captures": 7,
+      "rate": 0.7,
+      "ci95": [
+        0.3967781474611528,
+        0.8922087325936959
+      ],
+      "breached": 10,
+      "unfinished": 3,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 1,
+      "medianCapture": 128.08333333333334,
+      "medianSpent": 340,
+      "medianSurvivingValue": 260,
+      "ledgerValid": true
+    },
+    {
+      "key": "fixed-coordinated/support/true",
+      "seeds": 10,
+      "captures": 7,
+      "rate": 0.7,
+      "ci95": [
+        0.3967781474611528,
+        0.8922087325936959
+      ],
+      "breached": 10,
+      "unfinished": 3,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 1,
+      "medianCapture": 127.26666666666667,
+      "medianSpent": 340,
+      "medianSurvivingValue": 260,
+      "ledgerValid": true
+    },
+    {
+      "key": "fixed-coordinated/two/false",
+      "seeds": 10,
+      "captures": 10,
+      "rate": 1,
+      "ci95": [
+        0.7224672001371218,
+        0.9999999999999999
+      ],
+      "breached": 10,
+      "unfinished": 0,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 2,
+      "medianCapture": 117.04166666666666,
+      "medianSpent": 340,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "fixed-coordinated/two/true",
+      "seeds": 10,
+      "captures": 10,
+      "rate": 1,
+      "ci95": [
+        0.7224672001371218,
+        0.9999999999999999
+      ],
+      "breached": 10,
+      "unfinished": 0,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 2,
+      "medianCapture": 114.72916666666666,
+      "medianSpent": 340,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "fixed-staggered/one/false",
+      "seeds": 10,
+      "captures": 9,
+      "rate": 0.9,
+      "ci95": [
+        0.595849973204771,
+        0.9821237869049263
+      ],
+      "breached": 10,
+      "unfinished": 1,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 3,
+      "medianCapture": 117.11666666666666,
+      "medianSpent": 340,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "fixed-staggered/one/true",
+      "seeds": 10,
+      "captures": 10,
+      "rate": 1,
+      "ci95": [
+        0.7224672001371218,
+        0.9999999999999999
+      ],
+      "breached": 10,
+      "unfinished": 0,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 3,
+      "medianCapture": 117.24166666666666,
+      "medianSpent": 340,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "fixed-staggered/support/false",
+      "seeds": 10,
+      "captures": 5,
+      "rate": 0.5,
+      "ci95": [
+        0.23659309051256927,
+        0.7634069094874307
+      ],
+      "breached": 10,
+      "unfinished": 5,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 1,
+      "medianCapture": 108.75,
+      "medianSpent": 340,
+      "medianSurvivingValue": 230,
+      "ledgerValid": true
+    },
+    {
+      "key": "fixed-staggered/support/true",
+      "seeds": 10,
+      "captures": 4,
+      "rate": 0.4,
+      "ci95": [
+        0.1681803297062402,
+        0.6873262302663353
+      ],
+      "breached": 10,
+      "unfinished": 6,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 1,
+      "medianCapture": 110.2125,
+      "medianSpent": 340,
+      "medianSurvivingValue": 170,
+      "ledgerValid": true
+    },
+    {
+      "key": "fixed-staggered/two/false",
+      "seeds": 10,
+      "captures": 8,
+      "rate": 0.8,
+      "ci95": [
+        0.49016247153665027,
+        0.943317848545623
+      ],
+      "breached": 10,
+      "unfinished": 2,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 2,
+      "medianCapture": 105.20416666666667,
+      "medianSpent": 340,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "fixed-staggered/two/true",
+      "seeds": 10,
+      "captures": 8,
+      "rate": 0.8,
+      "ci95": [
+        0.49016247153665027,
+        0.943317848545623
+      ],
+      "breached": 10,
+      "unfinished": 2,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 2,
+      "medianCapture": 105.07916666666667,
+      "medianSpent": 340,
+      "medianSurvivingValue": 310,
+      "ledgerValid": true
+    },
+    {
+      "key": "supplied-coordinated/one/false",
+      "seeds": 10,
+      "captures": 0,
+      "rate": 0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ],
+      "breached": 10,
+      "unfinished": 10,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 3,
+      "medianCapture": null,
+      "medianSpent": 640,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "supplied-coordinated/one/true",
+      "seeds": 10,
+      "captures": 0,
+      "rate": 0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ],
+      "breached": 10,
+      "unfinished": 10,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 3,
+      "medianCapture": null,
+      "medianSpent": 610,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "supplied-coordinated/support/false",
+      "seeds": 10,
+      "captures": 0,
+      "rate": 0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ],
+      "breached": 10,
+      "unfinished": 10,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 3,
+      "medianCapture": null,
+      "medianSpent": 780,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "supplied-coordinated/support/true",
+      "seeds": 10,
+      "captures": 0,
+      "rate": 0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ],
+      "breached": 10,
+      "unfinished": 10,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 3,
+      "medianCapture": null,
+      "medianSpent": 732.5,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "supplied-coordinated/two/false",
+      "seeds": 10,
+      "captures": 0,
+      "rate": 0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ],
+      "breached": 10,
+      "unfinished": 10,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 2,
+      "medianCapture": null,
+      "medianSpent": 670,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "supplied-coordinated/two/true",
+      "seeds": 10,
+      "captures": 0,
+      "rate": 0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ],
+      "breached": 10,
+      "unfinished": 10,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 2,
+      "medianCapture": null,
+      "medianSpent": 610,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "supplied-staggered/one/false",
+      "seeds": 10,
+      "captures": 0,
+      "rate": 0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ],
+      "breached": 10,
+      "unfinished": 10,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 3,
+      "medianCapture": null,
+      "medianSpent": 640,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "supplied-staggered/one/true",
+      "seeds": 10,
+      "captures": 0,
+      "rate": 0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ],
+      "breached": 10,
+      "unfinished": 10,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 3,
+      "medianCapture": null,
+      "medianSpent": 610,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "supplied-staggered/support/false",
+      "seeds": 10,
+      "captures": 0,
+      "rate": 0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ],
+      "breached": 10,
+      "unfinished": 10,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 3,
+      "medianCapture": null,
+      "medianSpent": 810,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "supplied-staggered/support/true",
+      "seeds": 10,
+      "captures": 0,
+      "rate": 0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ],
+      "breached": 10,
+      "unfinished": 10,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 3,
+      "medianCapture": null,
+      "medianSpent": 835,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "supplied-staggered/two/false",
+      "seeds": 10,
+      "captures": 0,
+      "rate": 0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ],
+      "breached": 10,
+      "unfinished": 10,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 2,
+      "medianCapture": null,
+      "medianSpent": 730,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    },
+    {
+      "key": "supplied-staggered/two/true",
+      "seeds": 10,
+      "captures": 0,
+      "rate": 0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.27753279986287815
+      ],
+      "breached": 10,
+      "unfinished": 10,
+      "eliminated": 0,
+      "leadersAlive": null,
+      "medianCaptureRifles": 2,
+      "medianCapture": null,
+      "medianSpent": 700,
+      "medianSurvivingValue": 340,
+      "ledgerValid": true
+    }
+  ],
+  "paired": [
+    {
+      "caseId": "fixed-coordinated",
+      "mirrored": false,
+      "candidate": "two",
+      "baseline": "one",
+      "seeds": 10,
+      "change": 0.1,
+      "candidateOnly": 1,
+      "baselineOnly": 0
+    },
+    {
+      "caseId": "fixed-staggered",
+      "mirrored": false,
+      "candidate": "two",
+      "baseline": "one",
+      "seeds": 10,
+      "change": -0.1,
+      "candidateOnly": 1,
+      "baselineOnly": 2
+    },
+    {
+      "caseId": "supplied-coordinated",
+      "mirrored": false,
+      "candidate": "two",
+      "baseline": "one",
+      "seeds": 10,
+      "change": 0,
+      "candidateOnly": 0,
+      "baselineOnly": 0
+    },
+    {
+      "caseId": "supplied-staggered",
+      "mirrored": false,
+      "candidate": "two",
+      "baseline": "one",
+      "seeds": 10,
+      "change": 0,
+      "candidateOnly": 0,
+      "baselineOnly": 0
+    },
+    {
+      "caseId": "fixed-coordinated",
+      "mirrored": true,
+      "candidate": "two",
+      "baseline": "one",
+      "seeds": 10,
+      "change": 0,
+      "candidateOnly": 0,
+      "baselineOnly": 0
+    },
+    {
+      "caseId": "fixed-staggered",
+      "mirrored": true,
+      "candidate": "two",
+      "baseline": "one",
+      "seeds": 10,
+      "change": -0.2,
+      "candidateOnly": 0,
+      "baselineOnly": 2
+    },
+    {
+      "caseId": "supplied-coordinated",
+      "mirrored": true,
+      "candidate": "two",
+      "baseline": "one",
+      "seeds": 10,
+      "change": 0,
+      "candidateOnly": 0,
+      "baselineOnly": 0
+    },
+    {
+      "caseId": "supplied-staggered",
+      "mirrored": true,
+      "candidate": "two",
+      "baseline": "one",
+      "seeds": 10,
+      "change": 0,
+      "candidateOnly": 0,
+      "baselineOnly": 0
+    },
+    {
+      "caseId": "fixed-coordinated",
+      "mirrored": false,
+      "candidate": "support",
+      "baseline": "one",
+      "seeds": 10,
+      "change": -0.2,
+      "candidateOnly": 1,
+      "baselineOnly": 3
+    },
+    {
+      "caseId": "fixed-staggered",
+      "mirrored": false,
+      "candidate": "support",
+      "baseline": "one",
+      "seeds": 10,
+      "change": -0.4,
+      "candidateOnly": 1,
+      "baselineOnly": 5
+    },
+    {
+      "caseId": "supplied-coordinated",
+      "mirrored": false,
+      "candidate": "support",
+      "baseline": "one",
+      "seeds": 10,
+      "change": 0,
+      "candidateOnly": 0,
+      "baselineOnly": 0
+    },
+    {
+      "caseId": "supplied-staggered",
+      "mirrored": false,
+      "candidate": "support",
+      "baseline": "one",
+      "seeds": 10,
+      "change": 0,
+      "candidateOnly": 0,
+      "baselineOnly": 0
+    },
+    {
+      "caseId": "fixed-coordinated",
+      "mirrored": true,
+      "candidate": "support",
+      "baseline": "one",
+      "seeds": 10,
+      "change": -0.3,
+      "candidateOnly": 0,
+      "baselineOnly": 3
+    },
+    {
+      "caseId": "fixed-staggered",
+      "mirrored": true,
+      "candidate": "support",
+      "baseline": "one",
+      "seeds": 10,
+      "change": -0.6,
+      "candidateOnly": 0,
+      "baselineOnly": 6
+    },
+    {
+      "caseId": "supplied-coordinated",
+      "mirrored": true,
+      "candidate": "support",
+      "baseline": "one",
+      "seeds": 10,
+      "change": 0,
+      "candidateOnly": 0,
+      "baselineOnly": 0
+    },
+    {
+      "caseId": "supplied-staggered",
+      "mirrored": true,
+      "candidate": "support",
+      "baseline": "one",
+      "seeds": 10,
+      "change": 0,
+      "candidateOnly": 0,
+      "baselineOnly": 0
+    }
+  ],
+  "scope": "All arms buy 4 rifles + 4 rockets for340 Supply, in RRRRKKKK order at HQ. Sergeant counts as a rifle: one/two/support have3/2/3 capture-eligible rifles. Same120 start,5/s income,240 bank,25/60 costs,2s cooldown,15cap. Rally geometry is layout-specific; grouping, formation and leader count are a treatment package. Coordinated waits for all eight to physically assemble; staggered releases each completed component. All platoons use research-only rear140; independent support advances normally. Defenders buy2R1K for110 and physically garrison. Supplied runs allow normal paid platoon vacancies and independent support/defender replacements, no replacement leaders. Capture is whole-force ownership transfer; all-force elimination or the configured time cutoff ends other runs. maxLeaderGap samples the first active platoon only. Mirrors are paired robustness checks, not independent samples; no aircraft, terrain variety, production activation or universal advantage claim.",
+  "classification": "Historical corrected PR45 study; not current WIP acceptance or a new recovery experiment."
+}

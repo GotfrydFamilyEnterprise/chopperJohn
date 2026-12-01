@@ -1,5 +1,8 @@
 # Implementation status at repository handoff (2026-10-25)
 
+> **Recovery reading rule:** This file is a chronological implementation log. Older “pending”, “unmerged”, “in progress” and numerical/prototype statements are historical, not the current execution state. Start with `docs/project/recovery-checkpoint.md` and the linked `.work-dag/node-context.md`; exact source/CI/deployment evidence is under `docs/quality/recovery-evidence/`. In particular, PR35/41/43/45/47 are merged, while issue48 is unpublished WIP with a confirmed independent-review failure. Recovery has not implemented Campaign policy promotion or new levels.
+
+
 | Area | Existing code | Status |
 |---|---|---|
 | Flight School | `docs/index.html` | User accepted v0.4 feel; automated browser regressions not verified |

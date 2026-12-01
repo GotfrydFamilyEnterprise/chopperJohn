@@ -1,0 +1,21 @@
+test_add_under_parent_and_trunk_flag (test_dag.TestDag.test_add_under_parent_and_trunk_flag) ... ok
+test_env_var_state_path_and_flag_precedence (test_dag.TestDag.test_env_var_state_path_and_flag_precedence) ... ok
+test_export_markdown (test_dag.TestDag.test_export_markdown) ... ok
+test_ids_use_max_not_count (test_dag.TestDag.test_ids_use_max_not_count) ... ok
+test_init_creates_default_state_and_trunk (test_dag.TestDag.test_init_creates_default_state_and_trunk) ... ok
+test_init_refuses_overwrite_then_force (test_dag.TestDag.test_init_refuses_overwrite_then_force) ... ok
+test_link_makes_dag_and_rejects_cycles (test_dag.TestDag.test_link_makes_dag_and_rejects_cycles) ... ok
+test_missing_state_is_a_clear_error (test_dag.TestDag.test_missing_state_is_a_clear_error) ... ok
+test_next_with_nothing_pending (test_dag.TestDag.test_next_with_nothing_pending) ... ok
+test_note_out_where_and_show_notes (test_dag.TestDag.test_note_out_where_and_show_notes) ... ok
+test_quiet_and_corrupt_state (test_dag.TestDag.test_quiet_and_corrupt_state) ... ok
+test_rename_and_log (test_dag.TestDag.test_rename_and_log) ... ok
+test_revise_park_and_go (test_dag.TestDag.test_revise_park_and_go) ... ok
+test_show_marks_cursor_and_mermaid (test_dag.TestDag.test_show_marks_cursor_and_mermaid) ... ok
+test_trunk_next_branch_nested_done (test_dag.TestDag.test_trunk_next_branch_nested_done) ... ok
+test_unknown_id_errors_everywhere (test_dag.TestDag.test_unknown_id_errors_everywhere) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.141s
+
+OK
