@@ -1,7 +1,7 @@
 {
   "version": 1,
   "root": "R0",
-  "cursor": "B8",
+  "cursor": "B9",
   "history": [
     {
       "at": "2026-11-14T22:04",
@@ -1154,6 +1154,48 @@
       "event": "done",
       "node": "B8",
       "text": "Operational recovery verified: 21 nodes and31 linked existing subtasks enriched, 10 original worktrees/refs/index/content preserved, independent fresh-agent audit PASS. Stop at recovery checkpoint; B7 and all feature development remain paused. No merge or deployment."
+    },
+    {
+      "at": "2026-12-01T14:22",
+      "event": "add",
+      "node": "B9",
+      "text": "Publish fresh-session bootstrap and agent workflow"
+    },
+    {
+      "at": "2026-12-01T14:23",
+      "event": "go",
+      "node": "B9",
+      "text": ""
+    },
+    {
+      "at": "2026-12-01T14:28",
+      "event": "output",
+      "node": "B9",
+      "text": ".work-dag/node-context.md#b9"
+    },
+    {
+      "at": "2026-12-01T14:28",
+      "event": "output",
+      "node": "B9",
+      "text": "docs/project/session-bootstrap.md"
+    },
+    {
+      "at": "2026-12-01T14:28",
+      "event": "output",
+      "node": "B9",
+      "text": "docs/quality/build-and-test.md"
+    },
+    {
+      "at": "2026-12-01T14:32",
+      "event": "output",
+      "node": "B9",
+      "text": "docs/quality/recovery-evidence/bootstrap-validation.json"
+    },
+    {
+      "at": "2026-12-01T14:32",
+      "event": "output",
+      "node": "B9",
+      "text": "docs/quality/recovery-evidence/bootstrap-review.md"
     }
   ],
   "nodes": {
@@ -1551,6 +1593,24 @@
         "docs/project/recovery-checkpoint.md",
         "docs/project/recovery-findings.md",
         "scripts/verify-recovery.py"
+      ]
+    },
+    "B9": {
+      "title": "Publish fresh-session bootstrap and agent workflow",
+      "trunk": false,
+      "status": "active",
+      "parents": [
+        "R0"
+      ],
+      "notes": [
+        "[2026-12-01] User requests pushed recovery handoff plus minimal new-session prompt, verified access/bootstrap/build instructions and bounded multi-agent coordination. Documentation/publication only; feature work remains stopped."
+      ],
+      "outputs": [
+        ".work-dag/node-context.md#b9",
+        "docs/project/session-bootstrap.md",
+        "docs/quality/build-and-test.md",
+        "docs/quality/recovery-evidence/bootstrap-validation.json",
+        "docs/quality/recovery-evidence/bootstrap-review.md"
       ]
     }
   }

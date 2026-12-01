@@ -27,7 +27,7 @@ Preservation and source observations are under docs/quality/recovery-evidence. E
 - **Validation:** docs/quality/recovery-evidence/github-observation.json; published-ci-summary.json: master178 unit/139 browser PASS and Pages success. This recovery is not a fresh full-game acceptance.
 - **Remaining work:** After the operational stop is lifted: B7 repair, T6 policy integration, T9 authored levels, T12 applicable release/device acceptance.
 - **Known issues:** Physical Safari checklist remains UNVERIFIED. JSON maps are authored, not procedural. Do not mistake a lab policy for Campaign activation.
-- **Next action:** Stop at B8 checkpoint; fresh session may resume B7 when feature work is authorized again.
+- **Next action:** Complete B9 handoff publication and stop; fresh session may resume B7 when explicitly authorized.
 
 ## T1
 
@@ -408,3 +408,22 @@ Preservation and source observations are under docs/quality/recovery-evidence. E
 - **Remaining work:** None within operational recovery. B7 and other features remain incomplete and paused; no merge, publication or conversation-memory reset is claimed.
 - **Known issues:** GitHub mutation failures are historical/ambiguous; this recovery does not retry external writes or claim context was physically cleared.
 - **Next action:** STOP. A fresh session loads the checkpoint; only on renewed feature instruction resume B7 with its missing regression, preserving WIP.
+
+## B9
+
+- **Identity:** B9 — Publish fresh-session bootstrap and agent workflow
+- **Objective:** Push the durable handoff and supply a minimal new-session entry prompt.
+- **Intent:** Let a clean session acquire required access, read real build instructions and coordinate multiple scoped agents without this chat.
+- **Requirements:** Latest user request: publish current state; keep repeated workflow instructions in supporting files; ensure necessary build/config reads; provision native agents and request missing access.
+- **Acceptance criteria:** Remote handoff SHA equals local committed HEAD; required entry/build/config paths exist; Cloud-safe temporary config discovers Campaign tests; scoped fresh review has no blocking instruction gap; originals and feature WIP preserved.
+- **Constraints:** Documentation/bootstrap/publication only; do not resume B7, merge, change production settings or install/upgrade game dependencies. One tracking writer and bounded native agent team; credentials stay out of prompts/artifacts.
+- **Dependencies:** B8 and its preserved source/evidence; current package/Playwright/CI configuration; actual Git network/write access.
+- **Status:** PARTIALLY_COMPLETE — bootstrap instructions/configuration verified; final content commit/push pending.
+- **Implementation:** session-bootstrap.md defines acquisition, mandatory reads, capability/access probes, team roles and preserved-WIP resumption. build-and-test.md documents static serving, lockfile/Node/Chromium prerequisites and complete temporary Cloud port override. Validator distinguishes absent original backup identity from a new clone reusing an old path.
+- **Affected artifacts:** AGENTS.md; docs/project/session-bootstrap.md; docs/quality/build-and-test.md; docs/project/recovery-checkpoint.md; .work-dag/dag.json and node-context.md; scripts/verify-recovery.py; docs/quality/recovery-evidence/bootstrap-validation.json and bootstrap-review.md (added after execution/review).
+- **Decisions:** Startup prompt contains only locator/entry/resumption authorization. Runtime/access/build/agent procedures live in supporting files. Keep existing port8000 configuration; override all browser/server/readiness paths temporarily on Cloud.
+- **Alternatives rejected:** Dumping the conversation or duplicating workflow rules in the prompt; asking for blanket admin credentials; pretending npm ci installs Chromium; reusing a managed listener; packaging recovery docs into the gameplay PR.
+- **Validation:** Source-only build auditor confirmed static build/Node22/Playwright1.56.1. bootstrap-validation.json records6 Campaign test discoveries (no browser execution), exact temporary port settings, missing-original-backup negative fixture and successful master-only-clone destination-refspec fixture. Fresh bootstrap-review.md PASS after corrected narrow-refspec fetch. Recovery commit58951b9 already pushed; final bootstrap content publication remains pending.
+- **Remaining work:** Commit/push verified content and compare remote SHA, then record B9 completion and push that handoff update. Return the minimal prompt and stop; feature resumption is for the new session if authorized there.
+- **Known issues:** Git HTTPS requires additional sandbox network access in this environment. Existing original absolute paths must not be treated as portable identity. No process/agent persists autonomously after session ends.
+- **Next action:** Publish the verified bootstrap content and confirm the remote revision.

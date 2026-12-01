@@ -12,3 +12,5 @@ These are observations and preservation records, not a second implementation or 
 Run `python3 scripts/verify-recovery.py --strict-preservation --final` in the original recovery environment. In a later clone without the original worktrees, omit `--strict-preservation`; preservation unavailable there is explicitly UNVERIFIED. Archive hash and structural checks remain executable. Full external originals are at the backup directory recorded in the manifest.
 
 The exact WIP patch includes a blank context line whose literal prefix is a space; preserve those bytes. Text whitespace validation excludes only `issue48-working-changes.patch` for that reason. The patch is separately checked against its exact source base.
+
+B9 startup evidence is in `bootstrap-validation.json` and `bootstrap-review.md`: configuration discovery and portability checks, not gameplay qualification. Publication evidence is recorded separately after a successful push.

@@ -1,0 +1,38 @@
+{
+  "configuration_syntax": "PASS",
+  "campaign_discovery": "Total: 6 tests in 1 file",
+  "configuration_override": "PASS",
+  "source_checkout": "/workspace/chopperJohn",
+  "source_head": "d7101a8c3dbddc494a6914c77cee026dce4b1862",
+  "browser_execution": "NOT_RUN: documentation validation only",
+  "settings": {
+    "testDir": "/workspace/chopperJohn/tests",
+    "outputDir": "/workspace/chopperJohn/test-results",
+    "baseURL": "http://127.0.0.1:3000",
+    "server": {
+      "command": "python3 -m http.server 3000 --bind 127.0.0.1 --directory docs",
+      "url": "http://127.0.0.1:3000",
+      "reuseExistingServer": false,
+      "cwd": "/workspace/chopperJohn"
+    }
+  },
+  "portable_preservation_fixture": {
+    "result": "PASS",
+    "fixture": "Original paths exist, missing backup identity, deliberately invalid historical HEAD sentinel",
+    "non_strict": "Structure PASS; original preservation UNVERIFIED",
+    "strict": "Rejected as expected; no fabricated PASS"
+  },
+  "narrow_fetch_fixture": {
+    "result": "PASS",
+    "origin": "local shared object fixture; no network",
+    "initial_refspec": "+refs/heads/master:refs/remotes/origin/master",
+    "fetched_handoff": "58951b91e87dbb36dbfbdc72ef2ad6e9fb1b14f5",
+    "command": "git fetch origin refs/heads/docs/operational-recovery:refs/remotes/origin/docs/operational-recovery"
+  },
+  "execution_versions": {
+    "node": "v24.19.0",
+    "npm": "11.9.0",
+    "python": "Python 3.12.14",
+    "playwright": "1.56.1 from existing compatible baseline install"
+  }
+}

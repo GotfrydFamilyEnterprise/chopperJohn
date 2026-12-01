@@ -2,6 +2,8 @@
 
 Start at `docs/project/recovery-checkpoint.md`, then load the relevant work-tree node and its dependencies. Before making changes, read the applicable sections of `docs/specs/requirements.md`, `docs/specs/acceptance.md`, and `docs/specs/implementation-status.md`. Broaden the read when scope or uncertainty requires it; reuse unchanged context. Requirements are authoritative over current code, with later explicit user decisions recorded separately rather than silently assumed.
 
+For a fresh checkout/environment, follow `docs/project/session-bootstrap.md` to acquire the handoff, establish required access and coordinate scoped agents. Before installing dependencies, building, serving or testing, read `docs/quality/build-and-test.md` and the executable configuration files it names. A new prompt explicitly authorizing resumption may lift the checkpoint's feature stop; setup/publication alone does not.
+
 ## Nonnegotiable rules
 - Do not change legacy Unity `Assets/`, `Library/`, `ProjectSettings/` or the original solution file.
 - Preserve Flight School (`docs/index.html`) unless its change is explicitly requested.

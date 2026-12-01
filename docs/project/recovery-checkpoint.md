@@ -1,18 +1,18 @@
 # Recovery checkpoint — start here
 
-**Execution mode: RECOVERY COMPLETE — STOPPED. Feature development remains suspended.** The fresh-agent recovery audit passed; B8 is complete. This handoff is retained on the local recovery branch. Resume feature work only when requested. No conversation-memory reset has been performed or assumed.
+**Execution mode: RECOVERY COMPLETE — STOPPED. Feature development remains suspended.** The fresh-agent recovery audit passed; B8 is complete. The handoff branch is `docs/operational-recovery`; fresh-session acquisition/access/build/team procedures are in `docs/project/session-bootstrap.md`. B9 is publishing those supporting instructions without resuming gameplay work. Resume feature work only when requested. No conversation-memory reset has been performed or assumed.
 
 ## Objective and approved scope
 
 ChopperJohn is the existing mobile, horizontal browser combined-arms game: retain accepted helicopter flight, physical infantry/projectiles, fair paid troops, rocket breach and rifle HQ capture, with authored JSON mission progression. Preserve legacy Unity and Flight School.
 
-The latest feature request accepted the observed strength and paused extra balance/support experiments. The intended later sequence is: repair the rocket/troop-cap deadlock → integrate the accepted research behavior into Campaign → add several authored JSON levels. Three maps was proposed by the implementer, not explicitly selected by the user. The current user instruction replaces feature execution with this operational recovery.
+The latest feature request accepted the observed strength and paused extra balance/support experiments. The intended later sequence is: repair the rocket/troop-cap deadlock → integrate the accepted research behavior into Campaign → add several authored JSON levels. Three maps was proposed by the implementer, not explicitly selected by the user. The operational recovery replaced feature execution. The following request adds only fresh-session instructions and handoff publication; feature implementation remains stopped in this session.
 
 ## Checkout and authority
 
 - Recovery checkout: `/workspace/chopperJohn-ops-recovery`, branch `docs/operational-recovery`, based on public `master` d7101a8c3dbddc494a6914c77cee026dce4b1862. Check `git status --short` and `git log -1` for the checkpoint commit; do not guess its final SHA from this document.
-- **Authoritative work tree:** `.work-dag/dag.json` in this checkout. Original20 IDs/parents/history retained; B8 is the operational recovery item. Its detail is `.work-dag/node-context.md#b8`; cursor B8 is done and deliberately has not advanced to feature work. Only this checkout is the active tracking writer. Other worktrees keep frozen branch snapshots.
-- Read `AGENTS.md`, `CLAUDE.md` and `docs/token-efficient-workflow.md`; then the selected node/dependencies. Behavioral authority: relevant `docs/specs/requirements.md`, `acceptance.md`, and current recorded decisions. `implementation-status.md` is chronological history, not a live completion register.
+- **Authoritative work tree:** `.work-dag/dag.json` in this checkout. Original20 IDs/parents/history retained; B8 is the operational recovery item. Its detail is `.work-dag/node-context.md#b8`; B8 is done; current operational cursor B9 covers bootstrap/publication, not feature work. This checkout is the tracking writer in the original environment. A new environment designates its fetched handoff checkout as writer using session-bootstrap.md; other worktree snapshots stay historical.
+- Read `AGENTS.md`, `CLAUDE.md` and `docs/token-efficient-workflow.md`; then the selected node/dependencies. A fresh session follows `docs/project/session-bootstrap.md`; before install/build/serve/test it reads `docs/quality/build-and-test.md` and the executable configurations named there. Behavioral authority: relevant `docs/specs/requirements.md`, `acceptance.md`, and current recorded decisions. `implementation-status.md` is chronological history, not a live completion register.
 - `docs/project/work-item-crosswalk.md` maps18 existing roadmap keys and13 historical V1 stories onto the same DAG. Registry stages are historical inputs; do not run synchronization scripts blindly.
 
 ## Verified baseline versus WIP

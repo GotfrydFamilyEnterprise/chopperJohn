@@ -78,15 +78,17 @@ def verify(strict=False,final=False):
   git(ROOT,'apply','--cached','--check',str(EV/'issue48-working-changes.patch'),env=env)
  diag=json.loads((EV/'capture-blocker-current.json').read_text());assert diag['state']=='FAIL_KNOWN_BLOCKER' and len(diag['results'])==2,'Known blocker evidence mislabeled'
  baseline=json.loads((EV/'workspace-before.json').read_text())
+ full=Path(baseline['backup_directory'])/'before.json'
+ original_identity_available=full.exists()
  comparisons=[]
  for w in baseline['worktrees']:
   path=Path(w['path'])
-  if not path.exists():comparisons.append({'path':w['path'],'state':'UNVERIFIED','reason':'original worktree unavailable'});continue
+  if not original_identity_available or not path.exists():
+   comparisons.append({'path':w['path'],'state':'UNVERIFIED','reason':'original backup/worktree identity unavailable; an existing path may be a new clone'});continue
   assert git(path,'rev-parse','HEAD').decode().strip()==w['head'],'Original HEAD changed '+str(path)
   assert hashlib.sha256(git(path,'ls-files','--stage','-z')).hexdigest()==w['index_entries_sha256'],'Original index semantics changed '+str(path)
   for p,expected in w['dirty_files'].items():assert digest(path/p)==expected,'Original dirty/untracked content changed '+str(path/p)
   comparisons.append({'path':w['path'],'state':'PASS'})
- full=Path(baseline['backup_directory'])/'before.json'
  full_state='UNVERIFIED'
  if full.exists():
   complete=json.loads(full.read_text())
