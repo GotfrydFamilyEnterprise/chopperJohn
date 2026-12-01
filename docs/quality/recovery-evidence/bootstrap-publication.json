@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "repository": "GotfrydFamilyEnterprise/chopperJohn",
+  "branch": "docs/operational-recovery",
+  "published_content_commit": "22cba6a4cf54cb5af32b570f88f36671b94ccf76",
+  "published_tree": "0979a417900a4795d048396dd14b1b92e1cd11f7",
+  "reviewed_local_commit_preserved": "d517d44a4682eeecc590045c9231ac8774481aa3",
+  "reviewed_local_tree_matches_published": true,
+  "native_file_read": "docs/project/session-bootstrap.md exists at published branch; blob7d3827f72f647cd0129db22bddae1bc8d672a6ab",
+  "transport": "Initial58951b9 Git push succeeded; later Git transport stalled without advancing ref. Published identical tree through native GitHub create_tree/create_commit/update_ref with expected previous SHA, force=false. No master update.",
+  "closeout": "This record describes the published content commit. The branch tip also contains B9 completion metadata; verify current tip through GitHub rather than treating this content SHA as permanently latest.",
+  "validation": "bootstrap-validation.json and bootstrap-review.md; no gameplay or browser execution claimed",
+  "feature_mode": "STOPPED"
+}

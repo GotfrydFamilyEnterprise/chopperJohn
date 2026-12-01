@@ -1,6 +1,6 @@
 # Recovery checkpoint — start here
 
-**Execution mode: RECOVERY COMPLETE — STOPPED. Feature development remains suspended.** The fresh-agent recovery audit passed; B8 is complete. The handoff branch is `docs/operational-recovery`; fresh-session acquisition/access/build/team procedures are in `docs/project/session-bootstrap.md`. B9 is publishing those supporting instructions without resuming gameplay work. Resume feature work only when requested. No conversation-memory reset has been performed or assumed.
+**Execution mode: RECOVERY COMPLETE — STOPPED. Feature development remains suspended.** The fresh-agent recovery audit passed; B8 is complete. The handoff branch is `docs/operational-recovery`; fresh-session acquisition/access/build/team procedures are in `docs/project/session-bootstrap.md`. B9 startup instructions are published and independently reviewed; this session has not resumed gameplay work. Resume feature work only when requested. No conversation-memory reset has been performed or assumed.
 
 ## Objective and approved scope
 
@@ -11,7 +11,7 @@ The latest feature request accepted the observed strength and paused extra balan
 ## Checkout and authority
 
 - Recovery checkout: `/workspace/chopperJohn-ops-recovery`, branch `docs/operational-recovery`, based on public `master` d7101a8c3dbddc494a6914c77cee026dce4b1862. Check `git status --short` and `git log -1` for the checkpoint commit; do not guess its final SHA from this document.
-- **Authoritative work tree:** `.work-dag/dag.json` in this checkout. Original20 IDs/parents/history retained; B8 is the operational recovery item. Its detail is `.work-dag/node-context.md#b8`; B8 is done; current operational cursor B9 covers bootstrap/publication, not feature work. This checkout is the tracking writer in the original environment. A new environment designates its fetched handoff checkout as writer using session-bootstrap.md; other worktree snapshots stay historical.
+- **Authoritative work tree:** `.work-dag/dag.json` in this checkout. Original20 IDs/parents/history retained; B8 is the operational recovery item. Its detail is `.work-dag/node-context.md#b8`; B8 is done; operational cursor B9 is done after bootstrap publication; it has not advanced to feature work. This checkout is the tracking writer in the original environment. A new environment designates its fetched handoff checkout as writer using session-bootstrap.md; other worktree snapshots stay historical.
 - Read `AGENTS.md`, `CLAUDE.md` and `docs/token-efficient-workflow.md`; then the selected node/dependencies. A fresh session follows `docs/project/session-bootstrap.md`; before install/build/serve/test it reads `docs/quality/build-and-test.md` and the executable configurations named there. Behavioral authority: relevant `docs/specs/requirements.md`, `acceptance.md`, and current recorded decisions. `implementation-status.md` is chronological history, not a live completion register.
 - `docs/project/work-item-crosswalk.md` maps18 existing roadmap keys and13 historical V1 stories onto the same DAG. Registry stages are historical inputs; do not run synchronization scripts blindly.
 

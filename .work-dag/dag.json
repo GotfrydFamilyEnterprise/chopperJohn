@@ -1196,6 +1196,18 @@
       "event": "output",
       "node": "B9",
       "text": "docs/quality/recovery-evidence/bootstrap-review.md"
+    },
+    {
+      "at": "2026-12-01T16:43",
+      "event": "output",
+      "node": "B9",
+      "text": "docs/quality/recovery-evidence/bootstrap-publication.json"
+    },
+    {
+      "at": "2026-12-01T16:43",
+      "event": "done",
+      "node": "B9",
+      "text": "Bootstrap instructions and access/build/agent workflow independently reviewed and published as22cba6a via native GitHub tools after Git transport stalled; identical reviewed tree and remote entry file verified. Preserve local d517d44 branch. Stop; next feature remains B7 only when a new session explicitly resumes."
     }
   ],
   "nodes": {
@@ -1598,19 +1610,21 @@
     "B9": {
       "title": "Publish fresh-session bootstrap and agent workflow",
       "trunk": false,
-      "status": "active",
+      "status": "done",
       "parents": [
         "R0"
       ],
       "notes": [
-        "[2026-12-01] User requests pushed recovery handoff plus minimal new-session prompt, verified access/bootstrap/build instructions and bounded multi-agent coordination. Documentation/publication only; feature work remains stopped."
+        "[2026-12-01] User requests pushed recovery handoff plus minimal new-session prompt, verified access/bootstrap/build instructions and bounded multi-agent coordination. Documentation/publication only; feature work remains stopped.",
+        "[2026-12-01] Bootstrap instructions and access/build/agent workflow independently reviewed and published as22cba6a via native GitHub tools after Git transport stalled; identical reviewed tree and remote entry file verified. Preserve local d517d44 branch. Stop; next feature remains B7 only when a new session explicitly resumes."
       ],
       "outputs": [
         ".work-dag/node-context.md#b9",
         "docs/project/session-bootstrap.md",
         "docs/quality/build-and-test.md",
         "docs/quality/recovery-evidence/bootstrap-validation.json",
-        "docs/quality/recovery-evidence/bootstrap-review.md"
+        "docs/quality/recovery-evidence/bootstrap-review.md",
+        "docs/quality/recovery-evidence/bootstrap-publication.json"
       ]
     }
   }
