@@ -1,6 +1,6 @@
 // PL-09: laboratory adapter only. Simulation/fixtures shared with CLI trials.
 import{createEncounter,stepEncounter,encounterSnapshot,encounterResult}from'./encounters.js?v=2.2.0';
-import{createCombinedAssault,stepCombinedAssault,combinedAssaultResult}from'./combinedAssaultStudy.js?v=2.2.0';
+import{createCombinedAssault,stepCombinedAssault,combinedAssaultResult}from'./combinedAssaultStudy.js?v=2.3.0';
 import{drawCampaign}from'../campaign/renderer.js?v=2.2.0';
 import{installTestInteractions}from'../ui/testInteractions.js?v=2.2.0';
 import{installTouchGuards}from'../ui/touchGuards.js?v=2.2.0';

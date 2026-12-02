@@ -1,8 +1,8 @@
-import {activePlatoons,platoonSummary} from '../ai/platoons.js?v=2.2.1';
+import {activePlatoons,platoonSummary} from '../ai/platoons.js?v=2.3.0';
 import {installTestInteractions} from '../ui/testInteractions.js?v=2.2.0';
-import {fetchJson,validateCampaign,validateBattlefield} from './definition.js?v=2.2.0';
+import {fetchJson,validateCampaign,validateBattlefield,campaignPlatoonTactic} from './definition.js?v=2.3.0';
 import {PROGRESS_KEY,readProgress,unlocked,completeLevel} from './progress.js?v=2.2.0';
-import {createWorld,stepWorld,buySergeant,buyInfantry,buyCaptureRifle,turnAircraft,worldSnapshot,CAMPAIGN_STEP,spawn} from './world.js?v=2.2.1';
+import {createWorld,stepWorld,buySergeant,buyInfantry,buyCaptureRifle,turnAircraft,worldSnapshot,CAMPAIGN_STEP,spawn} from './world.js?v=2.3.0';
 import {drawCampaign} from './renderer.js?v=2.2.0';
 import {groundY} from '../terrain/heightfield.js?v=2.2.0';
 import {pilotView,groundOffset} from '../ui/battlefieldCamera.js?v=2.2.0';
@@ -27,7 +27,7 @@ function renderMenu(){
 async function loadCampaign(){mode='loading';$('retryLoad').hidden=true;$('campaignError').textContent='Loading campaign…';try{const c=await fetchJson(new URL('../../../campaign/campaign.json',import.meta.url),validateCampaign);campaign=c;progress=readProgress(storage,c);mode='menu';$('campaignError').textContent='';renderMenu();}catch(e){mode='menu';$('campaignError').textContent=e.message;$('retryLoad').hidden=false;}}
 async function start(id){
  if(!campaign||!unlocked(campaign,progress,id))return;const token=++loadToken;release();mode='loading';renderMenu();$('campaignError').textContent='Loading mission…';draw();
- try{const entry=campaign.levels.find(l=>l.id===id),data=await fetchJson(new URL('../../../campaign/'+entry.file,import.meta.url),validateBattlefield);if(token!==loadToken)return;if(data.id!==id)throw Error('Level ID does not match campaign');const candidate=createWorld(data,{platoons:true});world=candidate;mode='play';follow=true;view.camera=0;$('campaignError').textContent='';$('gameMenu').open=false;resize();draw();canvas.focus({preventScroll:true});}
+ try{const entry=campaign.levels.find(l=>l.id===id),data=await fetchJson(new URL('../../../campaign/'+entry.file,import.meta.url),validateBattlefield);if(token!==loadToken)return;if(data.id!==id)throw Error('Level ID does not match campaign');const candidate=createWorld(data,{platoons:true});world=candidate;$('platoonTactic').value=campaignPlatoonTactic(candidate.level,0);mode='play';follow=true;view.camera=0;$('campaignError').textContent='';$('gameMenu').open=false;resize();draw();canvas.focus({preventScroll:true});}
  catch(e){if(token===loadToken){mode='menu';$('campaignError').textContent=e.message;renderMenu();draw();}}
 }
 function settle(){if(mode!=='play'||!world?.result)return;release();mode='result';if(world.result.winner===0)saved=completeLevel(campaign,progress,world.level.id,world.result,storage);$('gameMenu').open=false;const win=world.result.winner===0,index=campaign.levels.findIndex(l=>l.id===world.level.id),next=campaign.levels[index+1];$('resultTitle').textContent=world.result.winner===null?'Draw':win?'Mission complete':'Defeat';$('resultText').textContent=win?(next?'Enemy headquarters captured. The next mission is unlocked.':'Both missions complete. Campaign victory!')+(saved?'':' Progress could not be saved on this device.'):'Your headquarters fell. Retry with a fresh army and helicopter.';$('resultNext').hidden=!win||!next;$('resultNext').onclick=()=>start(next.id);$('resultNewGame').focus({preventScroll:true});}
