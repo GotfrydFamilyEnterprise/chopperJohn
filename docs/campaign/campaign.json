@@ -11,6 +11,21 @@
       "id": "ridgeline",
       "name": "Ridgeline",
       "file": "ridgeline.json"
+    },
+    {
+      "id": "river-crossing",
+      "name": "River Crossing",
+      "file": "river-crossing.json"
+    },
+    {
+      "id": "high-pass",
+      "name": "High Pass",
+      "file": "high-pass.json"
+    },
+    {
+      "id": "twin-outposts",
+      "name": "Twin Outposts",
+      "file": "twin-outposts.json"
     }
   ]
 }

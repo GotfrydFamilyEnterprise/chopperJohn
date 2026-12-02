@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "kind": "battlefield",
+  "id": "high-pass",
+  "name": "High Pass",
+  "description": "Cover the climb from the air and breach the outpost on the plateau.",
+  "seed": 137,
+  "world": {
+    "width": 4100,
+    "baseline": 460
+  },
+  "terrain": {
+    "points": [
+      [
+        0,
+        0
+      ],
+      [
+        1220,
+        0
+      ],
+      [
+        1700,
+        125
+      ],
+      [
+        2680,
+        125
+      ],
+      [
+        3100,
+        0
+      ],
+      [
+        4100,
+        0
+      ]
+    ]
+  },
+  "balanceProfile": "campaign-v1",
+  "bases": [
+    {
+      "id": "blue-hq",
+      "type": "hq",
+      "team": 0,
+      "x": 110
+    },
+    {
+      "id": "red-hq",
+      "type": "hq",
+      "team": 1,
+      "x": 3990
+    },
+    {
+      "id": "blue-fob",
+      "type": "fob",
+      "team": 0,
+      "x": 980
+    },
+    {
+      "id": "red-fob",
+      "type": "fob",
+      "team": 1,
+      "x": 2400
+    }
+  ],
+  "helipad": {
+    "id": "blue-pad",
+    "x": 400
+  },
+  "factions": [
+    {
+      "team": 0,
+      "controller": "manual",
+      "spawnX": 170,
+      "rallyX": 280,
+      "defenseX": 330,
+      "supply": 120,
+      "opening": [
+        {
+          "type": "rifle",
+          "x": 220,
+          "order": "garrison"
+        },
+        {
+          "type": "rifle",
+          "x": 256,
+          "order": "garrison"
+        },
+        {
+          "type": "rifle",
+          "x": 292,
+          "order": "advance"
+        },
+        {
+          "type": "rocket",
+          "x": 170,
+          "order": "garrison"
+        },
+        {
+          "type": "rocket",
+          "x": 200,
+          "order": "advance"
+        }
+      ],
+      "wave": {
+        "rifle": 3,
+        "rocket": 2
+      },
+      "platoonTactic": "protected-siege"
+    },
+    {
+      "team": 1,
+      "controller": "ai",
+      "spawnX": 3930,
+      "rallyX": 3820,
+      "defenseX": 3770,
+      "supply": 120,
+      "opening": [
+        {
+          "type": "rifle",
+          "x": 3880,
+          "order": "garrison"
+        },
+        {
+          "type": "rifle",
+          "x": 3844,
+          "order": "garrison"
+        },
+        {
+          "type": "rifle",
+          "x": 3808,
+          "order": "advance"
+        },
+        {
+          "type": "rocket",
+          "x": 3930,
+          "order": "garrison"
+        },
+        {
+          "type": "rocket",
+          "x": 3900,
+          "order": "advance"
+        }
+      ],
+      "wave": {
+        "rifle": 3,
+        "rocket": 2
+      }
+    }
+  ],
+  "objective": {
+    "type": "capture-hq",
+    "target": "red-hq"
+  }
+}

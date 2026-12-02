@@ -343,3 +343,11 @@ All 191 unit checks passed on Node 22. Six Chromium Campaign cases passed at 844
 Campaign supports optional per-faction `platoonTactic` in validated mission JSON. Existing missions default to blue Siege and red Assault. The player can choose Protected Siege for their next platoon, and a fresh attempt starts with the mission default. Missions can also select the red controller's tactic. The research and Campaign share the rear-140 positioning preset. Deployment, replacement, guard, retreat and capture rules retain ordinary costs and stats.
 
 Targeted verification passed 52 unit assertions across Campaign, platoons, and the research fixtures. Three additional Chromium cases passed at 844 × 390 on Node 22 and cover the real selector, paid deployment, mission defaults, retry and invalid JSON rejection. The horizontal menu evidence was inspected. Scope is integration of the researched positioning policy. It does not establish new balance or a win-rate advantage.
+
+## Three authored Campaign missions (CP-01–04, QA-01)
+
+River Crossing, High Pass and Twin Outposts follow the two original missions. Existing IDs, saves, starting troops, prices and other Campaign balance rules carry forward. All three missions configure Protected Siege for blue, and Twin Outposts also configures it for red. The result screen derives completion from the catalog, and the expanded menu scrolls in a short horizontal viewport.
+
+Deterministic route fixtures exercised normal rocket flight, structural damage, paid rifle recruitment and timed capture in the authored terrain. The fixtures use field rocketeers placed at HQ and remove defenders to isolate terrain and objective reachability. They captured all three headquarters and every intervening enemy FOB. This establishes a legal breach-and-capture route under controlled conditions. Live opposition and difficulty remain unqualified.
+
+Node 22 passed 197 unit checks. Ten Chromium Campaign cases passed at 844 × 390, including the original save format, sequential unlocks, fresh mission state, all five result transitions, final campaign completion, and replay after reload. The expanded mission menu and new battlefield screenshots were inspected. The default workflow includes portrait tests and was skipped for this horizontal-only scope.
