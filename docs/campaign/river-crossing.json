@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "kind": "battlefield",
+  "id": "river-crossing",
+  "name": "River Crossing",
+  "description": "Clear the far-bank outpost as your troops cross the low riverbed.",
+  "seed": 109,
+  "world": {
+    "width": 3800,
+    "baseline": 460
+  },
+  "terrain": {
+    "points": [
+      [
+        0,
+        0
+      ],
+      [
+        1120,
+        0
+      ],
+      [
+        1440,
+        -65
+      ],
+      [
+        1910,
+        -65
+      ],
+      [
+        2280,
+        0
+      ],
+      [
+        3800,
+        0
+      ]
+    ]
+  },
+  "balanceProfile": "campaign-v1",
+  "bases": [
+    {
+      "id": "blue-hq",
+      "type": "hq",
+      "team": 0,
+      "x": 110
+    },
+    {
+      "id": "red-hq",
+      "type": "hq",
+      "team": 1,
+      "x": 3690
+    },
+    {
+      "id": "blue-fob",
+      "type": "fob",
+      "team": 0,
+      "x": 900
+    },
+    {
+      "id": "red-fob",
+      "type": "fob",
+      "team": 1,
+      "x": 2550
+    }
+  ],
+  "helipad": {
+    "id": "blue-pad",
+    "x": 400
+  },
+  "factions": [
+    {
+      "team": 0,
+      "controller": "manual",
+      "spawnX": 170,
+      "rallyX": 280,
+      "defenseX": 330,
+      "supply": 120,
+      "opening": [
+        {
+          "type": "rifle",
+          "x": 220,
+          "order": "garrison"
+        },
+        {
+          "type": "rifle",
+          "x": 256,
+          "order": "garrison"
+        },
+        {
+          "type": "rifle",
+          "x": 292,
+          "order": "advance"
+        },
+        {
+          "type": "rocket",
+          "x": 170,
+          "order": "garrison"
+        },
+        {
+          "type": "rocket",
+          "x": 200,
+          "order": "advance"
+        }
+      ],
+      "wave": {
+        "rifle": 3,
+        "rocket": 2
+      },
+      "platoonTactic": "protected-siege"
+    },
+    {
+      "team": 1,
+      "controller": "ai",
+      "spawnX": 3630,
+      "rallyX": 3520,
+      "defenseX": 3470,
+      "supply": 120,
+      "opening": [
+        {
+          "type": "rifle",
+          "x": 3580,
+          "order": "garrison"
+        },
+        {
+          "type": "rifle",
+          "x": 3544,
+          "order": "garrison"
+        },
+        {
+          "type": "rifle",
+          "x": 3508,
+          "order": "advance"
+        },
+        {
+          "type": "rocket",
+          "x": 3630,
+          "order": "garrison"
+        },
+        {
+          "type": "rocket",
+          "x": 3600,
+          "order": "advance"
+        }
+      ],
+      "wave": {
+        "rifle": 2,
+        "rocket": 2
+      }
+    }
+  ],
+  "objective": {
+    "type": "capture-hq",
+    "target": "red-hq"
+  }
+}

@@ -2,14 +2,15 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 import {validateBattlefield,validateCampaign} from '../docs/js/battlefield/campaign/definition.js';
 import {readProgress,completeLevel,unlocked,PROGRESS_KEY} from '../docs/js/battlefield/campaign/progress.js';
 import {createWorld,stepWorld,worldSnapshot,buyInfantry,explode,aircraftGround} from '../docs/js/battlefield/campaign/world.js';
+import {accrueSupply} from '../docs/js/battlefield/economy/supply.js';
 import {groundY} from '../docs/js/battlefield/terrain/heightfield.js';
 import {updateHelicopter,createHelicopter,parkedOnPad} from '../docs/js/battlefield/aircraft/helicopter.js';
 import {spawn,buyCaptureRifle,buySergeant} from '../docs/js/battlefield/campaign/world.js';
 import {captureRecruitmentStatus,recruitCaptureRifle} from '../docs/js/battlefield/ai/assaultRecovery.js';
 import {createSquad,addMember} from '../docs/js/battlefield/ai/squads.js';
 const data=id=>JSON.parse(readFileSync('docs/campaign/'+id+'.json'));const manifest=()=>validateCampaign(data('campaign'));
-test('CP-01 both JSON battlefields validate/clone, malformed maps/profile/footprints/factions rejected',()=>{
- for(const id of ['first-assault','ridgeline']){const d=data(id),v=validateBattlefield(d);assert.deepEqual(validateBattlefield(v),v);d.world.width=999;assert.notEqual(v.world.width,999);}
+test('CP-01 catalog battlefields validate/clone, malformed maps/profile/footprints/factions rejected',()=>{
+ for(const {id,name} of manifest().levels){const d=data(id),v=validateBattlefield(d);assert.equal(v.id,id);assert.equal(v.name,name);assert.deepEqual(validateBattlefield(v),v);d.world.width=999;assert.notEqual(v.world.width,999);}
  for(const mutate of [d=>d.schemaVersion=2,d=>d.balanceProfile='god',d=>d.bases[1].id=d.bases[0].id,d=>d.bases[1].team=0,d=>d.bases[2].x=1500,d=>d.helipad.x=1400,d=>d.helipad.id=' ',d=>d.factions[0].controller='ai',d=>d.factions[1].team=0,d=>d.factions[0].supply=999,d=>d.factions[1].opening.pop(),d=>d.factions[1].wave.rocket=0,d=>d.objective.target='blue-hq',d=>d.world.width=Infinity]){const d=data('ridgeline');mutate(d);assert.throws(()=>validateBattlefield(d));}
  assert.throws(()=>validateCampaign({...data('campaign'),levels:[{id:'../bad',name:'Bad',file:'../bad.json'}]}));
 });
@@ -155,3 +156,34 @@ for(const team of [0,1]) test(`CP-02/FOB-03 garrison rocketeer physically posts 
  assert.equal(base.slots.rocket[0],unit.id);
  assert.equal(unit.arrived,true);
 });
+
+for (const id of ['river-crossing', 'high-pass', 'twin-outposts']) {
+ test('CP-01/03 new mission supports a physical breach and capture route: '+id,()=>{
+  const input=data(id);
+  const level=validateBattlefield(input);
+  assert.deepEqual(validateBattlefield(level),level);
+  assert.equal(level.factions.find(f=>f.team===0).platoonTactic,'protected-siege');
+  const world=createWorld(level,{systems:{commanders:false,flight:false,repairs:false}});
+  assert.deepEqual(world.commanders.map(c=>c.supply.balance),[120,120]);
+  assert.equal(world.units.length,10);
+  const objectives=world.bases.filter(base=>base.team===1).sort((a,b)=>a.x-b.x);
+  // Isolate the terrain route. Launch field rockets from HQ with defense and AI disabled.
+  world.units=[];
+  const launch=role=>{spawn(world,0,'rocket',world.commanders[0].rules.spawnX).order={role};};
+  launch('garrison');
+  for(const base of objectives)launch('advance');
+  const recruits=new Set();
+  for(let second=0;second<480&&!world.result;second++){
+   stepWorld(world,{},120);
+   if(world.result)break;
+   accrueSupply(world.commanders[0].supply,1);
+   const base=objectives.find(target=>target.team===1&&target.defensePoints===0&&!recruits.has(target.id));
+   if(base&&buyCaptureRifle(world).unit)recruits.add(base.id);
+  }
+  assert.equal(world.result?.winner,0);
+  const order=objectives.map(base=>base.id);
+  assert.deepEqual(world.metrics.breaches.map(event=>event.baseId),order);
+  assert.deepEqual(world.metrics.captures.map(event=>event.baseId),order);
+  assert.equal(world.commanders[0].supply.spent,25*objectives.length);
+ });
+}

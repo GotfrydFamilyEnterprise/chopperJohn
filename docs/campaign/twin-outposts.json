@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "kind": "battlefield",
+  "id": "twin-outposts",
+  "name": "Twin Outposts",
+  "description": "Break both fortified outposts and cover your riflemen as they advance toward headquarters.",
+  "seed": 163,
+  "world": {
+    "width": 4600,
+    "baseline": 460
+  },
+  "terrain": {
+    "points": [
+      [
+        0,
+        0
+      ],
+      [
+        1110,
+        0
+      ],
+      [
+        1540,
+        70
+      ],
+      [
+        2230,
+        70
+      ],
+      [
+        2640,
+        0
+      ],
+      [
+        4600,
+        0
+      ]
+    ]
+  },
+  "balanceProfile": "campaign-v1",
+  "bases": [
+    {
+      "id": "blue-hq",
+      "type": "hq",
+      "team": 0,
+      "x": 110
+    },
+    {
+      "id": "red-hq",
+      "type": "hq",
+      "team": 1,
+      "x": 4490
+    },
+    {
+      "id": "blue-fob",
+      "type": "fob",
+      "team": 0,
+      "x": 900
+    },
+    {
+      "id": "red-fob",
+      "type": "fob",
+      "team": 1,
+      "x": 1930
+    },
+    {
+      "id": "red-rear-fob",
+      "type": "fob",
+      "team": 1,
+      "x": 3300
+    }
+  ],
+  "helipad": {
+    "id": "blue-pad",
+    "x": 400
+  },
+  "factions": [
+    {
+      "team": 0,
+      "controller": "manual",
+      "spawnX": 170,
+      "rallyX": 280,
+      "defenseX": 330,
+      "supply": 120,
+      "opening": [
+        {
+          "type": "rifle",
+          "x": 220,
+          "order": "garrison"
+        },
+        {
+          "type": "rifle",
+          "x": 256,
+          "order": "garrison"
+        },
+        {
+          "type": "rifle",
+          "x": 292,
+          "order": "advance"
+        },
+        {
+          "type": "rocket",
+          "x": 170,
+          "order": "garrison"
+        },
+        {
+          "type": "rocket",
+          "x": 200,
+          "order": "advance"
+        }
+      ],
+      "wave": {
+        "rifle": 3,
+        "rocket": 2
+      },
+      "platoonTactic": "protected-siege"
+    },
+    {
+      "team": 1,
+      "controller": "ai",
+      "spawnX": 4430,
+      "rallyX": 4320,
+      "defenseX": 4270,
+      "supply": 120,
+      "opening": [
+        {
+          "type": "rifle",
+          "x": 4380,
+          "order": "garrison"
+        },
+        {
+          "type": "rifle",
+          "x": 4344,
+          "order": "garrison"
+        },
+        {
+          "type": "rifle",
+          "x": 4308,
+          "order": "advance"
+        },
+        {
+          "type": "rocket",
+          "x": 4430,
+          "order": "garrison"
+        },
+        {
+          "type": "rocket",
+          "x": 4400,
+          "order": "advance"
+        }
+      ],
+      "wave": {
+        "rifle": 3,
+        "rocket": 3
+      },
+      "platoonTactic": "protected-siege"
+    }
+  ],
+  "objective": {
+    "type": "capture-hq",
+    "target": "red-hq"
+  }
+}
