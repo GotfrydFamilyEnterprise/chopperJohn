@@ -1,6 +1,7 @@
 // PL-10 / #44: whole-force outcomes, paid acquisition, actual Campaign combat.
 import {createWorld,spawn,record,CAMPAIGN_STEP} from '../campaign/world.js?v=2.2.0';
 import {createSergeant,slotGoal} from '../ai/platoons.js?v=2.2.0';
+import {PROTECTED_SIEGE_POLICY} from '../ai/platoonPolicies.js?v=2.3.0';
 import {createSquad,addMember} from '../ai/squads.js?v=2.2.0';
 import {purchaseUnit,accrueSupply} from '../economy/supply.js?v=2.2.0';
 import {stepEncounter,encounterResult} from './encounters.js?v=2.2.0';
@@ -8,7 +9,6 @@ import {stepEncounter,encounterResult} from './encounters.js?v=2.2.0';
 export const FORCE_LAYOUTS=['one','two','support'];
 const live=(w,id)=>w.units.find(u=>u.id===id&&u.hp>0);
 const population=(w,t)=>w.units.filter(u=>u.team===t&&u.hp>0).length;
-const reserve={standoff:680,rifles:[-180,-220],rockets:[180,220],leaderRearGap:140};
 const ready=(w,g)=>live(w,g.leaderId)&&Math.abs(live(w,g.leaderId).x-g.rallyX)<=8&&g.slots.every(s=>s.joined&&live(w,s.unitId)&&Math.abs(live(w,s.unitId).x-slotGoal(w,g,s))<=8);
 
 export function createCombinedAssault(level,{layout='one',release='coordinated',resupply=false,seed=1,mirrored=false,seconds=240}={}){
@@ -26,7 +26,7 @@ function acquire(s){
  const w=s.world,p=s.combined,index=p.acquired;if(index===8)return;
  const type=index<4?'rifle':'rocket',leader=index===0||p.layout==='two'&&index===1;
  let result;
- if(leader){result=createSergeant(w,s.team,{strategy:'siege',composition:p.layout==='one'?{rifle:4,rocket:4}:{rifle:2,rocket:2}},(t,k,x)=>spawn(w,t,k,x),e=>record(w,e));if(result.group){result.group.holdRally=true;result.group.assaultPolicy=structuredClone(reserve);p.groups.push(result.group);}}
+ if(leader){result=createSergeant(w,s.team,{strategy:'siege',composition:p.layout==='one'?{rifle:4,rocket:4}:{rifle:2,rocket:2}},(t,k,x)=>spawn(w,t,k,x),e=>record(w,e));if(result.group){result.group.holdRally=true;result.group.assaultPolicy=structuredClone(PROTECTED_SIEGE_POLICY);p.groups.push(result.group);}}
  else result=purchaseUnit(w.commanders[s.team].supply,type,population(w,s.team),()=>{
   const u=spawn(w,s.team,type,w.commanders[s.team].rules.spawnX);
   // Ordinary adoption fills leader slots on the next engine tick. Support uses

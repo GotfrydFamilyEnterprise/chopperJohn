@@ -1,10 +1,14 @@
 import {MANEUVER_RULES,compactOffset,maneuverCenter,updateManeuver} from './platoonManeuvers.js?v=2.2.0';
 // PL-01..08: paid sergeant-led formations; no DOM, wall clock or hidden buffs.
 import {purchaseUnit,SUPPLY_RULES} from '../economy/supply.js?v=2.2.0';
+import {PROTECTED_SIEGE_POLICY} from './platoonPolicies.js?v=2.3.0';
+import {TAKEOVER} from '../bases/takeover.js?v=2.2.0';
 import {nearestEnemyBase} from './assaultRecovery.js?v=2.2.1';
+const siege=Object.freeze({name:'Siege',standoff:420,rocketRange:700,rifles:[180,220],rockets:[-180,-220],cohesion:280,fortification:Object.freeze({standoff:460,rifles:[100,140],rockets:[-100,-150]})});
 export const PLATOON_TACTICS=Object.freeze({
  assault:Object.freeze({name:'Assault',standoff:330,rocketRange:550,rifles:[100,140],rockets:[-110,-160],cohesion:280}),
- siege:Object.freeze({name:'Siege',standoff:420,rocketRange:700,rifles:[180,220],rockets:[-180,-220],cohesion:280,fortification:Object.freeze({standoff:460,rifles:[100,140],rockets:[-100,-150]})}),
+ siege,
+ 'protected-siege':Object.freeze({...siege,name:'Protected Siege',assaultPolicy:PROTECTED_SIEGE_POLICY}),
  spread:Object.freeze({name:'Spread',standoff:340,rocketRange:550,rifles:[110,200],rockets:[-120,-200],cohesion:280}),
 });
 export const PLATOON_RULES=Object.freeze({maxActive:2,joinDistance:35,rallyTolerance:8,sprint:2});
@@ -19,7 +23,7 @@ export function createSergeant(w,team,{strategy='assault',composition}={},spawn,
  if(!w.platoons.enabled)return {unit:null,reason:'platoons-disabled'};
  if(w.paused||w.result)return {unit:null,reason:'paused-or-finished'};
  if(team===1&&w.commanders[team].fieldRecruitmentBlocked)return {unit:null,reason:'defense-priority'};
- if(!PLATOON_TACTICS[strategy])return {unit:null,reason:'invalid-strategy'};
+ if(!Object.hasOwn(PLATOON_TACTICS,strategy))return {unit:null,reason:'invalid-strategy'};
  if(activePlatoons(w,team).length>=2)return {unit:null,reason:'platoon-limit'};
  const recipe=composition??w.level.factions.find(f=>f.team===team).wave;
  if(!Number.isInteger(recipe?.rifle)||!Number.isInteger(recipe?.rocket)||recipe.rifle<2||recipe.rocket<1||recipe.rifle+recipe.rocket>10)return {unit:null,reason:'invalid-composition'};
@@ -33,9 +37,9 @@ export function createSergeant(w,team,{strategy='assault',composition}={},spawn,
 }
 function tacticalPolicy(w,g){
  const p=PLATOON_TACTICS[g.strategy],base=w.bases.find(b=>b.id===g.objectiveId&&b.team!==g.team),fortified=base?.defensePoints>0;
- // PL-10 / issue40: opt-in research orders only. Normal groups never set assaultPolicy.
- const clearing=g.assaultPolicy&&base&&w.units.some(u=>u.hp>0&&u.team===base.team&&Math.abs(u.x-base.x)<=58);
- if(g.assaultPolicy&&(fortified||clearing))return {...p,...g.assaultPolicy,holdCapture:true};
+ const assaultPolicy=g.assaultPolicy??p.assaultPolicy;
+ const clearing=assaultPolicy&&base&&w.units.some(u=>u.hp>0&&u.team===base.team&&Math.abs(u.x-base.x)<=TAKEOVER.interior);
+ if(assaultPolicy&&(fortified||clearing))return {...p,...assaultPolicy,holdCapture:true};
  return p.fortification&&fortified?{...p,...p.fortification}:p;
 }
 function formationOffset(w,g,slot){const p=tacticalPolicy(w,g),list=g.slots.filter(s=>s.type===slot.type),i=list.indexOf(slot),values=slot.type==='rifle'?p.rifles:p.rockets;if(p.holdCapture)return values[0]+(values[1]-values[0])*i/Math.max(1,list.length-1);if(list.length<=2)return values[i];return slot.type==='rifle'?80+140*i/(list.length-1):-220+160*i/(list.length-1);}
@@ -78,7 +82,7 @@ export function platoonOrder(w,u){
  const base=w.bases.find(b=>b.id===g.objectiveId&&b.team!==g.team);
  let goal=base?base.x-dir*(base.defensePoints>0||policy.holdCapture?policy.standoff:180):g.team===0?w.level.world.width-80:80;
  const enemy=w.units.filter(v=>v.hp>0&&v.team!==g.team&&(v.x-u.x)*dir>0).sort((a,b)=>(a.x-b.x)*dir)[0];if(enemy&&(enemy.x-u.x)*dir<1000)goal=dir*Math.min(goal*dir,(enemy.x-dir*policy.standoff)*dir);
- // Issue42: research-only leader spacing responds to public hostile launcher positions.
+ // PL-02/10: leader spacing responds to nearby hostile launchers.
  if(policy.holdCapture&&policy.leaderRearGap&&w.units.some(v=>v.hp>0&&v.team!==g.team&&v.type==='rocket'&&(v.x-u.x)*dir>0&&(v.x-u.x)*dir<=1000)){
   const xs=g.slots.filter(s=>s.joined&&s.type==='rocket').map(s=>live(w,s.unitId)).filter(v=>v&&v.guardBase===null).map(v=>v.x*dir).sort((a,b)=>a-b);
   if(xs.length){const center=(xs[Math.floor((xs.length-1)/2)]+xs[Math.floor(xs.length/2)])/2;goal=dir*Math.min(goal*dir,center-policy.leaderRearGap);}

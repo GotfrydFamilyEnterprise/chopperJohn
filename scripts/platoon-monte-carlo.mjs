@@ -4,6 +4,7 @@ import{tmpdir}from'node:os';
 import{join,resolve}from'node:path';
 import{fileURLToPath}from'node:url';
 import{Worker,isMainThread,parentPort}from'node:worker_threads';
+import{PROTECTED_SIEGE_POLICY}from'../docs/js/battlefield/ai/platoonPolicies.js';
 import{createAssaultStudy,stepAssaultStudy,assaultStudyResult}from'../docs/js/battlefield/platoons/assaultStudy.js';
 
 const root=new URL('../',import.meta.url),level=JSON.parse(readFileSync(new URL('docs/campaign/first-assault.json',root)));
@@ -12,7 +13,7 @@ export const POLICIES=Object.freeze({independent:null,siege:null,
  reserve640:Object.freeze({standoff:640,rifles:[-180,-220],rockets:[80,160]}),
  reserve680:Object.freeze({standoff:680,rifles:[-180,-220],rockets:[80,160]}),
  rear80:Object.freeze({standoff:680,rifles:[-180,-220],rockets:[120,160],leaderRearGap:80}),
- rear140:Object.freeze({standoff:680,rifles:[-180,-220],rockets:[180,220],leaderRearGap:140})});
+ rear140:PROTECTED_SIEGE_POLICY});
 export const CASES=Object.freeze({ordinary:{composition:{rifle:3,rocket:2},resupply:false},prepared:{composition:{rifle:3,rocket:4},resupply:false},supplied:{composition:{rifle:3,rocket:4},resupply:true}});
 export function wilson(wins,n){
  if(!Number.isInteger(n)||n<1||!Number.isInteger(wins)||wins<0||wins>n)throw Error('Invalid binomial sample');

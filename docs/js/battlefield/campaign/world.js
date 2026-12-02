@@ -1,8 +1,8 @@
-import {prunePlatoons,createPlatoonState,createSergeant,updatePlatoons,activePlatoons,platoonOrder,groupFor,permitsEngagement,PLATOON_TACTICS} from '../ai/platoons.js?v=2.2.1';
+import {prunePlatoons,createPlatoonState,createSergeant,updatePlatoons,activePlatoons,platoonOrder,groupFor,permitsEngagement,PLATOON_TACTICS} from '../ai/platoons.js?v=2.3.0';
 import {planTerrainRocket} from '../terrain/ballistics.js?v=2.2.0';
 import {planAirShot} from '../combat/airInterception.js?v=2.2.0';
 // CP-02/03: pure campaign battlefield. UI injects input/orders; no DOM, storage or clock.
-import {validateBattlefield} from './definition.js?v=2.2.0';
+import {validateBattlefield,campaignPlatoonTactic} from './definition.js?v=2.3.0';
 import {groundY,terrainContact,visible,walkSurface} from '../terrain/heightfield.js?v=2.2.0';
 import {allocateSplash} from '../terrain/splash.js?v=2.2.0';
 import {infantryTarget,rifleRound,rifleBearing,updateGroundRocket} from '../combat/groundInfantry.js?v=2.2.0';
@@ -34,17 +34,18 @@ export function createWorld(input,{seed=input.seed,systems={},platoons=false}={}
  w.planGround=(layout,u,t,error=0)=>{const key=[u.team,u.x,u.y,t.x,t.observedVelocity||0,error].join(':');if(!w.groundPlans.has(key)){if(w.groundPlans.size>8192)w.groundPlans.clear();w.groundPlans.set(key,planTerrainRocket(layout,u,t,error));}const p=w.groundPlans.get(key);return p?{...p}:null;};
  w.planAir=(u,h)=>{const key=[u.team,u.x,u.y,h.x,h.y,h.observedVx,h.observedVy].join(':');if(!w.airPlans.has(key))w.airPlans.set(key,planAirShot(u,h));return w.airPlans.get(key);};
  w.platoons=createPlatoonState(platoons);
+ w.platoons.redStrategy=campaignPlatoonTactic(level,1);
  w.helicopter=createHelicopter(groundY(level,level.helipad.x),1,level.helipad.x);
  w.commanders=[0,1].map(team=>{const f=level.factions.find(f=>f.team===team),hq=w.bases.find(b=>b.main&&b.team===team),enemy=w.bases.find(b=>b.main&&b.team!==team);const c=createCommander(team,{rules:{hqX:hq.x,spawnX:f.spawnX,rallyX:f.rallyX,defenseX:f.defenseX,goalX:enemy.x-(team===0?60:-60)},compositions:{intercept:f.wave,assault:{rifle:f.wave.rifle,rocket:f.wave.rocket+1},defense:{rifle:3,rocket:1}}});c.supply.balance=f.supply;if(team===0)c.strategy={mode:'MANUAL',label:'Manual deployment'};return c;});
  for(const f of level.factions)for(const initial of f.opening){const u=spawn(w,f.team,initial.type,initial.x);u.order={role:initial.order==='garrison'?'garrison':'opening-assault'};}
  return w;
 }
 export function buyInfantry(w,type){if(w.paused||w.result)return {unit:null,reason:'paused-or-finished'};const c=w.commanders[0];return purchaseUnit(c.supply,type,w.units.filter(u=>u.hp>0&&u.team===0).length,kind=>{const u=spawn(w,0,kind,c.rules.spawnX);u.order={role:'garrison'};record(w,{type:'purchase',unitId:u.id,kind});return u;});}
-export function buySergeant(w,team=0,strategy='assault'){return createSergeant(w,team,{strategy},(team,type,x)=>spawn(w,team,type,x),e=>record(w,e));}
+export function buySergeant(w,team=0,strategy=campaignPlatoonTactic(w.level,team)){return createSergeant(w,team,{strategy},(team,type,x)=>spawn(w,team,type,x),e=>record(w,e));}
 export function buyCaptureRifle(w,team=0){return recruitCaptureRifle(w,team,(t,k,x)=>spawn(w,t,k,x),e=>record(w,e));}
 function groundTarget(w,u,includeBases=false){
  const g=groupFor(w,u),policy=g?PLATOON_TACTICS[g.strategy]:null;
- if(includeBases&&g?.strategy==='siege'){
+ if(includeBases&&policy?.fortification){
   const dir=u.team===0?1:-1,bases=w.bases.filter(b=>b.team!==u.team&&b.defensePoints>0&&(b.x-u.x)*dir>=225&&Math.abs(b.x-u.x)<=policy.rocketRange).sort((a,b)=>Math.abs(a.x-u.x)-Math.abs(b.x-u.x));
   for(const b of bases){const target={kind:'base',id:'base:'+b.id,x:b.x,y:b.y,team:b.team,hp:b.defensePoints,observedVelocity:0};if(permitsEngagement(w,u,target)&&w.planGround(w.level,u,target))return target;}
  }
