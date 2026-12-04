@@ -1,9 +1,10 @@
-import {MANEUVER_RULES,compactOffset,maneuverCenter,updateManeuver} from './platoonManeuvers.js?v=2.2.0';
+import {isFieldUnit} from '../campaign/transport.js?v=2.4.0';
+import {MANEUVER_RULES,compactOffset,maneuverCenter,updateManeuver} from './platoonManeuvers.js?v=2.4.0';
 // PL-01..08: paid sergeant-led formations; no DOM, wall clock or hidden buffs.
 import {purchaseUnit,SUPPLY_RULES} from '../economy/supply.js?v=2.2.0';
 import {PROTECTED_SIEGE_POLICY} from './platoonPolicies.js?v=2.3.0';
 import {TAKEOVER} from '../bases/takeover.js?v=2.2.0';
-import {nearestEnemyBase} from './assaultRecovery.js?v=2.2.1';
+import {nearestEnemyBase} from './assaultRecovery.js?v=2.4.0';
 const siege=Object.freeze({name:'Siege',standoff:420,rocketRange:700,rifles:[180,220],rockets:[-180,-220],cohesion:280,fortification:Object.freeze({standoff:460,rifles:[100,140],rockets:[-100,-150]})});
 export const PLATOON_TACTICS=Object.freeze({
  assault:Object.freeze({name:'Assault',standoff:330,rocketRange:550,rifles:[100,140],rockets:[-110,-160],cohesion:280}),
@@ -38,7 +39,7 @@ export function createSergeant(w,team,{strategy='assault',composition}={},spawn,
 function tacticalPolicy(w,g){
  const p=PLATOON_TACTICS[g.strategy],base=w.bases.find(b=>b.id===g.objectiveId&&b.team!==g.team),fortified=base?.defensePoints>0;
  const assaultPolicy=g.assaultPolicy??p.assaultPolicy;
- const clearing=assaultPolicy&&base&&w.units.some(u=>u.hp>0&&u.team===base.team&&Math.abs(u.x-base.x)<=TAKEOVER.interior);
+ const clearing=assaultPolicy&&base&&w.units.some(u=>u.hp>0&&isFieldUnit(u)&&u.team===base.team&&Math.abs(u.x-base.x)<=TAKEOVER.interior);
  if(assaultPolicy&&(fortified||clearing))return {...p,...assaultPolicy,holdCapture:true};
  return p.fortification&&fortified?{...p,...p.fortification}:p;
 }
@@ -53,7 +54,7 @@ export function updatePlatoons(w,spawn,emit=()=>{}, {purchases=w.systems.command
   for(const slot of g.slots){const u=live(w,slot.unitId);if(slot.unitId!==null&&(!u||u.guardBase!==null)){if(u){u.platoonId=null;u.platoonSlot=null;}slot.unitId=null;slot.joined=false;slot.replacement=true;emit({type:'platoonVacancy',groupId:g.id,slot:slot.index});}}
   // PL-02: reuse unassigned troops near HQ and preserve explicit capture orders.
   for(const slot of g.slots.filter(s=>s.unitId===null&&!s.replacement)){
-   const candidate=w.units.filter(u=>u.hp>0&&u.team===g.team&&u.type===slot.type&&!u.isSergeant&&!u.platoonId&&u.guardBase===null&&!u.order?.captureReinforcement&&['opening-assault','advance'].includes(u.order?.role)&&Math.abs(u.x-g.rallyX)<=180).sort((a,b)=>a.id-b.id)[0];
+   const candidate=w.units.filter(u=>u.hp>0&&u.team===g.team&&u.type===slot.type&&!u.isSergeant&&!u.platoonId&&!u.transportState&&u.guardBase===null&&!u.order?.captureReinforcement&&['opening-assault','advance'].includes(u.order?.role)&&Math.abs(u.x-g.rallyX)<=180).sort((a,b)=>a.id-b.id)[0];
    if(candidate){attach(candidate,g,slot);w.platoons.stats.adopted++;}
   }
   const missing=g.slots.find(s=>s.unitId===null);g.blockReason=missing?'awaiting-'+missing.type:g.phase==='rally'?'moving-to-rally':'advancing';
@@ -81,9 +82,9 @@ export function platoonOrder(w,u){
  if(withdraw)return {goalX:bounded(w,Math.max(low,Math.min(high,g.retreatX))),speed:33,sprint:false,...limits};
  const base=w.bases.find(b=>b.id===g.objectiveId&&b.team!==g.team);
  let goal=base?base.x-dir*(base.defensePoints>0||policy.holdCapture?policy.standoff:180):g.team===0?w.level.world.width-80:80;
- const enemy=w.units.filter(v=>v.hp>0&&v.team!==g.team&&(v.x-u.x)*dir>0).sort((a,b)=>(a.x-b.x)*dir)[0];if(enemy&&(enemy.x-u.x)*dir<1000)goal=dir*Math.min(goal*dir,(enemy.x-dir*policy.standoff)*dir);
+ const enemy=w.units.filter(v=>v.hp>0&&isFieldUnit(v)&&v.team!==g.team&&(v.x-u.x)*dir>0).sort((a,b)=>(a.x-b.x)*dir)[0];if(enemy&&(enemy.x-u.x)*dir<1000)goal=dir*Math.min(goal*dir,(enemy.x-dir*policy.standoff)*dir);
  // PL-02/10: leader spacing responds to nearby hostile launchers.
- if(policy.holdCapture&&policy.leaderRearGap&&w.units.some(v=>v.hp>0&&v.team!==g.team&&v.type==='rocket'&&(v.x-u.x)*dir>0&&(v.x-u.x)*dir<=1000)){
+ if(policy.holdCapture&&policy.leaderRearGap&&w.units.some(v=>v.hp>0&&isFieldUnit(v)&&v.team!==g.team&&v.type==='rocket'&&(v.x-u.x)*dir>0&&(v.x-u.x)*dir<=1000)){
   const xs=g.slots.filter(s=>s.joined&&s.type==='rocket').map(s=>live(w,s.unitId)).filter(v=>v&&v.guardBase===null).map(v=>v.x*dir).sort((a,b)=>a-b);
   if(xs.length){const center=(xs[Math.floor((xs.length-1)/2)]+xs[Math.floor(xs.length/2)])/2;goal=dir*Math.min(goal*dir,center-policy.leaderRearGap);}
  }

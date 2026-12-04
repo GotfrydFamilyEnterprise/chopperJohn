@@ -148,3 +148,11 @@ Detailed H/HG/AA assertions, boundary cases and screenshot checklist remain in `
 | PL-09 | Real JSON cases/mixes/controller/seed/mirror/reset/step/play and production absence of hooks | Sameengine actual projectiles/HP/FOB/capture; visible troop counts/costs/settings, mobile fitting and real handler hooks |
 | PL-10 | Paired controlled matrices at repeated seeds, fixed and supplied FOB, accounting/outcomes and independent audit | Honest within-roster controller effects and costs; true elapsed/capture/breach, unfinished/mirror limits; no universal-superiority claim from confounded campaign runs |
 | PL-11 | Real Study/layout/departure/defender/seed/mirror handlers; Run/Pause/step/reset/Fit/Zoom/pan; repeat parity with shared fixture; both mobile orientations and production route | Same paid engine and exact deterministic state;340 initial force value versus110, real spending/bank and both leader phases, no injected capture, fixed/supplied distinction, fresh resets, no hidden active controls or test hooks in normal play; classic lab preserved |
+
+## Campaign helicopter transport
+
+| ID | Exercise | Expected behavior |
+|---|---|---|
+| TR-01 | Mixed troops near a landed helicopter, ineligible assigned units, early lift, two seats | Nearest eligible soldiers approach physically. Seats preserve identities, health, orders and cap. No Supply is charged. |
+| TR-02 | Landed unload, interrupted hold, low hover over terrain, drift during descent, aircraft loss | Same soldiers return to the terrain. One descends at a time. Drift leaves waiting passengers aboard until a fresh hold. Ground combat and capture begin only on contact. |
+| TR-03 | Real button input at 844 × 390, pointer cancellation, pause, retry | Action and manifest are readable. Input loss cancels the hold, and retry clears the cabin. |

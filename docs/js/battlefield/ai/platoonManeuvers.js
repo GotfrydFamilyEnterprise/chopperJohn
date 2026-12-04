@@ -1,4 +1,5 @@
 // PL-07/08: shared physical cohesion and loss-triggered withdrawal. No buffs or RNG.
+import {isFieldUnit} from '../campaign/transport.js?v=2.4.0';
 export const MANEUVER_RULES=Object.freeze({radius:280,leaderRadius:240,retreatAt:.6,resumeAt:.8,withdrawDistance:320,coverSearch:500,regroupSeconds:6});
 const alive=(w,id)=>w.units.find(u=>u.id===id&&u.hp>0);
 const median=xs=>{xs.sort((a,b)=>a-b);return xs.length?(xs[Math.floor((xs.length-1)/2)]+xs[Math.floor(xs.length/2)])/2:null;};
@@ -8,7 +9,7 @@ export function combatMembers(w,g){return g.slots.filter(s=>s.joined).map(s=>ali
 export function maneuverCenter(w,g){return median(combatMembers(w,g).map(u=>u.x))??alive(w,g.leaderId)?.x??g.rallyX;}
 export function withdrawalPoint(w,g){
  const dir=g.team===0?1:-1,center=maneuverCenter(w,g)*dir,rear=g.rallyX*dir;
- const covers=w.bases.filter(b=>b.team===g.team&&!b.main&&b.defensePoints>0).map(b=>b.x*dir-140).filter(p=>p>=rear&&p<=center-80&&center-p<=MANEUVER_RULES.coverSearch&&!w.units.some(u=>u.hp>0&&u.team!==g.team&&Math.abs(u.x-p*dir)<180)).sort((a,b)=>b-a);
+ const covers=w.bases.filter(b=>b.team===g.team&&!b.main&&b.defensePoints>0).map(b=>b.x*dir-140).filter(p=>p>=rear&&p<=center-80&&center-p<=MANEUVER_RULES.coverSearch&&!w.units.some(u=>u.hp>0&&isFieldUnit(u)&&u.team!==g.team&&Math.abs(u.x-p*dir)<180)).sort((a,b)=>b-a);
  return dir*(covers[0]??Math.min(center,Math.max(rear,center-MANEUVER_RULES.withdrawDistance)));
 }
 export function updateManeuver(w,g,emit){

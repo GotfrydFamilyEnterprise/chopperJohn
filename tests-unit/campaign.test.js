@@ -6,6 +6,7 @@ import {groundY} from '../docs/js/battlefield/terrain/heightfield.js';
 import {updateHelicopter,createHelicopter,parkedOnPad} from '../docs/js/battlefield/aircraft/helicopter.js';
 import {spawn,buyCaptureRifle,buySergeant} from '../docs/js/battlefield/campaign/world.js';
 import {captureRecruitmentStatus,recruitCaptureRifle} from '../docs/js/battlefield/ai/assaultRecovery.js';
+import {TRANSPORT_RULES,releaseTransport,requestTransport,transportStatus} from '../docs/js/battlefield/campaign/transport.js';
 import {createSquad,addMember} from '../docs/js/battlefield/ai/squads.js';
 const data=id=>JSON.parse(readFileSync('docs/campaign/'+id+'.json'));const manifest=()=>validateCampaign(data('campaign'));
 test('CP-01 both JSON battlefields validate/clone, malformed maps/profile/footprints/factions rejected',()=>{
@@ -154,4 +155,213 @@ for(const team of [0,1]) test(`CP-02/FOB-03 garrison rocketeer physically posts 
  assert.equal(base.reservations.rocket[0],unit.id);
  assert.equal(base.slots.rocket[0],unit.id);
  assert.equal(unit.arrived,true);
+});
+
+function transportWorld(){
+ const w=createWorld(data('first-assault'),{transport:true,platoons:true,systems:{commanders:false,flight:false,weapons:false,repairs:false,takeover:false}});
+ w.units=[];
+ return w;
+}
+function placeTransport(w,x,height=0){
+ const y=groundY(w.level,x);
+ Object.assign(w.helicopter,{x,y:y-(height?height+12:23),grounded:!height,vx:0,vy:0,angle:0});
+}
+function fieldSoldier(w,type,x){
+ const unit=spawn(w,0,type,x);
+ unit.order={role:'advance'};
+ return unit;
+}
+function boardAtPad(w){
+ placeTransport(w,400);
+ const rifle=fieldSoldier(w,'rifle',385),rocket=fieldSoldier(w,'rocket',420);
+ assert.equal(requestTransport(w).accepted,true);
+ stepWorld(w,{},120);
+ assert.deepEqual(w.transport.passengerIds,[rifle.id,rocket.id]);
+ return [rifle,rocket];
+}
+test('TR-01 nearest eligible field soldiers physically approach, board, and unload with identity and orders',()=>{
+ const w=transportWorld();
+ const rifle=fieldSoldier(w,'rifle',375),rocket=fieldSoldier(w,'rocket',455);
+ const farther=fieldSoldier(w,'rifle',470),outOfRange=fieldSoldier(w,'rocket',625);
+ const reserved=fieldSoldier(w,'rifle',398);
+ const friendly=w.bases.find(base=>!base.main&&base.team===0);
+ const activeGarrison=fieldSoldier(w,'rocket',399),garrisonWithoutVacancy=fieldSoldier(w,'rifle',396);
+ friendly.reservations.rifle=[reserved.id,9999];
+ activeGarrison.order={role:'garrison',baseX:friendly.x};
+ garrisonWithoutVacancy.order={role:'garrison'};
+ const capture=fieldSoldier(w,'rifle',400),sergeant=fieldSoldier(w,'rifle',401),member=fieldSoldier(w,'rifle',402);
+ capture.order.captureReinforcement=true;
+ sergeant.isSergeant=true;
+ member.platoonId=99;
+ spawn(w,1,'rifle',400);
+ assert.deepEqual(transportStatus(w).candidateIds,[garrisonWithoutVacancy.id,rifle.id]);
+ garrisonWithoutVacancy.hp=0;
+ assert.deepEqual(transportStatus(w).candidateIds,[rifle.id,rocket.id]);
+ const ledger=structuredClone(w.commanders[0].supply),nextId=w.nextId;
+ Object.assign(rocket,{rocketAimTime:.66,rocketAimAngle:.1,rocketAirAim:.2,rocketGoal:{angle:.1},
+  rocketTargetId:77,rocketTargetKind:'ground',rocketCooldown:1.25,lastRocketAt:.1,lastRocketAngle:.15});
+ assert.equal(requestTransport(w).accepted,true);
+ assert.equal(rocket.rocketAimTime,0);
+ for(const key of ['rocketAimAngle','rocketAirAim','rocketGoal','rocketTargetId','rocketTargetKind','lastRocketAt','lastRocketAngle'])assert.equal(rocket[key],null);
+ assert.equal(rocket.rocketCooldown,1.25);
+ assert.deepEqual(w.transport.boardingIds,[rifle.id,rocket.id]);
+ assert.deepEqual(w.transport.passengerIds,[]);
+ rocket.hp=2.75;
+ const orders=[structuredClone(rifle.order),structuredClone(rocket.order)];
+ const start=[rifle.x,rocket.x];
+ stepWorld(w);
+ for(const [index,unit] of [rifle,rocket].entries()){
+  assert.notEqual(unit.x,start[index]);
+  assert.ok(Math.abs(unit.x-start[index])<=Math.abs(unit.velocity)/120+1e-8);
+ }
+ stepWorld(w,{},240);
+ assert.deepEqual(w.transport.passengerIds,[rifle.id,rocket.id]);
+ assert.equal(farther.transportState,undefined);
+ assert.equal(outOfRange.transportState,undefined);
+ assert.equal(requestTransport(w).action,'unload');
+ assert.deepEqual(w.transport.passengerIds,[]);
+ for(const [index,unit] of [rifle,rocket].entries()){
+  assert.equal(unit.x,w.helicopter.x);
+  assert.equal(unit.y,groundY(w.level,unit.x));
+  assert.deepEqual(unit.order,orders[index]);
+  assert.equal(unit.transportState,undefined);
+ }
+ assert.equal(rocket.hp,2.75);
+ assert.equal(rocket.rocketCooldown,1.25);
+ assert.equal(w.nextId,nextId);
+ assert.deepEqual(w.commanders[0].supply,ledger);
+});
+
+test('TR-02 rappel uses fixed terrain point, completes after drift and requires a fresh hold',()=>{
+ const w=transportWorld();
+ const [rifle,rocket]=boardAtPad(w);
+ placeTransport(w,1250,TRANSPORT_RULES.maxRappelHeight+1);
+ assert.equal(transportStatus(w).reason,'outside-rappel-height');
+ stepWorld(w,{transport:true},120);
+ assert.equal(w.transport.descent,null);
+ placeTransport(w,1250,75);
+ const site=transportStatus(w);
+ const ticks=Math.round(TRANSPORT_RULES.rappelHold*120);
+ assert.equal(site.action,'rappel');
+ assert.equal(requestTransport(w).accepted,false);
+ stepWorld(w,{transport:true},ticks-1);
+ w.helicopter.vx=50;
+ stepWorld(w,{transport:true});
+ w.helicopter.vx=0;
+ stepWorld(w,{transport:true},ticks+1);
+ assert.equal(w.transport.descent,null);
+ assert.equal(transportStatus(w).reason,'release-to-rappel');
+ stepWorld(w);
+ stepWorld(w,{transport:true},ticks-1);
+ assert.equal(w.transport.descent,null);
+ stepWorld(w,{transport:true});
+ const descent=w.transport.descent;
+ assert.equal(descent.unitId,rifle.id);
+ assert.equal(descent.x,site.dropX);
+ assert.equal(descent.groundY,site.dropY);
+ assert.equal(descent.y,descent.startY);
+ assert.deepEqual(w.transport.passengerIds,[rocket.id]);
+ w.helicopter.vx=50;
+ w.helicopter.x+=70;
+ stepWorld(w,{transport:true},20);
+ assert.equal(w.transport.descent.x,site.dropX);
+ assert.ok(w.transport.descent.y>descent.startY);
+ w.helicopter.vx=0;
+ w.systems.troops=false;
+ stepWorld(w,{transport:true},240);
+ assert.equal(w.transport.descent,null);
+ assert.equal(rifle.x,site.dropX);
+ assert.equal(rifle.y,site.dropY);
+ assert.deepEqual(w.transport.passengerIds,[rocket.id]);
+ assert.equal(transportStatus(w).reason,'release-to-rappel');
+ releaseTransport(w);
+ assert.equal(transportStatus(w).action,'rappel');
+ stepWorld(w,{transport:true},ticks);
+ assert.equal(w.transport.descent.unitId,rocket.id);
+
+ const stable=transportWorld();
+ const stableUnits=boardAtPad(stable);
+ placeTransport(stable,1250,75);
+ stable.systems.troops=false;
+ stepWorld(stable,{transport:true},320);
+ assert.equal(stable.transport.descent,null);
+ assert.deepEqual(stable.transport.passengerIds,[]);
+ assert.ok(stableUnits.every(unit=>unit.transportState===undefined&&unit.x===1250));
+});
+
+test('TR-01/02 aboard and descending soldiers keep cap slots and stay outside combat, capture, adoption and rocket retirement',()=>{
+ const w=transportWorld();
+ const [rifle,rocket]=boardAtPad(w);
+ const hostile=w.bases.find(base=>base.team===1&&base.main);
+ hostile.defensePoints=0;
+ // Stale coordinates would otherwise put the two passengers directly in hit and capture range.
+ for(const unit of [rifle,rocket])Object.assign(unit,{x:hostile.x,y:hostile.y});
+ for(let i=0;i<13;i++)spawn(w,0,'rifle',170).order={role:'garrison'};
+ assert.equal(buyInfantry(w,'rifle').reason,'unit-limit');
+ assert.equal(buySergeant(w).reason,'unit-limit');
+ assert.equal(buyCaptureRifle(w).reason,'no-field-rocketeer');
+ assert.deepEqual(w.transport.passengerIds,[rifle.id,rocket.id]);
+ assert.equal(w.commanders[0].supply.spent,0);
+ const defender=spawn(w,1,'rifle',hostile.x+60);
+ w.systems.troops=false;
+ w.systems.weapons=true;
+ w.systems.takeover=true;
+ w.projectiles.push({kind:'rifleBullet',x:hostile.x+10,y:hostile.y-30,vx:-2500,vy:0,age:0,ttl:1,team:1});
+ explode(w,{team:1},{x:hostile.x,y:hostile.y-1});
+ stepWorld(w);
+ assert.equal(w.projectiles.length,1);
+ assert.equal(defender.shotsFired,0);
+ assert.equal(hostile.captureProgress,0);
+ assert.equal(rifle.hp,3);
+ assert.equal(rocket.hp,4);
+ placeTransport(w,hostile.x,80);
+ stepWorld(w,{transport:true},Math.round(TRANSPORT_RULES.rappelHold*120));
+ assert.equal(w.transport.descent?.unitId,rifle.id);
+ assert.equal(hostile.captureProgress,0);
+ explode(w,{team:1},{x:hostile.x,y:hostile.y-1});
+ assert.equal(rifle.hp,3);
+ assert.equal(buyCaptureRifle(w).reason,'no-field-rocketeer');
+
+ // In an open-cap rally, the roster slots remain empty even when the two
+ // transport units' old positions are in the adoption radius.
+ w.units=w.units.filter(unit=>unit===rifle||unit===rocket);
+ const {group}=buySergeant(w);
+ rifle.x=rocket.x=group.rallyX;
+ stepWorld(w);
+ assert.ok(group.slots.every(slot=>slot.unitId===null));
+});
+
+test('TR-03 takeoff cancels boarding, pause freezes actions, crash loses cabin occupants while current rope reaches ground',()=>{
+ const w=transportWorld();
+ placeTransport(w,400);
+ const unit=fieldSoldier(w,'rifle',500);
+ assert.equal(requestTransport(w).accepted,true);
+ placeTransport(w,400,60);
+ stepWorld(w);
+ assert.equal(unit.transportState,undefined);
+ assert.deepEqual(w.transport.boardingIds,[]);
+ unit.hp=0;
+ const [rifle,rocket]=boardAtPad(w);
+ placeTransport(w,1200,60);
+ w.paused=true;
+ const paused=worldSnapshot(w);
+ assert.equal(requestTransport(w).reason,'paused-or-finished');
+ stepWorld(w,{transport:true},120);
+ assert.deepEqual(worldSnapshot(w),paused);
+ w.paused=false;
+ stepWorld(w,{transport:true},Math.round(TRANSPORT_RULES.rappelHold*120));
+ assert.equal(w.transport.descent.unitId,rifle.id);
+ w.helicopter.hp=0;
+ w.systems.troops=false;
+ stepWorld(w,{transport:true},240);
+ assert.equal(rifle.hp,3);
+ assert.equal(rifle.x,1200);
+ assert.equal(rifle.transportState,undefined);
+ assert.equal(rocket.hp,0);
+ assert.equal(rocket.transportState,undefined);
+ assert.equal(w.transport.descent,null);
+ assert.deepEqual(w.transport.passengerIds,[]);
+ assert.equal(w.events.filter(event=>event.type==='transportCasualty').length,1);
+ assert.equal(transportStatus(w).reason,'aircraft-unavailable');
+ assert.equal(worldSnapshot(createWorld(data('first-assault'))).transport,undefined);
 });

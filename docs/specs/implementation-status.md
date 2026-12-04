@@ -343,3 +343,9 @@ All 191 unit checks passed on Node 22. Six Chromium Campaign cases passed at 844
 Campaign supports optional per-faction `platoonTactic` in validated mission JSON. Existing missions default to blue Siege and red Assault. The player can choose Protected Siege for their next platoon, and a fresh attempt starts with the mission default. Missions can also select the red controller's tactic. The research and Campaign share the rear-140 positioning preset. Deployment, replacement, guard, retreat and capture rules retain ordinary costs and stats.
 
 Targeted verification passed 52 unit assertions across Campaign, platoons, and the research fixtures. Three additional Chromium cases passed at 844 × 390 on Node 22 and cover the real selector, paid deployment, mission defaults, retry and invalid JSON rejection. The horizontal menu evidence was inspected. Scope is integration of the researched positioning policy. It does not establish new balance or a win-rate advantage.
+
+## Campaign helicopter transport (TR-01–03)
+
+A single control boards up to two eligible nearby field soldiers, unloads them on the ground, or rappels them one at a time from a low hover. The manifest tracks the same living soldiers through boarding, flight and descent. Posted troops and platoon members keep their assignments. Ground combat and capture exclude cabin and rope occupants. A completed hover hold commits one descent to a fixed terrain point. Drift cancels the next drop until a fresh hold.
+
+Node 22 passed 198 unit tests. Chromium passed 11 Campaign tests in horizontal view at 844 × 390, including two new transport cases with real flight controls, pointer cancellation and a fresh touch after drift. Independent review inspected the loaded and rappelling screenshots, verified the transport lifecycle and retested platoon targeting and rocket aiming. The default mixed-orientation CI workflow was skipped for the horizontal-only scope. Physical iPhone Safari remains unverified.
