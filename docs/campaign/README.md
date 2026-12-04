@@ -13,3 +13,9 @@ First assault configures a2800-unit flat map with red2rifle+1rocket field waves.
 Reproduce the final support study with `CAMPAIGN_SEEDS=3 CAMPAIGN_SECONDS=600 npm run test:campaign`. It applies an explicit benchmark-only blue purchasing policy and actual flight/fire/turn controls. This automation is never installed as player-side AI in the game. Each case records real captures, ammo, repair departures, replacement generation, spending, troops and base state. `node scripts/render-campaign-results.mjs` renders the readable comparison. Initial420-second/controller experiments are archived separately and are not final difficulty evidence. See `campaign-results.html` for final outcomes and bounded interpretation; additional seeds/manual mobile play remain valuable.
 
 Test-only button/controller helpers are documented in `quality/control-testing.md` and are attached only under`?test`. Normal campaign URLs offer no progression bypass or testing controller.
+
+### Helicopter transport
+
+Land near available blue field soldiers and tap **Board**. Up to two soldiers walk to the helicopter and appear in the transport manifest. Land and tap **Unload**, or hold **Rappel** in a low, steady hover. The ground marker shows where the soldiers will arrive. If you drift away, a soldier already on the rope completes the descent. Any passenger still in the cabin waits for another drop.
+
+Transport moves existing troops. They keep their health and count toward the troop cap. Guards and platoon members keep their assignments. Passengers lost with the aircraft do not return in its replacement.

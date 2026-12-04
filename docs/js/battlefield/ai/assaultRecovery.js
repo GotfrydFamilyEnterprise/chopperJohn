@@ -8,7 +8,7 @@ export function rocketSupportGoal(unit,bases){
  const base=nearestEnemyBase(unit,bases);return base?base.x-(unit.team===0?1:-1)*300:null;
 }
 const living=(w,team)=>w.units.filter(u=>u.hp>0&&u.team===team);
-function retiree(w,team){return living(w,team).filter(u=>u.type==='rocket'&&u.guardBase===null).sort((a,b)=>Number(!!a.platoonId)-Number(!!b.platoonId)||a.hp-b.hp||a.id-b.id)[0]??null;}
+function retiree(w,team){return living(w,team).filter(u=>u.type==='rocket'&&u.guardBase===null&&!u.transportState).sort((a,b)=>Number(!!a.platoonId)-Number(!!b.platoonId)||a.hp-b.hp||a.id-b.id)[0]??null;}
 export function captureRecruitmentStatus(w,team=0){
  if(![0,1].includes(team))return 'invalid-faction';
  if(w.paused||w.result)return 'paused-or-finished';
