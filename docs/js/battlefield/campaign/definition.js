@@ -36,7 +36,15 @@ export function validateBattlefield(input){
  if(input.objective?.type!=='capture-hq'||!bases.some(b=>b.id===input.objective.target&&b.team===1&&b.type==='hq'))fail('objective must capture red HQ');
  const hq=team=>bases.find(b=>b.type==='hq'&&b.team===team).x;if(hq(0)>=hq(1))fail('blue HQ must be west of red HQ');
  for(const f of factions){const dir=f.team===0?1:-1;if((f.spawnX-hq(f.team))*dir<0||(f.rallyX-f.spawnX)*dir<0||(f.defenseX-hq(f.team))*dir<0)fail('faction deployment/rally order invalid');}
- return {schemaVersion:1,kind:'battlefield',id:layout.id,name:layout.name,description:layout.description,seed:layout.seed,world:layout.world,terrain:layout.terrain,balanceProfile:'campaign-v1',bases,helipad:{id:pad.id,x:pad.x},factions,objective:{type:'capture-hq',target:input.objective.target}};
+ // TR-04: the whole delivery interval must be reachable by the helicopter.
+ let airlift;
+ if(Object.hasOwn(input,'airlift')){
+  const {pickupBefore,dropFrom,dropTo}=input.airlift??{};
+  if(![pickupBefore,dropFrom,dropTo].every(Number.isFinite)||
+   !(80<pickupBefore&&pickupBefore<dropFrom&&dropFrom<dropTo&&dropTo<=layout.world.width-80))fail('invalid airlift route');
+  airlift={pickupBefore,dropFrom,dropTo};
+ }
+ return {...(airlift?{airlift}:{}),schemaVersion:1,kind:'battlefield',id:layout.id,name:layout.name,description:layout.description,seed:layout.seed,world:layout.world,terrain:layout.terrain,balanceProfile:'campaign-v1',bases,helipad:{id:pad.id,x:pad.x},factions,objective:{type:'capture-hq',target:input.objective.target}};
 }
 export function validateCampaign(input){
  if(input?.schemaVersion!==1||input.id!=='first-sorties'||!Array.isArray(input.levels)||input.levels.length<1||input.levels.length>20)throw Error('Invalid campaign');const ids=new Set();

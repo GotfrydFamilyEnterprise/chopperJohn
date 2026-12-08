@@ -1,10 +1,10 @@
-import {installTransportControl} from './transportControl.js?v=2.4.0';
+import {installTransportControl} from './transportControl.js?v=2.4.1';
 import {activePlatoons,platoonSummary} from '../ai/platoons.js?v=2.3.0';
 import {installTestInteractions} from '../ui/testInteractions.js?v=2.4.0';
-import {fetchJson,validateCampaign,validateBattlefield,campaignPlatoonTactic} from './definition.js?v=2.3.0';
+import {fetchJson,validateCampaign,validateBattlefield,campaignPlatoonTactic} from './definition.js?v=2.4.1';
 import {PROGRESS_KEY,readProgress,unlocked,completeLevel} from './progress.js?v=2.2.0';
-import {createWorld,stepWorld,buySergeant,buyInfantry,buyCaptureRifle,turnAircraft,worldSnapshot,CAMPAIGN_STEP,spawn} from './world.js?v=2.4.0';
-import {drawCampaign} from './renderer.js?v=2.4.0';
+import {createWorld,stepWorld,buySergeant,buyInfantry,buyCaptureRifle,turnAircraft,worldSnapshot,CAMPAIGN_STEP,spawn} from './world.js?v=2.4.1';
+import {drawCampaign} from './renderer.js?v=2.4.1';
 import {groundY} from '../terrain/heightfield.js?v=2.2.0';
 import {pilotView,groundOffset} from '../ui/battlefieldCamera.js?v=2.2.0';
 import {installPilotControls} from '../ui/pilotControls.js?v=2.2.0';
@@ -33,7 +33,18 @@ async function start(id){
 }
 function settle(){if(mode!=='play'||!world?.result)return;release();mode='result';if(world.result.winner===0)saved=completeLevel(campaign,progress,world.level.id,world.result,storage);$('gameMenu').open=false;const win=world.result.winner===0,index=campaign.levels.findIndex(l=>l.id===world.level.id),next=campaign.levels[index+1];$('resultTitle').textContent=world.result.winner===null?'Draw':win?'Mission complete':'Defeat';$('resultText').textContent=win?(next?'Enemy headquarters captured. The next mission is unlocked.':'Both missions complete. Campaign victory!')+(saved?'':' Progress could not be saved on this device.'):'Your headquarters fell. Retry with a fresh army and helicopter.';$('resultNext').hidden=!win||!next;$('resultNext').onclick=()=>start(next.id);$('resultNewGame').focus({preventScroll:true});}
 function resize(){width=innerWidth;height=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);if(world&&!follow)view={scale:Math.max(.5,Math.min(1.2,height/585)),camera:Math.max(0,Math.min(world.level.world.width-width/view.scale,view.camera)),offsetY:groundOffset(height,view.scale,world.level.world.baseline)};}
+// TR-04: the side objective is read-only UI and never gates campaign victory.
+function drawAirlift(){
+ const airlift=world?.airlift;
+ $('airliftObjective').hidden=!airlift;
+ if(!airlift)return;
+ const {rifle,rocket}=airlift.delivered;
+ const text=rifle&&rocket?'Optional airlift complete'
+  :'Optional airlift '+(Number(rifle)+Number(rocket))+'/2 · '+(rifle?'Deliver a rocketeer':rocket?'Deliver a rifleman':'Deliver a rifleman and rocketeer')+' across the ridge';
+ if($('airliftText').textContent!==text)$('airliftText').textContent=text;
+}
 function draw(){
+ drawAirlift();
  const home=mode==='menu'||mode==='loading';$('mainMenu').hidden=!home;$('mainMenu').inert=!home;for(const id of['gameMenu','battleHUD','pilotControls']){$(id).hidden=home||mode==='result';$(id).inert=$(id).hidden;}$('matchResult').hidden=mode!=='result';$('matchResult').inert=mode!=='result';
  if(world){transportControl?.draw(world);const h=world.helicopter;if(follow)view=pilotView(h,width,height,world.level.world.width,groundY(world.level,h.x));$('missionBrief').textContent=world.level.description;$('sessionModeLabel').hidden=false;$('sessionModeLabel').textContent=world.level.name;$('pilotStatus').textContent=h.hp>0?'Hull '+Math.ceil(h.hp)+' · Ammo '+Math.floor(h.ammo)+(h.rearming?' · REARM':''):h.respawnRemaining>0?'Respawn '+Math.ceil(h.respawnRemaining)+'s':'Need90 Supply';
   const reports=world.commanders.map(c=>({...c,observations:{...c.observations,living:world.units.filter(u=>u.hp>0&&u.team===c.rules.team).length}}));renderRedEconomy($('blueEconomy'),reports[0],$('blueStrategy'));renderRedEconomy($('redEconomy'),reports[1],$('redStrategy'));

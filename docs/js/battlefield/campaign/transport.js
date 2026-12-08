@@ -72,11 +72,17 @@ export function transportStatus(w){
 }
 
 const byId=(w,id)=>w.units.find(unit=>unit.id===id);
-function release(unit,x,y){
- if(!unit)return;
+function release(w,unit,x,y,expectedState){
+ if(!unit||unit.transportState!==expectedState)return;
+ const boardedWest=unit.airliftBoardedWest;
+ delete unit.airliftBoardedWest;
  delete unit.transportState;
  if(unit.hp<=0)return;
  Object.assign(unit,{x,y,observedVelocity:0,state:'march',mode:'walk'});
+ // TR-04: only a real ground release consumes the western boarding credit.
+ const route=w.airlift;
+ if(route&&boardedWest&&unit.team===0&&x>=route.dropFrom&&x<=route.dropTo&&
+  Object.hasOwn(route.delivered,unit.type))route.delivered[unit.type]=true;
 }
 
 export function releaseTransport(w){
@@ -101,7 +107,7 @@ export function requestTransport(w){
    });
   }
  }else if(status.action==='unload'){
-  for(const id of t.passengerIds)release(byId(w,id),status.dropX,status.dropY);
+  for(const id of t.passengerIds)release(w,byId(w,id),status.dropX,status.dropY,'aboard');
   t.passengerIds=[];
  }else return {...status,accepted:false};
  t.holdTime=0;
@@ -126,6 +132,7 @@ export function resolveTransportLoss(w,emit){
   const unit=byId(w,id);
   if(!unit)continue;
   delete unit.transportState;
+  delete unit.airliftBoardedWest;
   unit.x=h.x;
   unit.y=groundY(w.level,h.x);
   if(unit.hp>0){
@@ -145,7 +152,10 @@ export function stepTransport(w,dt,held,walk,emit){
  t.passengerIds=t.passengerIds.filter(id=>{
   const unit=byId(w,id);
   if(unit?.hp>0)return true;
-  if(unit)delete unit.transportState;
+  if(unit){
+   delete unit.transportState;
+   delete unit.airliftBoardedWest;
+  }
   return false;
  });
  if(t.descent){
@@ -153,7 +163,7 @@ export function stepTransport(w,dt,held,walk,emit){
   if(held&&(!stableRappel(w)||Math.abs(h.x-descent.x)>TRANSPORT_RULES.pickupDrift))t.rappelNeedsRelease=true;
   descent.y=Math.min(descent.groundY,descent.y+TRANSPORT_RULES.rappelSpeed*dt);
   if(descent.y>=descent.groundY||!(unit?.hp>0)){
-   release(unit,descent.x,descent.groundY);
+   release(w,unit,descent.x,descent.groundY,'rappelling');
    t.descent=null;
   }
   return;
@@ -172,6 +182,7 @@ export function stepTransport(w,dt,held,walk,emit){
    if(w.systems.troops)walk(w,unit,h.x,Math.abs(unit.velocity)*dt);
    if(Math.abs(unit.x-h.x)>TRANSPORT_RULES.boardingTolerance)return true;
    unit.transportState='aboard';
+   if(w.airlift)unit.airliftBoardedWest=h.x<w.airlift.pickupBefore;
    unit.observedVelocity=0;
    t.passengerIds.push(id);
    return false;
