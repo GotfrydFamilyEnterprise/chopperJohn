@@ -1,5 +1,5 @@
 // TR-03: the same control supports a tap on the ground and a held aerial drop.
-import {releaseTransport,requestTransport,transportStatus} from './transport.js?v=2.4.0';
+import {releaseTransport,requestTransport,transportStatus} from './transport.js?v=2.4.1';
 
 const actionLabels={board:'Board',unload:'Unload',rappel:'Rappel'};
 const typeLabels={rifle:'Rifle',rocket:'Rocket'};

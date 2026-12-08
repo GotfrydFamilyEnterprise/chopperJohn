@@ -349,3 +349,9 @@ Targeted verification passed 52 unit assertions across Campaign, platoons, and t
 A single control boards up to two eligible nearby field soldiers, unloads them on the ground, or rappels them one at a time from a low hover. The manifest tracks the same living soldiers through boarding, flight and descent. Posted troops and platoon members keep their assignments. Ground combat and capture exclude cabin and rope occupants. A completed hover hold commits one descent to a fixed terrain point. Drift cancels the next drop until a fresh hold.
 
 Node 22 passed 198 unit tests. Chromium passed 11 Campaign tests in horizontal view at 844 × 390, including two new transport cases with real flight controls, pointer cancellation and a fresh touch after drift. Independent review inspected the loaded and rappelling screenshots, verified the transport lifecycle and retested platoon targeting and rocket aiming. The default mixed-orientation CI workflow was skipped for the horizontal-only scope. Physical iPhone Safari remains unverified.
+
+## Ridgeline airlift (TR-04)
+
+Ridgeline now marks an optional delivery zone on the east slope. Board a rifleman and a rocketeer west of the crest, then land and unload or rappel into the zone. The HUD gives credit on touchdown and resets when retrying. The airlift changes neither normal Supply nor the HQ victory condition.
+
+All 203 unit tests and 14 horizontal Chromium Campaign cases passed. With the authored opening intact, normal helicopter controls and active enemy purchases, the airlift delivered both soldiers without spending Supply. The delivered rocketeer then damaged the enemy outpost. Independent review passed the delivery boundaries, crash and retry cases, and inspected three horizontal captures. Mixed-orientation hosted CI was skipped for the requested scope.
