@@ -3,7 +3,7 @@
   "kind": "battlefield",
   "id": "ridgeline",
   "name": "Ridgeline",
-  "description": "Enemy rockets hold the heights. Clear reinforcements from the air while your assault crosses the ridge.",
+  "description": "Enemy rockets hold the heights. For the optional airlift, board a rifleman and a rocketeer west of the crest, then unload or rappel into the marked east-side zone.",
   "seed": 73,
   "world": {
     "width": 3600,
@@ -156,6 +156,11 @@
       }
     }
   ],
+  "airlift": {
+    "pickupBefore": 1560,
+    "dropFrom": 2040,
+    "dropTo": 2220
+  },
   "objective": {
     "type": "capture-hq",
     "target": "red-hq"

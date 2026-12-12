@@ -1,4 +1,4 @@
-import {transportStatus} from './transport.js?v=2.4.0';
+import {transportStatus} from './transport.js?v=2.4.1';
 // CP-03: renderer consumes world state; it never advances combat or RNG.
 import {groundY} from '../terrain/heightfield.js?v=2.2.0';
 import {drawTerrainSoldier} from '../terrain/renderer.js?v=2.2.0';
@@ -15,6 +15,7 @@ export function drawCampaign(ctx,width,height,w,{scale,camera,offsetY}){
  for(let x=Math.max(0,Math.floor(camera/100)*100);x<Math.min(w.level.world.width,camera+width/scale+100);x+=100){ctx.fillStyle='#a6b88c';ctx.fillRect(x,groundY(w.level,x)+15,25,2);}
  ctx.save();ctx.translate(w.level.helipad.x-400,groundY(w.level,w.level.helipad.x)-460);drawHelipad(ctx,460);ctx.restore();
  for(const b of w.bases){ctx.save();ctx.translate(0,b.y-460);if(b.main)drawHeadquarters(ctx,b);else drawForwardBase(ctx,b);ctx.restore();}
+ if(w.airlift)drawAirliftZone(ctx,w);
  for(const u of w.units)if(u.hp>0&&u.transportState!=='aboard'&&u.transportState!=='rappelling')drawTerrainSoldier(ctx,u,w.level);
  for(const u of w.units)if(u.hp>0&&u.isSergeant){ctx.strokeStyle='#ffe08c';ctx.lineWidth=2;for(const dy of[0,5]){ctx.beginPath();ctx.moveTo(u.x-6,u.y-64-dy);ctx.lineTo(u.x,u.y-60-dy);ctx.lineTo(u.x+6,u.y-64-dy);ctx.stroke();}ctx.fillStyle='#ffe08c';ctx.font='bold 10px system-ui';ctx.textAlign='center';const group=w.platoons?.groups.find(g=>g.id===u.platoonId);ctx.fillText('SGT '+u.platoonId+(group&&['retreat','regroup'].includes(group.phase)?' · '+group.phase.toUpperCase():''),u.x,u.y-87);}
  for(const u of w.units)if(u.hp>0&&u.sprinting){ctx.fillStyle='#d5e9d8';ctx.font='9px system-ui';ctx.textAlign='center';ctx.fillText('2× REJOIN',u.x,u.y-87);}
@@ -54,5 +55,30 @@ function drawTransport(ctx,w){
   ctx.beginPath();ctx.moveTo(x+5,y-13);ctx.lineTo(x+6,y-4);ctx.lineTo(x,y);
   ctx.moveTo(x+5,y-12);ctx.lineTo(x,y-15);ctx.stroke();
  }
+ ctx.restore();
+}
+
+// TR-04: show the authored zone against the real battlefield surface.
+function drawAirliftZone(ctx,w){
+ const {dropFrom,dropTo}=w.level.airlift;
+ const {rifle,rocket}=w.airlift.delivered;
+ if(rifle&&rocket)return;
+ const ground=x=>groundY(w.level,x);
+ const points=[dropFrom,...w.level.terrain.points.map(([x])=>x).filter(x=>x>dropFrom&&x<dropTo),dropTo];
+ ctx.save();
+ ctx.strokeStyle='#9eece0';ctx.lineWidth=3;ctx.setLineDash([9,6]);
+ ctx.beginPath();
+ for(const [i,x] of points.entries()){
+  if(i===0)ctx.moveTo(x,ground(x)-9);else ctx.lineTo(x,ground(x)-9);
+ }
+ ctx.stroke();ctx.setLineDash([]);
+ for(const x of [dropFrom,dropTo]){
+  const y=ground(x)-9;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-22);ctx.stroke();
+ }
+ const center=(dropFrom+dropTo)/2,y=ground(center)-96;
+ ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ const label='AIRLIFT ZONE',width=ctx.measureText(label).width+16;
+ ctx.fillStyle='#0b1727ef';ctx.fillRect(center-width/2,y-11,width,22);
+ ctx.fillStyle='#c0f9ed';ctx.fillText(label,center,y);
  ctx.restore();
 }

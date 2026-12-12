@@ -19,3 +19,5 @@ Test-only button/controller helpers are documented in `quality/control-testing.m
 Land near available blue field soldiers and tap **Board**. Up to two soldiers walk to the helicopter and appear in the transport manifest. Land and tap **Unload**, or hold **Rappel** in a low, steady hover. The ground marker shows where the soldiers will arrive. If you drift away, a soldier already on the rope completes the descent. Any passenger still in the cabin waits for another drop.
 
 Transport moves existing troops. They keep their health and count toward the troop cap. Guards and platoon members keep their assignments. Passengers lost with the aircraft do not return in its replacement.
+
+Ridgeline has an optional airlift. Board a rifleman and a rocketeer west of the crest and fly them to the marked zone on the east slope. Land and unload or rappel into the zone. The rocketeer starts nearer the enemy outpost, and the rifleman can advance after the breach. Capturing the enemy HQ remains the mission objective.

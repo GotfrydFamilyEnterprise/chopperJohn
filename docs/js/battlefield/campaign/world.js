@@ -2,7 +2,7 @@ import {prunePlatoons,createPlatoonState,createSergeant,updatePlatoons,activePla
 import {planTerrainRocket} from '../terrain/ballistics.js?v=2.2.0';
 import {planAirShot} from '../combat/airInterception.js?v=2.2.0';
 // CP-02/03: pure campaign battlefield. UI injects input/orders; no DOM, storage or clock.
-import {validateBattlefield,campaignPlatoonTactic} from './definition.js?v=2.3.0';
+import {validateBattlefield,campaignPlatoonTactic} from './definition.js?v=2.4.1';
 import {groundY,terrainContact,visible,walkSurface} from '../terrain/heightfield.js?v=2.2.0';
 import {allocateSplash} from '../terrain/splash.js?v=2.2.0';
 import {infantryTarget,rifleRound,rifleBearing,updateGroundRocket} from '../combat/groundInfantry.js?v=2.2.0';
@@ -22,7 +22,7 @@ import {allocateRocketTargets} from '../combat/rocketAllocation.js?v=2.2.0';
 import {updatePrioritizedRocket} from '../combat/targetPriority.js?v=2.2.0';
 import {stepBattleRocket,helicopterBurstDamage} from '../combat/airRocketFlight.js?v=2.2.0';
 import {segmentBox,soldierBox,boxDistance,lerpAircraft} from '../combat/collision2d.js?v=2.2.0';
-import {createTransportState,isFieldUnit,resolveTransportLoss,stepTransport} from './transport.js?v=2.4.0';
+import {createTransportState,isFieldUnit,resolveTransportLoss,stepTransport} from './transport.js?v=2.4.1';
 export const CAMPAIGN_STEP=1/120;
 export const CAMPAIGN_BALANCE=Object.freeze({id:'campaign-v1',blastRadius:40,damageModel:'shared'});
 export function record(w,e){if(e.type==='breach'||e.type==='captured'){const base=w.bases.find(b=>b.x===e.baseX);w.metrics[e.type==='breach'?'breaches':'captures'].push({time:w.time,baseId:base?.id,team:e.team});}w.events.push({tick:w.tick,time:w.time,...e});if(w.events.length>512)w.events.shift();}
@@ -35,6 +35,7 @@ export function createWorld(input,{seed=input.seed,systems={},platoons=false,tra
  w.planGround=(layout,u,t,error=0)=>{const key=[u.team,u.x,u.y,t.x,t.observedVelocity||0,error].join(':');if(!w.groundPlans.has(key)){if(w.groundPlans.size>8192)w.groundPlans.clear();w.groundPlans.set(key,planTerrainRocket(layout,u,t,error));}const p=w.groundPlans.get(key);return p?{...p}:null;};
  w.planAir=(u,h)=>{const key=[u.team,u.x,u.y,h.x,h.y,h.observedVx,h.observedVy].join(':');if(!w.airPlans.has(key))w.airPlans.set(key,planAirShot(u,h));return w.airPlans.get(key);};
  if(transport)w.transport=createTransportState();
+ if(level.airlift)w.airlift={...level.airlift,delivered:{rifle:false,rocket:false}};
  w.platoons=createPlatoonState(platoons);
  w.platoons.redStrategy=campaignPlatoonTactic(level,1);
  w.helicopter=createHelicopter(groundY(level,level.helipad.x),1,level.helipad.x);
@@ -145,4 +146,4 @@ export function stepWorld(w,input={},count=1){
  }
  return w;
 }
-export function worldSnapshot(w){return {...(w.transport?{transport:structuredClone(w.transport)}:{}),levelId:w.level.id,seed:w.seed,tick:w.tick,time:w.time,paused:w.paused,result:structuredClone(w.result),units:structuredClone(w.units),bases:structuredClone(w.bases),helicopter:{...w.helicopter},projectiles:structuredClone(w.projectiles),events:structuredClone(w.events),stats:{...w.stats},metrics:structuredClone(w.metrics),platoons:structuredClone(w.platoons),commanders:structuredClone(w.commanders),randomState:w.random.state(),airRandomState:w.airRandom.state()};}
+export function worldSnapshot(w){return {...(w.airlift?{airlift:structuredClone(w.airlift)}:{}),...(w.transport?{transport:structuredClone(w.transport)}:{}),levelId:w.level.id,seed:w.seed,tick:w.tick,time:w.time,paused:w.paused,result:structuredClone(w.result),units:structuredClone(w.units),bases:structuredClone(w.bases),helicopter:{...w.helicopter},projectiles:structuredClone(w.projectiles),events:structuredClone(w.events),stats:{...w.stats},metrics:structuredClone(w.metrics),platoons:structuredClone(w.platoons),commanders:structuredClone(w.commanders),randomState:w.random.state(),airRandomState:w.airRandom.state()};}

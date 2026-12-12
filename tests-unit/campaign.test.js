@@ -157,8 +157,8 @@ for(const team of [0,1]) test(`CP-02/FOB-03 garrison rocketeer physically posts 
  assert.equal(unit.arrived,true);
 });
 
-function transportWorld(){
- const w=createWorld(data('first-assault'),{transport:true,platoons:true,systems:{commanders:false,flight:false,weapons:false,repairs:false,takeover:false}});
+function transportWorld(levelId='first-assault'){
+ const w=createWorld(data(levelId),{transport:true,platoons:true,systems:{commanders:false,flight:false,weapons:false,repairs:false,takeover:false}});
  w.units=[];
  return w;
 }
@@ -364,4 +364,135 @@ test('TR-03 takeoff cancels boarding, pause freezes actions, crash loses cabin o
  assert.equal(w.events.filter(event=>event.type==='transportCasualty').length,1);
  assert.equal(transportStatus(w).reason,'aircraft-unavailable');
  assert.equal(worldSnapshot(createWorld(data('first-assault'))).transport,undefined);
+});
+
+test('TR-04 airlift definition is optional, round-trips and rejects unreachable or inverted routes',()=>{
+ const level=data('ridgeline');
+ const selected={pickupBefore:1560,dropFrom:2040,dropTo:2220};
+ assert.deepEqual(validateBattlefield(level).airlift,selected);
+ assert.deepEqual(validateBattlefield(validateBattlefield(level)).airlift,selected);
+ for(const airlift of [null,{},[],{...selected,pickupBefore:80},{...selected,pickupBefore:2040},
+  {...selected,dropFrom:2220},{...selected,dropTo:3521},{...selected,dropTo:'2220'},
+  {...selected,dropFrom:Infinity}]){
+  assert.throws(()=>validateBattlefield({...level,airlift}),/invalid airlift route/);
+ }
+ assert.equal(Object.hasOwn(validateBattlefield(data('first-assault')),'airlift'),false);
+ assert.equal(Object.hasOwn(worldSnapshot(transportWorld()),'airlift'),false);
+});
+
+test('TR-04 Ridgeline credits each living role at actual unload or completed rappel without spending Supply',()=>{
+ const w=transportWorld('ridgeline');
+ placeTransport(w,1300);
+ const rifle=fieldSoldier(w,'rifle',1280);
+ const rocket=fieldSoldier(w,'rocket',1320);
+ const nextId=w.nextId,account=structuredClone(w.commanders[0].supply);
+ assert.equal(requestTransport(w).accepted,true);
+ assert.deepEqual(w.airlift.delivered,{rifle:false,rocket:false});
+ stepWorld(w,{},120);
+ assert.deepEqual(w.transport.passengerIds,[rifle.id,rocket.id]);
+ placeTransport(w,w.airlift.dropFrom,65);
+ const holdTicks=Math.round(TRANSPORT_RULES.rappelHold*120);
+ stepWorld(w,{transport:true},holdTicks);
+ assert.equal(w.transport.descent?.unitId,rifle.id);
+ assert.deepEqual(w.airlift.delivered,{rifle:false,rocket:false});
+ stepWorld(w,{},120);
+ assert.deepEqual(w.airlift.delivered,{rifle:true,rocket:false});
+ assert.ok(rifle.hp>0);
+ placeTransport(w,w.airlift.dropTo);
+ assert.equal(requestTransport(w).action,'unload');
+ assert.equal(rocket.x,w.airlift.dropTo);
+ assert.deepEqual(w.airlift.delivered,{rifle:true,rocket:true});
+ assert.equal(w.nextId,nextId);
+ assert.deepEqual(w.commanders[0].supply,account);
+ assert.equal(w.result,null);
+ assert.deepEqual(worldSnapshot(w).airlift,w.airlift);
+ assert.deepEqual(transportWorld('ridgeline').airlift.delivered,{rifle:false,rocket:false});
+});
+
+test('TR-04 walking, out-of-zone trips, eastern boarding and lost cargo do not earn credit',()=>{
+ const w=transportWorld('ridgeline');
+ const rifle=fieldSoldier(w,'rifle',2100);
+ stepWorld(w,{},120);
+ assert.ok(rifle.x>2100);
+ assert.deepEqual(w.airlift.delivered,{rifle:false,rocket:false});
+
+ // The request is made west of the line, but the aircraft is east when this soldier actually boards.
+ const rocket=fieldSoldier(w,'rocket',1580);
+ placeTransport(w,w.airlift.pickupBefore-5);
+ assert.equal(requestTransport(w).accepted,true);
+ placeTransport(w,w.airlift.pickupBefore+1);
+ stepWorld(w,{},120);
+ assert.deepEqual(w.transport.passengerIds,[rocket.id]);
+ placeTransport(w,2100);
+ assert.equal(requestTransport(w).action,'unload');
+ assert.deepEqual(w.airlift.delivered,{rifle:false,rocket:false});
+ rocket.x=2500;
+
+ rifle.x=1295;
+ placeTransport(w,1300);
+ requestTransport(w);
+ stepWorld(w,{},120);
+ assert.deepEqual(w.transport.passengerIds,[rifle.id]);
+ placeTransport(w,2039);
+ requestTransport(w);
+ assert.deepEqual(w.airlift.delivered,{rifle:false,rocket:false});
+
+ // Previous western boarding is consumed by the out-of-zone drop.
+ requestTransport(w);
+ stepWorld(w);
+ placeTransport(w,2100);
+ requestTransport(w);
+ assert.deepEqual(w.airlift.delivered,{rifle:false,rocket:false});
+
+ rocket.x=1295;
+ placeTransport(w,1300);
+ requestTransport(w);
+ stepWorld(w,{},120);
+ assert.deepEqual(w.transport.passengerIds,[rocket.id]);
+ placeTransport(w,2100);
+ w.helicopter.hp=0;
+ stepWorld(w);
+ assert.equal(rocket.hp,0);
+ assert.deepEqual(w.airlift.delivered,{rifle:false,rocket:false});
+});
+
+test('TR-04 repeated deliveries of one role do not count as a mixed airlift',()=>{
+ const w=transportWorld('ridgeline');
+ for(let i=0;i<2;i++){
+  placeTransport(w,1300);
+  fieldSoldier(w,'rifle',1295);
+  requestTransport(w);
+  stepWorld(w);
+  placeTransport(w,2110);
+  assert.equal(requestTransport(w).action,'unload');
+  assert.deepEqual(w.airlift.delivered,{rifle:true,rocket:false});
+ }
+});
+
+test('TR-04 the live Ridgeline opening troops can fly over the ridge and fight after delivery',()=>{
+ const w=createWorld(data('ridgeline'),{transport:true,platoons:true});
+ const h=w.helicopter;
+ const advance=(seconds,controller,complete,label)=>{
+  for(let tick=0;tick<seconds*120&&!complete();tick++)stepWorld(w,controller());
+  assert.ok(complete(),label);
+ };
+ const clamp=(value,limit)=>Math.max(-limit,Math.min(limit,value));
+ const fly=(x,y,transport=false)=>{
+  const vx=clamp((x-h.x)*1.2,180),vy=clamp((y-h.y)*1.3,65);
+  return {x:clamp((vx-h.vx)*.016,1),y:clamp((vy-h.vy)*.010,1),transport};
+ };
+ assert.equal(requestTransport(w).action,'board');
+ advance(9,()=>({}),()=>w.transport.passengerIds.length===2,'board both opening soldiers');
+ const deliveredRocket=w.units.find(unit=>w.transport.passengerIds.includes(unit.id)&&unit.type==='rocket');
+ assert.ok(deliveredRocket);
+ const targetX=(w.airlift.dropFrom+w.airlift.dropTo)/2,targetY=groundY(w.level,targetX)-67;
+ advance(10,()=>fly(h.x,142),()=>h.y<165,'climb above the ridge');
+ advance(25,()=>fly(targetX,150),()=>Math.abs(h.x-targetX)<12&&Math.abs(h.vx)<10,'cross the ridge');
+ advance(12,()=>fly(targetX,targetY),()=>transportStatus(w).action==='rappel'&&h.x>=w.airlift.dropFrom&&h.x<=w.airlift.dropTo,'establish low hover over the marked zone');
+ advance(8,()=>fly(targetX,targetY,true),()=>Object.values(w.airlift.delivered).every(Boolean),'deliver both soldiers');
+ assert.equal(w.commanders[0].supply.spent,0);
+ assert.ok(w.commanders[1].supply.purchases>0);
+ const outpost=w.bases.find(base=>base.id==='red-fob'),initialDefense=outpost.defensePoints;
+ advance(15,()=>fly(targetX,125),()=>deliveredRocket.shotsFired>0,'delivered rocketeer fires');
+ advance(12,()=>fly(1600,155),()=>outpost.defensePoints<initialDefense,'rocket reaches enemy outpost');
 });
