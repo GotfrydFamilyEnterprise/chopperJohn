@@ -355,3 +355,9 @@ Node 22 passed 198 unit tests. Chromium passed 11 Campaign tests in horizontal v
 Ridgeline now marks an optional delivery zone on the east slope. Board a rifleman and a rocketeer west of the crest, then land and unload or rappel into the zone. The HUD gives credit on touchdown and resets when retrying. The airlift changes neither normal Supply nor the HQ victory condition.
 
 All 203 unit tests and 14 horizontal Chromium Campaign cases passed. With the authored opening intact, normal helicopter controls and active enemy purchases, the airlift delivered both soldiers without spending Supply. The delivered rocketeer then damaged the enemy outpost. Independent review passed the delivery boundaries, crash and retry cases, and inspected three horizontal captures. Mixed-orientation hosted CI was skipped for the requested scope.
+
+## Passenger rockets and any-height rappel (TR-05/06)
+
+A seated rocketeer can operate the standard Campaign rocket launcher from the helicopter when the pilot holds Rockets. Targeting follows helicopter facing. Aim time, reload, projectile physics, spread, blast and structural damage use the ground rocket path. Reload belongs to the soldier and continues while aboard. The separate machine gun retains its own ammunition. Rappel is available at any stable airborne height with terrain clearance. Existing drift protection and local terrain touchdown remain in force.
+
+Node 22 passed 206 unit tests. Sixteen distinct horizontal Chromium cases passed, including real held rocket fire, outpost damage, and Ridgeline credit only on touchdown from a high hover. The launch, reload and long-rope screenshots were inspected. Independent review covered launcher parity, release, crash, friendly damage, facing and terrain. The default mixed-orientation Actions suite was skipped for the requested scope.

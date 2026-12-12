@@ -1,11 +1,11 @@
 import {prunePlatoons,createPlatoonState,createSergeant,updatePlatoons,activePlatoons,platoonOrder,groupFor,permitsEngagement,PLATOON_TACTICS} from '../ai/platoons.js?v=2.4.0';
-import {planTerrainRocket} from '../terrain/ballistics.js?v=2.2.0';
+import {planTerrainRocket} from '../terrain/ballistics.js?v=2.4.2';
 import {planAirShot} from '../combat/airInterception.js?v=2.2.0';
 // CP-02/03: pure campaign battlefield. UI injects input/orders; no DOM, storage or clock.
 import {validateBattlefield,campaignPlatoonTactic} from './definition.js?v=2.4.1';
 import {groundY,terrainContact,visible,walkSurface} from '../terrain/heightfield.js?v=2.2.0';
 import {allocateSplash} from '../terrain/splash.js?v=2.2.0';
-import {infantryTarget,rifleRound,rifleBearing,updateGroundRocket} from '../combat/groundInfantry.js?v=2.2.0';
+import {infantryTarget,rifleRound,rifleBearing,updateGroundRocket} from '../combat/groundInfantry.js?v=2.4.2';
 import {createSoldier} from '../units/soldierCommon.js?v=2.2.0';
 import {createRandom,applyDamage,stationedBase,resolveRifleHit} from '../combat/weapons.js?v=2.2.0';
 import {createBase} from '../bases/baseCommon.js?v=2.2.0';
@@ -22,7 +22,8 @@ import {allocateRocketTargets} from '../combat/rocketAllocation.js?v=2.2.0';
 import {updatePrioritizedRocket} from '../combat/targetPriority.js?v=2.2.0';
 import {stepBattleRocket,helicopterBurstDamage} from '../combat/airRocketFlight.js?v=2.2.0';
 import {segmentBox,soldierBox,boxDistance,lerpAircraft} from '../combat/collision2d.js?v=2.2.0';
-import {createTransportState,isFieldUnit,resolveTransportLoss,stepTransport} from './transport.js?v=2.4.1';
+import {createTransportState,isFieldUnit,resolveTransportLoss,stepTransport} from './transport.js?v=2.4.2';
+import {releasePassengerRocket,stepPassengerRockets} from './passengerRockets.js?v=2.4.2';
 export const CAMPAIGN_STEP=1/120;
 export const CAMPAIGN_BALANCE=Object.freeze({id:'campaign-v1',blastRadius:40,damageModel:'shared'});
 export function record(w,e){if(e.type==='breach'||e.type==='captured'){const base=w.bases.find(b=>b.x===e.baseX);w.metrics[e.type==='breach'?'breaches':'captures'].push({time:w.time,baseId:base?.id,team:e.team});}w.events.push({tick:w.tick,time:w.time,...e});if(w.events.length>512)w.events.shift();}
@@ -32,7 +33,7 @@ export function createWorld(input,{seed=input.seed,systems={},platoons=false,tra
  const w={level,seed,time:0,tick:0,nextId:1,nextRoundId:1,paused:false,result:null,units:[],bases:level.bases.map(b=>({...createBase(b.x,b.team,b.type==='hq'),id:b.id,y:groundY(level,b.x)})),projectiles:[],effects:[],events:[],random:createRandom(seed),airRandom:createRandom(seed^0xa17c9e33),stats:{rifleShots:0,rocketShots:0,helicopterShots:0,damage:0,repairs:0},metrics:{firstShot:[null,null],breaches:[],captures:[]},systems:{flight:true,troops:true,weapons:true,projectiles:true,damage:true,repairs:true,commanders:true,platoonRecruitment:false,rifleHold:true,takeover:true,...systems}};
  for(const p of level.terrain.points)Object.freeze(p);Object.freeze(level.terrain.points);Object.freeze(level.terrain);Object.freeze(level.world);Object.freeze(level);
  w.groundPlans=new Map();w.airPlans=new Map();
- w.planGround=(layout,u,t,error=0)=>{const key=[u.team,u.x,u.y,t.x,t.observedVelocity||0,error].join(':');if(!w.groundPlans.has(key)){if(w.groundPlans.size>8192)w.groundPlans.clear();w.groundPlans.set(key,planTerrainRocket(layout,u,t,error));}const p=w.groundPlans.get(key);return p?{...p}:null;};
+ w.planGround=(layout,u,t,error=0)=>{const key=[u.team,u.x,u.y,u.rocketFacing,u.rocketShoulderY,t.x,t.observedVelocity||0,error].join(':');if(!w.groundPlans.has(key)){if(w.groundPlans.size>8192)w.groundPlans.clear();w.groundPlans.set(key,planTerrainRocket(layout,u,t,error));}const p=w.groundPlans.get(key);return p?{...p}:null;};
  w.planAir=(u,h)=>{const key=[u.team,u.x,u.y,h.x,h.y,h.observedVx,h.observedVy].join(':');if(!w.airPlans.has(key))w.airPlans.set(key,planAirShot(u,h));return w.airPlans.get(key);};
  if(transport)w.transport=createTransportState();
  if(level.airlift)w.airlift={...level.airlift,delivered:{rifle:false,rocket:false}};
@@ -55,7 +56,11 @@ function groundTarget(w,u,units,includeBases=false){
  }
  const target=infantryTarget(w.level,u,units,includeBases?w.bases:[],w.planGround);return permitsEngagement(w,u,target)?target:null;
 }
-export function turnAircraft(w){if(!w.paused&&!w.result)return turnHelicopter(w.helicopter);return false;}
+export function turnAircraft(w){
+ if(w.paused||w.result||!turnHelicopter(w.helicopter))return false;
+ releasePassengerRocket(w);
+ return true;
+}
 export function aircraftGround(w,x){const xs=[x-32,x,x+32,...w.level.terrain.points.filter(([a])=>a>x-32&&a<x+32).map(([a])=>a)];return Math.min(...xs.map(a=>groundY(w.level,a)));}
 function damage(w,u,amount,weapon,extra={}){const hit=applyDamage(u,amount);u.damageTaken=(u.damageTaken||0)+hit.amount;w.stats.damage+=hit.amount;record(w,{type:'damage',weapon,...hit,...extra});return hit;}
 export function explode(w,p,point){
@@ -138,11 +143,12 @@ export function stepWorld(w,input={},count=1){
     if(p)shot(w,u,p,'rocket');
    }
   }
+  if(w.transport)stepPassengerRockets(w,units,dt,!!input.passengerRocket,shot);
   if(w.systems.projectiles)advanceProjectiles(w,oldH,units);
   if(w.transport)resolveTransportLoss(w,e=>record(w,e));
   w.effects=w.effects.filter(e=>(e.age+=dt)<.65);const alive=new Set(w.units.filter(u=>u.hp>0).map(u=>u.id));
   for(const b of w.bases){b.coverFlash=Math.max(0,(b.coverFlash||0)-dt);if(!b.main){releaseDeadDefenders(b,alive);refreshOccupation(b);b.flagProgress=Math.max(0,Math.min(1,b.flagProgress+(occupied(b)||b.everCaptured?1:-1)*dt*.8));}}
-  if(w.systems.takeover){const events=w.bases.map(b=>updateTakeover(b,units,dt)).filter(Boolean);for(const e of events)record(w,e);w.result=headquartersResult(events,w.time);}
+  if(w.systems.takeover){const events=w.bases.map(b=>updateTakeover(b,units,dt)).filter(Boolean);for(const e of events)record(w,e);w.result=headquartersResult(events,w.time);if(w.result)releasePassengerRocket(w);}
  }
  return w;
 }

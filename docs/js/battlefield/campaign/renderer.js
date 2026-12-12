@@ -1,4 +1,4 @@
-import {transportStatus} from './transport.js?v=2.4.1';
+import {transportStatus} from './transport.js?v=2.4.2';
 // CP-03: renderer consumes world state; it never advances combat or RNG.
 import {groundY} from '../terrain/heightfield.js?v=2.2.0';
 import {drawTerrainSoldier} from '../terrain/renderer.js?v=2.2.0';
@@ -6,7 +6,7 @@ import {drawHeadquarters} from '../bases/headquarters.js?v=2.2.0';
 import {drawForwardBase,drawForwardFront} from '../bases/forwardBase.js?v=2.2.0';
 import {drawTakeover} from '../bases/takeoverRenderer.js?v=2.2.0';
 import {drawHelicopter,drawHelipad} from '../aircraft/helicopterRenderer.js?v=2.2.0';
-import {projectileTail} from '../terrain/ballistics.js?v=2.2.0';
+import {projectileTail} from '../terrain/ballistics.js?v=2.4.2';
 export function drawCampaign(ctx,width,height,w,{scale,camera,offsetY}){
  ctx.clearRect(0,0,width,height);const sky=ctx.createLinearGradient(0,0,0,height);sky.addColorStop(0,'#14283e');sky.addColorStop(1,'#385b61');ctx.fillStyle=sky;ctx.fillRect(0,0,width,height);if(!w)return;
  ctx.save();ctx.translate(0,offsetY);ctx.scale(scale,scale);ctx.translate(-camera,0);
