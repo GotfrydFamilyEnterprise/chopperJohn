@@ -5,7 +5,7 @@ import {AIRCRAFT} from '../aircraft/helicopter.js?v=2.2.0';
 export const TRANSPORT_RULES=Object.freeze({
  capacity:2,pickupRange:220,boardingTolerance:6,pickupDrift:8,
  maxHorizontalSpeed:16,maxVerticalSpeed:12,maxAngle:.16,
- minRappelHeight:35,maxRappelHeight:100,rappelHold:.35,rappelSpeed:78,
+ rappelHold:.35,rappelSpeed:78,
 });
 
 export function createTransportState(){
@@ -37,8 +37,8 @@ function canBoard(w,unit){
 }
 
 function stableRappel(w){
- const h=w.helicopter,height=groundY(w.level,h.x)-h.y-AIRCRAFT.hullHalfHeight;
- return h.hp>0&&!h.grounded&&settled(h)&&height>=TRANSPORT_RULES.minRappelHeight&&height<=TRANSPORT_RULES.maxRappelHeight;
+ const h=w.helicopter;
+ return h.hp>0&&!h.grounded&&settled(h)&&h.y+AIRCRAFT.hullHalfHeight<groundY(w.level,h.x);
 }
 
 function rappelSite(w){
@@ -66,14 +66,23 @@ export function transportStatus(w){
   return {...status,reason:'no-eligible-troops'};
  }
  if(!t.passengerIds.length)return {...status,reason:'land-to-board'};
- if(!stableRappel(w))return {...status,reason:'outside-rappel-height'};
+ if(!stableRappel(w))return {...status,reason:'unsafe-drop'};
  if(t.rappelNeedsRelease)return {...status,reason:'release-to-rappel'};
  return {...status,action:'rappel',reason:'ready',dropX:h.x,dropY:ground,holdProgress:Math.min(1,t.holdTime/TRANSPORT_RULES.rappelHold)};
 }
 
 const byId=(w,id)=>w.units.find(unit=>unit.id===id);
+export function clearRocketAim(unit){
+ if(unit.type!=='rocket')return;
+ Object.assign(unit,{
+  rocketAimTime:0,rocketAimAngle:null,rocketAirAim:null,rocketGoal:null,rocketTargetId:null,
+  rocketTargetKind:null,rocketAssignment:null,rocketAllocation:null,lastRocketAt:null,lastRocketAngle:null,
+ });
+ delete unit.passengerRocketFacing;
+}
 function release(w,unit,x,y,expectedState){
  if(!unit||unit.transportState!==expectedState)return;
+ clearRocketAim(unit);
  const boardedWest=unit.airliftBoardedWest;
  delete unit.airliftBoardedWest;
  delete unit.transportState;
@@ -101,10 +110,7 @@ export function requestTransport(w){
    const unit=byId(w,id);
    Object.assign(unit,{transportState:'boarding',state:'march',mode:'walk',rifleAimAngle:null});
    // RC-02: boarding breaks aim continuity but does not reset the reload.
-   if(unit.type==='rocket')Object.assign(unit,{
-    rocketAimTime:0,rocketAimAngle:null,rocketAirAim:null,rocketGoal:null,rocketTargetId:null,
-    rocketTargetKind:null,rocketAssignment:null,rocketAllocation:null,lastRocketAt:null,lastRocketAngle:null,
-   });
+   clearRocketAim(unit);
   }
  }else if(status.action==='unload'){
   for(const id of t.passengerIds)release(w,byId(w,id),status.dropX,status.dropY,'aboard');
@@ -131,6 +137,7 @@ export function resolveTransportLoss(w,emit){
  for(const id of t.passengerIds){
   const unit=byId(w,id);
   if(!unit)continue;
+  clearRocketAim(unit);
   delete unit.transportState;
   delete unit.airliftBoardedWest;
   unit.x=h.x;
@@ -199,6 +206,8 @@ export function stepTransport(w,dt,held,walk,emit){
  if(t.holdTime+1e-8<TRANSPORT_RULES.rappelHold)return;
  t.holdTime=0;
  const unitId=t.passengerIds.shift();
- byId(w,unitId).transportState='rappelling';
+ const unit=byId(w,unitId);
+ clearRocketAim(unit);
+ unit.transportState='rappelling';
  t.descent={unitId,...rappelSite(w)};
 }

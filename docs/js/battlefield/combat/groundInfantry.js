@@ -1,9 +1,9 @@
 // CP-02: shared terrain infantry rules for the lab and campaign battlefield.
-import {LAB_ROCKET,planTerrainRocket,labRocketSpread} from '../terrain/ballistics.js?v=2.2.0';
+import {LAB_ROCKET,planTerrainRocket,labRocketSpread} from '../terrain/ballistics.js?v=2.4.2';
 import {groundY,visible,walkSurface} from '../terrain/heightfield.js?v=2.2.0';
 export const infantryEye=u=>({x:u.x,y:u.y-40});
 export function infantryTarget(level,u,units,bases=[],plan=planTerrainRocket){
- const dir=u.team===0?1:-1;
+ const dir=u.rocketFacing??(u.team===0?1:-1);
  const candidates=units.filter(v=>v.hp>0&&v.team!==u.team&&(v.x-u.x)*dir>=(u.type==='rifle'?0:225)&&(u.type!=='rifle'||(v.x-u.x)*dir<=250));
  if(u.type==='rocket')for(const b of bases)if(b.team!==u.team&&b.defensePoints>0&&(b.x-u.x)*dir>=225)candidates.push({kind:'base',id:'base:'+b.id,x:b.x,y:b.y,team:b.team,hp:b.defensePoints,observedVelocity:0});
  candidates.sort((a,b)=>Math.abs(a.x-u.x)-Math.abs(b.x-u.x)||(typeof a.id==='number'&&typeof b.id==='number'?a.id-b.id:String(a.id)<String(b.id)?-1:1));
@@ -21,7 +21,7 @@ export function updateGroundRocket(level,u,target,dt,time,random,planShot=planTe
  if(!target||u.rocketCooldown>1e-8)return null;
  u.rocketAimTime=(u.rocketAimTime||0)+dt;
  if(u.rocketAimTime+1e-8<.7)return null;
- const error=(random()*2-1)*labRocketSpread(Math.abs(target.x-u.x))*(u.team===0?1:-1),plan=planShot(level,u,target,error);
+ const error=(random()*2-1)*labRocketSpread(Math.abs(target.x-u.x))*(u.rocketFacing??(u.team===0?1:-1)),plan=planShot(level,u,target,error);
  u.rocketAimTime=0;u.rocketCooldown=3;
  if(!plan)return null;u.rocketAimAngle=plan.angle;u.lastRocketAngle=plan.angle;u.lastRocketAt=time;
  return {...plan,kind:'rocket',team:u.team,shooterId:u.id,targetId:target.id,targetKind:target.kind==='base'?'base':'ground',spread:labRocketSpread(Math.abs(target.x-u.x))};

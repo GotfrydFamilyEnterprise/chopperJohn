@@ -1,5 +1,5 @@
 // TR-03: the same control supports a tap on the ground and a held aerial drop.
-import {releaseTransport,requestTransport,transportStatus} from './transport.js?v=2.4.1';
+import {releaseTransport,requestTransport,transportStatus} from './transport.js?v=2.4.2';
 
 const actionLabels={board:'Board',unload:'Unload',rappel:'Rappel'};
 const typeLabels={rifle:'Rifle',rocket:'Rocket'};
@@ -82,10 +82,10 @@ export function installTransportControl({button,manifest,feedback,world,canUse,o
 
 function transportFeedback(reason,passengerCount){
  switch(reason){
-  case 'outside-rappel-height': return 'Find a low hover';
+  case 'unsafe-drop': return 'Hover clear of the ground';
   case 'aircraft-moving': return 'Slow down';
   case 'release-to-rappel': return 'Release, then hold again';
   case 'no-eligible-troops': return 'No soldiers in range';
-  default: return passengerCount?'Land or hold a low hover':'Land near field soldiers';
+  default: return passengerCount?'Land or hold a steady hover':'Land near field soldiers';
  }
 }

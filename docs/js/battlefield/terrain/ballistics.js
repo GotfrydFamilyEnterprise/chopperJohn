@@ -35,7 +35,7 @@ export function clearsTerrain(level,shot){
 // Deterministic bounded search: first feasible flight in 20ms increments.
 // Direction includes the real barrel length, so aim, muzzle and flight agree.
 export function planTerrainRocket(level,u,target,error=0){
- const dir=u.team===0?1:-1,shoulder={x:u.x,y:u.y-42},velocity=target.observedVelocity||0;
+ const dir=u.rocketFacing??(u.team===0?1:-1),shoulder={x:u.x,y:u.rocketShoulderY??u.y-42},velocity=target.observedVelocity||0;
  const initialAim=Math.max(0,Math.min(level.world.width,target.x));
  const initialImpact=Math.max(0,Math.min(level.world.width,initialAim+error));
  // CP-02: conservative physical bound before the trajectory search. Allow the
