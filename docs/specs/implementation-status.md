@@ -361,3 +361,7 @@ All 203 unit tests and 14 horizontal Chromium Campaign cases passed. With the au
 A seated rocketeer can operate the standard Campaign rocket launcher from the helicopter when the pilot holds Rockets. Targeting follows helicopter facing. Aim time, reload, projectile physics, spread, blast and structural damage use the ground rocket path. Reload belongs to the soldier and continues while aboard. The separate machine gun retains its own ammunition. Rappel is available at any stable airborne height with terrain clearance. Existing drift protection and local terrain touchdown remain in force.
 
 Node 22 passed 206 unit tests. Sixteen distinct horizontal Chromium cases passed, including real held rocket fire, outpost damage, and Ridgeline credit only on touchdown from a high hover. The launch, reload and long-rope screenshots were inspected. Independent review covered launcher parity, release, crash, friendly damage, facing and terrain. The default mixed-orientation Actions suite was skipped for the requested scope.
+
+## Campaign Home Screen updates (CP-04)
+
+Campaign uses its own install manifest and an HTML release version. The app checks for a newer version when returning to the foreground and offers an explicit reload from the main menu. Reload preserves completed mission IDs. The landscape browser fixture exercises the campaign launch URL, foreground check, versioned reload and saved unlock. Physical iPhone Home Screen behavior remains unverified.

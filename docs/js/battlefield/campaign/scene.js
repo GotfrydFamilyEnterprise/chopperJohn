@@ -1,3 +1,4 @@
+import {installCampaignUpdates} from './updates.js?v=2.4.3';
 import {installPassengerRocketControl} from './passengerRocketControl.js?v=2.4.2';
 import {installTransportControl} from './transportControl.js?v=2.4.2';
 import {activePlatoons,platoonSummary} from '../ai/platoons.js?v=2.3.0';
@@ -19,7 +20,7 @@ import {baseStatus} from '../bases/takeoverRenderer.js?v=2.2.0';
 const $=id=>document.getElementById(id),canvas=$('field'),ctx=canvas.getContext('2d'),testing=new URLSearchParams(location.search).has('test');
 let campaign,progress={completed:[]},world=null,mode='menu',loadToken=0,controls,transportControl,passengerRocketControl,follow=true,view={scale:1,camera:0,offsetY:0},width=innerWidth,height=innerHeight,dpr=1,acc=0,last=0,drag=null,saved=true;
 let storage;try{storage=localStorage;}catch{storage=null;}
-for(const el of document.querySelectorAll('[data-game-version]'))el.textContent='v2.2.0';
+installCampaignUpdates();
 $('followRockets').hidden=true;
 function release(){controls?.release();transportControl?.release();passengerRocketControl?.release();if(drag&&canvas.hasPointerCapture(drag.id))canvas.releasePointerCapture(drag.id);drag=null;acc=0;}
 function menu(){loadToken++;release();mode='menu';world=null;$('gameMenu').open=false;$('fullscreenHelp').close();renderMenu();draw();}

@@ -1,0 +1,11 @@
+{
+  "id": "./campaign.html",
+  "name": "ChopperJohn Campaign",
+  "short_name": "Campaign",
+  "start_url": "./campaign.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101b2c",
+  "theme_color": "#101b2c",
+  "icons": [{"src": "./battlefield-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}
